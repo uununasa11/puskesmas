@@ -251,7 +251,8 @@
         <nav class="flex justify-between items-center px-6 md:px-10 h-20 max-w-7xl mx-auto font-['DM_Sans'] font-bold">
             <div class="text-2xl font-black tracking-tight cursor-pointer group flex items-center gap-1">
                 <span
-                    class="material-symbols-outlined text-primary text-3xl group-hover:scale-110 transition-transform duration-200">favorite</span>
+                    class="material-symbols-outlined text-primary text-3xl group-hover:scale-110 transition-transform duration-200 h-12 w-12 mr-4"><img
+                        src="{{ asset('assets/logo.png') }}" alt="Logo"></span>
                 <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Puskesmas
                     Jagapura</span>
             </div>
@@ -285,25 +286,25 @@
                 <div class="z-10 text-center md:text-left scroll-reveal">
                     <span
                         class="inline-flex items-center gap-2 px-5 py-2 bg-secondary-container text-on-secondary-container rounded-full text-sm font-bold mb-6 tracking-wide backdrop-blur-sm border border-white/40 shadow-sm floating-badge">
-                        <span class="material-symbols-outlined text-sm">sparkle</span> GEN-Z CARE, NEXT LEVEL
+                        Solusi Antrian Online untuk Pelayanan Lebih Efisien
                     </span>
                     <h1 class="text-5xl md:text-7xl font-black leading-tight mb-6">
-                        Excellence in <span
-                            class="text-primary italic inline-block hover:scale-105 transition-transform duration-300">Joyful</span>
-                        Care
+                        Pelayanan
+                        Kesehatan
+                        Mudah & Cepat
                     </h1>
                     Puskesmas Jagapura menggabungkan keahlian medis kelas dunia dengan pengalaman yang berpusat pada
                     manusia. Kami percaya penyembuhan dimulai dengan senyuman.
                     <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
                         <a href="{{ route('login') }}"
                             class="bg-primary text-on-primary px-8 py-4 rounded-full text-lg font-bold shadow-[0_12px_24px_-8px_rgba(151,65,105,0.4)] hover:shadow-[0_20px_30px_-10px_rgba(151,65,105,0.5)] transition-all duration-300 hover:-translate-y-1 flex items-center gap-2 group decoration-transparent w-fit">
-                            <span>Book Appointment</span>
-                            <span
-                                class="material-symbols-outlined group-hover:translate-x-1 transition">calendar_month</span>
+                            <span>Ambil Antrian
+                                Sekarang</span>
                         </a>
                         <button
                             class="bg-white/70 backdrop-blur-sm border-2 border-primary/30 text-primary px-8 py-4 rounded-full text-lg font-bold hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 flex items-center gap-2">
-                            <span class="material-symbols-outlined">theater_comedy</span> Virtual Tour
+                            Lihat Informasi
+                            Puskesmas
                         </button>
                     </div>
                 </div>
@@ -325,8 +326,8 @@
                                 style="font-variation-settings: 'FILL' 1;">star</span>
                         </div>
                         <div>
-                            <p class="font-black text-on-surface text-xl">4.9<span class="text-sm">/5</span></p>
-                            <p class="text-sm font-medium text-slate-500">2k+ happy reviews</p>
+                            <p class="font-black text-on-surface text-xl">Rating Pelayanan 4.9/5</p>
+                            <p class="text-sm font-medium text-slate-500">dari pasien</p>
                         </div>
                     </div>
                 </div>
@@ -337,11 +338,11 @@
         <section class="px-6 py-24 bg-surface-container-low">
             <div class="max-w-7xl mx-auto">
                 <div class="mb-16 text-center scroll-reveal">
-                    <h2 class="text-4xl md:text-5xl font-black mb-4 italic inline-flex items-center gap-2">Our
-                        Specialized Clinics <span
-                            class="material-symbols-outlined text-primary text-4xl">auto_awesome</span></h2>
-                    <p class="text-on-surface-variant max-w-2xl mx-auto text-lg">Discover a new standard of healthcare
-                        across our specialized departments, designed for your comfort.</p>
+                    <h2 class="text-4xl md:text-5xl font-black mb-4 italic inline-flex items-center gap-2">Layanan
+                        Unggulan Kami <span class="material-symbols-outlined text-primary text-4xl">auto_awesome</span>
+                    </h2>
+                    <p class="text-on-surface-variant max-w-2xl mx-auto text-lg">Layanan kesehatan lengkap untuk setiap
+                        kebutuhan Anda, didukung oleh dokter ahli dan fasilitas modern.</p>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
                     <!-- General Medicine -->
@@ -352,9 +353,11 @@
                             <span
                                 class="material-symbols-outlined text-on-primary-container text-3xl">stethoscope</span>
                         </div>
-                        <h3 class="text-2xl font-bold text-on-surface mb-2">General Medicine</h3>
-                        <p class="text-on-surface-variant mb-5">Comprehensive primary care for all ages with a focus on
-                            preventative wellness and long-term health management.</p>
+                        <h3 class="text-2xl font-bold text-on-surface mb-2">Pengobatan Umum</h3>
+                        <p class="text-on-surface-variant mb-5">Penanganan penyakit umum dengan pendekatan holistik.
+                            Dokter berpengalaman untuk diagnosis cepat dan pengobatan tepat sesuai standar medis
+                            terbaru.
+                        </p>
                         <img alt="General Medicine Consultation"
                             class="rounded-xl h-48 w-full object-cover transition-all duration-500 group-hover:scale-[1.02]"
                             src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBVe1WiEb3HDUT3iHD3JG-Ug2Aawwjc5z8-t_F37CA09cYyAA84-YQf4nNJHApQh61Og1gTbhJ14n36e4_naonH_FfILfTigNTIUNvnJyAR7sD1i8jpRfoEklq1fnADk2490ZgWKIDm4Qwv0A8aAxyT7xXzk_ifa1uq4OEw421E0snzOW9dp5chhfb0ei6QzhoMu0vND3gn51K8PB6oK5EfgUKoHsYeJyf3BUDbsgCAYgxh74ZuDNjP4RM_Zf8eDj93R6xkaZL-tXi" />
@@ -366,9 +369,10 @@
                             class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center mb-5 group-hover:rotate-3 transition">
                             <span class="material-symbols-outlined text-[#7c52aa] text-3xl">child_care</span>
                         </div>
-                        <h3 class="text-2xl font-bold text-on-secondary-container mb-2">Pediatrics</h3>
-                        <p class="text-on-secondary-container/80 mb-5">Creating a fun, fearless environment for our
-                            youngest patients to grow healthy and strong.</p>
+                        <h3 class="text-2xl font-bold text-on-secondary-container mb-2">Kesehatan Anak</h3>
+                        <p class="text-on-secondary-container/80 mb-5">Menjaga tumbuh kembang anak optimal dengan
+                            penanganan medis khusus anak. Pemeriksaan rutin, imunisasi, dan konsultasi tumbuh kembang
+                            yang menyenangkan bagi si kecil.</p>
                         <img alt="Pediatrics Care" class="rounded-xl h-32 w-full object-cover mt-auto transition-all"
                             src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNx6fPbC3Ur4V3FRRRIfICmTQDJsPPZoMUqcKvkcmPqD7qBDHC3errE3tePAFPw04YV5TMg5TfmYQpCGEYFmYg-9DlewJYyoD8eJxtKlV-0_Xk8YM1ZpYXQyfHz6nK-QrNZjDr6p3AJ0VftFUsaVQgfCTN1lT2gVZlmBfXDZyd-N9MWw78w8Lxi_lbpcpYRD6T4EfvsSa3BHLVA_d9bks7tZfVtFfg0SXK0HcKzD62EpSP5T_OwvtKjSraVLPKSRRfJeUbDKjGFBLG" />
                     </div>
@@ -378,9 +382,9 @@
                         <div class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center mb-5">
                             <span class="material-symbols-outlined text-[#0096cc] text-3xl">dentistry</span>
                         </div>
-                        <h3 class="text-2xl font-bold text-on-tertiary-container mb-2">Dental Care</h3>
-                        <p class="text-on-tertiary-container/80 mb-5">Modern dentistry that makes you smile. Painless,
-                            efficient, and aesthetic care.</p>
+                        <h3 class="text-2xl font-bold text-on-tertiary-container mb-2">Poli Gigi</h3>
+                        <p class="text-on-tertiary-container/80 mb-5">Perawatan gigi modern yang membuat Anda tersenyum.
+                            Tindakan profesional tanpa rasa sakit, cepat, dan hasil estetis.</p>
                         <img alt="Modern Dental Clinic" class="rounded-xl h-32 w-full object-cover"
                             src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI8mZfN3RNK24dTdEJZEfK6VfVdiEhAYZoHxUUHj0LQ4Ub9nP_Yrb6mWy4f7azl7C3SiJ5NPyzHf0ba4RSNf2vfzapwdNwMOdPurJ2BQBIWKpCT6FtN-EPv-IFW5xm3k40PdOlyVHTP3EJ15YXV0iWBHFSvRck82Sbdh0djt7TnhzWBe2OATJ1eJn30SI98SGZ14YwRl4VUPGYJ9GqemlJoEHwQnD4hnxDlZ-NzMLuOaD2bMCPibcFmiQc0BC84HX__ZeVfu3yWAKD" />
                     </div>
@@ -393,19 +397,21 @@
                                 <span class="material-symbols-outlined text-on-primary-container text-3xl"
                                     style="font-variation-settings: 'FILL' 1;">favorite</span>
                             </div>
-                            <h3 class="text-2xl font-bold text-on-surface mb-2">Cardiology Center</h3>
-                            <p class="text-on-surface-variant text-lg mb-6">Leading-edge heart health diagnostic and
-                                treatment using the latest non-invasive technologies.</p>
+                            <h3 class="text-2xl font-bold text-on-surface mb-2">Layanan Kesehatan Unggulan</h3>
+                            <p class="text-on-surface-variant text-lg mb-6">Didukung fasilitas dan tenaga medis untuk
+                                pelayanan kesehatan
+                                yang optimal.</p>
                             <div class="grid grid-cols-2 gap-4 w-full">
                                 <div
                                     class="bg-surface-container p-4 rounded-xl text-center hover:scale-105 transition-all">
                                     <p class="text-3xl font-black text-primary">24/7</p>
-                                    <p class="text-sm font-bold text-on-surface-variant">Emergency Care</p>
+                                    <p class="text-sm font-bold text-on-surface-variant">Pelayanan Darurat</p>
                                 </div>
                                 <div
                                     class="bg-surface-container p-4 rounded-xl text-center hover:scale-105 transition-all">
                                     <p class="text-3xl font-black text-secondary">15+</p>
-                                    <p class="text-sm font-bold text-on-surface-variant">Top Specialists</p>
+                                    <p class="text-sm font-bold text-on-surface-variant">Tenaga Medis Profesional
+                                    </p>
                                 </div>
                             </div>
                         </div>
@@ -442,9 +448,9 @@
                                 <span class="material-symbols-outlined text-2xl">app_registration</span>
                             </div>
                             <div>
-                                <h4 class="text-xl font-bold mb-2">Online Registration</h4>
-                                <p class="text-on-surface-variant">Skip the paperwork. Register in under 60 seconds
-                                    through our intuitive mobile app or website.</p>
+                                <h4 class="text-xl font-bold mb-2">Pendaftaran Online</h4>
+                                <p class="text-on-surface-variant">ambil antrian tanpa harus datang langsung ke lokasi
+                                </p>
                             </div>
                         </div>
                         <div
@@ -454,21 +460,23 @@
                                 <span class="material-symbols-outlined text-2xl">update</span>
                             </div>
                             <div>
-                                <h4 class="text-xl font-bold mb-2">Real-time Queue Tracking</h4>
-                                <p class="text-on-surface-variant">Don't sit in a waiting room. Track your appointment
-                                    status live and arrive just when it's your turn.</p>
+                                <h4 class="text-xl font-bold mb-2">Pantau Antrian Secara Real-Time</h4>
+                                <p class="text-on-surface-variant">Lihat nomor antrian yang sedang berjalan dan
+                                    estimasi waktu
+                                    layanan.</p>
                             </div>
                         </div>
                         <div
                             class="flex gap-6 items-start group hover:translate-x-2 transition-transform duration-300">
                             <div
                                 class="shrink-0 w-16 h-16 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary group-hover:bg-tertiary group-hover:text-white transition-all">
-                                <span class="material-symbols-outlined text-2xl">medication</span>
+                                <span class="material-symbols-outlined text-2xl">integration_instructions</span>
                             </div>
                             <div>
-                                <h4 class="text-xl font-bold mb-2">Integrated Pharmacy</h4>
-                                <p class="text-on-surface-variant">Prescriptions are sent instantly to our in-house
-                                    smart pharmacy for zero-wait pickup or home delivery.</p>
+                                <h4 class="text-xl font-bold mb-2">Pelayanan Terintegrasi</h4>
+                                <p class="text-on-surface-variant">Rekam medis pasien terintegrasi dengan BPJS
+                                    sehingga memudahkan
+                                    petugas medis dalam memberikan pelayanan</p>
                             </div>
                         </div>
                     </div>
@@ -487,20 +495,15 @@
                     class="absolute bottom-0 left-0 w-64 h-64 bg-black/10 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl">
                 </div>
                 <h2 class="text-4xl md:text-5xl font-black mb-6 relative z-10 flex flex-wrap justify-center gap-3">
-                    Ready for a Better Health Experience? <span
-                        class="material-symbols-outlined text-5xl">rocket_launch</span></h2>
-                <p class="text-xl text-white/90 mb-10 max-w-2xl mx-auto relative z-10">Join thousands of happy patients
-                    who have discovered that healthcare can be joyful, efficient, and human.</p>
+                    Siap Mendapatkan Pelayanan Tanpa Antri Lama?</h2>
+                <p class="text-xl text-white/90 mb-10 max-w-2xl mx-auto relative z-10">Ambil nomor antrian sekarang dan
+                    nikmati pelayanan yang lebih cepat
+                    dan teratur.</p>
                 <div class="relative z-10">
                     <a href="{{ route('login') }}"
                         class="bg-white text-primary px-12 py-5 rounded-full text-xl font-bold shadow-2xl hover:shadow-white/30 transition-all duration-300 hover:scale-105 flex items-center gap-3 w-fit mx-auto decoration-transparent">
-                        <span>Book Your First Visit</span>
+                        <span>Ambil Antrian Sekarang</span>
                     </a>
-                </div>
-                <div class="mt-10 flex gap-6 justify-center text-sm font-medium tracking-wide">
-                    <span class="flex items-center gap-1">⭐ 4.9 TrustScore</span>
-                    <span class="flex items-center gap-1">🎉 2000+ reviews</span>
-                    <span class="flex items-center gap-1">⚡ 98% satisfaction</span>
                 </div>
             </div>
         </section>
@@ -515,8 +518,8 @@
                 <div
                     class="text-xl font-black bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent flex items-center gap-1">
                     Puskesmas Jagapura <span class="material-symbols-outlined text-primary">favorite</span></div>
-                <p class="max-w-xs text-center md:text-left">© 2024 Puskesmas Jagapura. Keunggulan dalam Layanan
-                    Kesehatan.</p>
+                <p class="max-w-xs text-center md:text-left">© 2024 Puskesmas Jagapura. Melayani dengan Sepenuh Hati
+                </p>
             </div>
             <div class="flex gap-8 flex-wrap justify-center">
                 <a class="hover:text-primary transition-all hover:-translate-y-0.5 duration-200"
