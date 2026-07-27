@@ -26,24 +26,19 @@ class AntrianSeeder extends Seeder
             Carbon::now()->addDays(2),
         ];
         
-        $allNomorAntrian = [];
-        
         foreach ($dates as $date) {
             foreach ($polis as $poli) {
                 // Random jumlah antrian per poli per hari (5-15)
                 $antrianPerPoli = rand(5, 15);
                 
                 for ($i = 1; $i <= $antrianPerPoli; $i++) {
-                    // Generate unique nomor antrian
-                    do {
-                        $nomorAntrian = sprintf(
-                            '%s-%d',
-                            substr($poli->kode_poli, 0, 1),
-                            $i
-                        );
-                    } while (in_array($nomorAntrian, $allNomorAntrian));
-                    
-                    $allNomorAntrian[] = $nomorAntrian;
+                    // Generate unique nomor antrian per date
+                    $nomorAntrian = sprintf(
+                        '%s-%s-%d',
+                        $poli->kode_poli,
+                        $date->format('Ymd'),
+                        $i
+                    );
                     
                     $pasien = $pasiens->random();
                     $status = $statuses[array_rand($statuses)];
@@ -100,22 +95,18 @@ class AntrianSeeder extends Seeder
         
         // Add today's antrian with more realistic data
         $today = Carbon::now();
-        $todayNomorAntrian = [];
         
         foreach ($polis as $poli) {
             $antrianCount = rand(8, 15);
             
             for ($i = 1; $i <= $antrianCount; $i++) {
                 // Generate unique nomor antrian for today
-                do {
-                    $nomorAntrian = sprintf(
-                        '%s-%d',
-                        substr($poli->kode_poli, 0, 1),
-                        $i
-                    );
-                } while (in_array($nomorAntrian, $todayNomorAntrian));
-                
-                $todayNomorAntrian[] = $nomorAntrian;
+                $nomorAntrian = sprintf(
+                    '%s-%s-%d',
+                    $poli->kode_poli,
+                    $today->format('Ymd'),
+                    $i
+                );
                 
                 $pasien = $pasiens->random();
                 
