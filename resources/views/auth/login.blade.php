@@ -13,10 +13,10 @@
 <!-- Tab Switcher -->
 <div class="flex border-b border-surface-container-highest">
     <a href="{{ route('register') }}" class="flex-1 py-4 text-center text-sm font-bold text-secondary hover:text-primary transition-colors decoration-transparent">
-        Register
+        Daftar
     </a>
     <div class="flex-1 py-4 text-center text-sm font-bold text-primary border-b-4 border-primary bg-primary/5 cursor-default">
-        Login
+        Masuk
     </div>
 </div>
 @endsection

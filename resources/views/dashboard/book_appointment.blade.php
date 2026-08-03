@@ -1,9 +1,69 @@
 @extends('layouts.pasien')
 
-@section('title', 'Book Appointment')
+@section('title', 'Buat Janji Temu')
 
 @section('content')
 <div class="max-w-[1000px] mx-auto pb-12">
+    @if(session('popup_error'))
+        <div class="mb-6 bg-red-50 text-red-700 border border-red-200 rounded-2xl p-4 flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-red-600">error</span>
+                <p class="text-sm font-bold">{{ session('popup_error') }}</p>
+            </div>
+            <button onclick="this.parentElement.style.display='none'" class="text-red-600 hover:text-red-800"><span class="material-symbols-outlined">close</span></button>
+        </div>
+    @endif
+
+    @if(session('popup_success'))
+        <div class="mb-6 bg-green-50 text-green-700 border border-green-200 rounded-2xl p-4 flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-green-600">check_circle</span>
+                <p class="text-sm font-bold">{{ session('popup_success') }}</p>
+            </div>
+            <button onclick="this.parentElement.style.display='none'" class="text-green-600 hover:text-green-800"><span class="material-symbols-outlined">close</span></button>
+        </div>
+    @endif
+
+    @if($hasActiveTicket && $activeTicket)
+        <div class="mb-8 bg-amber-50 border border-amber-200 rounded-[2rem] p-6 flex items-start gap-4 shadow-sm">
+            <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined">info</span>
+            </div>
+            <div class="flex-1">
+                <h3 class="font-black text-amber-800">Anda sudah memiliki tiket aktif</h3>
+                <p class="text-sm text-amber-700 font-medium mt-1">
+                    Tiket <span class="font-black">{{ $activeTicket->nomor_antrian }}</span> untuk poli
+                    {{ $activeTicket->poli->nama_poli }}
+                    @if(\Carbon\Carbon::parse($activeTicket->tanggal)->isToday())
+                        hari ini
+                    @else
+                        pada {{ \Carbon\Carbon::parse($activeTicket->tanggal)->format('d M Y') }}
+                    @endif.
+                    Anda tidak dapat mengambil tiket baru hingga tiket tersebut selesai atau kedaluwarsa.
+                </p>
+                <a href="{{ route('pasien.checkin.page', ['ticket_id' => $activeTicket->id]) }}"
+                    class="inline-flex items-center gap-2 mt-3 bg-amber-500 hover:bg-amber-600 text-white px-6 py-2.5 rounded-full font-bold text-sm transition shadow-md">
+                    Cek Status & Check-in <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+    @else
+        <div class="mb-8 bg-[#e1f5fe]/60 border border-[#b3e5fc] rounded-[2rem] p-6 flex items-start gap-4 shadow-sm">
+            <div class="w-12 h-12 rounded-full bg-[#b3e5fc]/60 text-[#0288d1] flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined">info</span>
+            </div>
+            <div class="flex-1">
+                <h3 class="font-black text-[#01579b]">Cara mengambil tiket antrian</h3>
+                <ol class="text-sm text-[#0277bd] font-medium mt-1 list-decimal list-inside space-y-1">
+                    <li>Pilih poli tujuan di bawah ini.</li>
+                    <li>Pilih tanggal kunjungan dan tuliskan keluhan Anda.</li>
+                    <li>Setelah tiket dibuat, Anda akan langsung diarahkan ke halaman <b>Check-in</b> untuk konfirmasi
+                        kehadiran di lokasi Puskesmas.</li>
+                </ol>
+            </div>
+        </div>
+    @endif
+
     <div class="text-center mb-12">
         <h2 class="text-4xl font-black text-gray-900 leading-tight">Pilih Poli Tujuan</h2>
         <p class="text-[15px] text-[#7c51a1] font-medium mt-3">Silahkan pilih poliklinik yang ingin Anda tuju untuk pengambilan tiket antrian.</p>
@@ -55,8 +115,8 @@
                 </div>
 
                 {{-- Action Button --}}
-                <button onclick="openBookingModal('{{ $poli->id }}', '{{ addslashes($poli->nama_poli) }}')" class="w-full bg-[#d81b60] text-white py-4 rounded-full font-black text-sm hover:bg-[#c2185b] transition shadow-lg shadow-pink-500/20 active:scale-95 flex items-center justify-center gap-2 uppercase tracking-widest">
-                    Pilih Poli <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                <button onclick="openBookingModal('{{ $poli->id }}', '{{ addslashes($poli->nama_poli) }}')" {{ $hasActiveTicket ? 'disabled' : '' }} class="w-full bg-[#d81b60] text-white py-4 rounded-full font-black text-sm hover:bg-[#c2185b] transition shadow-lg shadow-pink-500/20 active:scale-95 flex items-center justify-center gap-2 uppercase tracking-widest {{ $hasActiveTicket ? 'opacity-40 cursor-not-allowed hover:bg-[#d81b60] active:scale-100 shadow-none' : '' }}">
+                    {{ $hasActiveTicket ? 'Tiket Aktif Tersedia' : 'Pilih Poli' }} <span class="material-symbols-outlined text-lg">{{ $hasActiveTicket ? 'lock' : 'arrow_forward' }}</span>
                 </button>
             </div>
         @endforeach
@@ -72,7 +132,7 @@
                     <span class="material-symbols-outlined text-2xl">local_hospital</span>
                 </div>
                 <div>
-                    <h3 class="text-xl font-black text-gray-900" id="modal-poli-name">Booking Poli</h3>
+                    <h3 class="text-xl font-black text-gray-900" id="modal-poli-name">Buat Janji Temu</h3>
                     <p class="text-xs font-medium text-gray-500">Pilih tanggal kunjungan Anda</p>
                 </div>
             </div>
@@ -96,6 +156,16 @@
                 <p class="text-[10px] text-gray-400 mt-2 italic font-medium">Layanan buka mulai pukul 08:00 - 15:00 WIB.</p>
             </div>
 
+            {{-- Keluhan --}}
+            <div>
+                <label class="block text-[11px] font-black text-gray-400 uppercase tracking-[0.2em] mb-3">Keluhan</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-4 top-4 text-gray-400 pointer-events-none">notes</span>
+                    <textarea name="keluhan" rows="3" required minlength="10" maxlength="500" placeholder="Minimal 10 karakter. Contoh: Sakit kepala dan demam sejak 2 hari yang lalu..."
+                        class="w-full bg-gray-50 border border-gray-100 rounded-2xl pl-12 pr-4 py-4 focus:outline-none focus:ring-4 focus:ring-[#d81b60]/10 focus:border-[#d81b60] text-gray-800 font-bold text-sm transition-all resize-none"></textarea>
+                </div>
+            </div>
+
             <button type="submit" class="w-full mt-2 bg-[#d81b60] text-white py-4.5 rounded-full font-black text-sm hover:bg-[#c2185b] transition shadow-xl shadow-pink-500/30 flex items-center justify-center gap-2 uppercase tracking-[0.15em]">
                 Ambil Tiket Antrian <span class="material-symbols-outlined text-xl">confirmation_number</span>
             </button>
@@ -107,7 +177,7 @@
 <script>
     function openBookingModal(poliId, poliName) {
         document.getElementById('modal-poli-id').value = poliId;
-        document.getElementById('modal-poli-name').innerText = 'Booking ' + poliName;
+        document.getElementById('modal-poli-name').innerText = 'Buat Janji Temu ' + poliName;
         const modal = document.getElementById('modal-booking');
         modal.classList.remove('hidden');
         modal.classList.add('flex');

@@ -29,7 +29,7 @@
         @csrf
 
         {{-- Token --}}
-        <input type="hidden" name="token" value="{{ $request->route('token') }}">
+        <input type="hidden" name="token" value="{{ $token }}">
 
         {{-- Email (readonly context) --}}
         <div>
@@ -40,7 +40,7 @@
                     id="email"
                     type="email"
                     name="email"
-                    value="{{ old('email', $request->email) }}"
+                    value="{{ old('email', $email) }}"
                     required
                     autocomplete="email"
                     placeholder="nama@email.com"

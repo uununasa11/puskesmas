@@ -1,14 +1,14 @@
 @extends('layouts.admin')
 
-@section('title', 'Clinic Quotas')
-@section('page-title', 'Clinic Quotas')
+@section('title', 'Kuota Poli')
+@section('page-title', 'Kuota Poli')
 
 @section('content')
 <div class="flex flex-col gap-8">
     {{-- Header & Logic --}}
     <div class="bg-white rounded-[2rem] p-8 shadow-sm border border-pink-50 flex flex-wrap items-center justify-between gap-6">
         <div>
-            <h2 class="text-2xl font-black text-gray-900">Queue & Quota Control</h2>
+            <h2 class="text-2xl font-black text-gray-900">Kontrol Antrian & Kuota</h2>
             <p class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mt-1">Atur kapasitas harian unit layanan kesehatan</p>
         </div>
         
@@ -33,9 +33,9 @@
             {{-- Status Badge --}}
             <div class="absolute top-8 right-8">
                 @if($q['is_custom'])
-                    <span class="bg-amber-50 text-amber-600 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border border-amber-100">Customized</span>
+                    <span class="bg-amber-50 text-amber-600 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border border-amber-100">Khusus</span>
                 @else
-                    <span class="bg-gray-50 text-gray-400 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border border-gray-100">Default</span>
+                    <span class="bg-gray-50 text-gray-400 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border border-gray-100">Bawaan</span>
                 @endif
             </div>
 
@@ -52,11 +52,11 @@
             {{-- Stats --}}
             <div class="grid grid-cols-2 gap-4 mb-8">
                 <div class="bg-gray-50 rounded-2xl p-4 border border-gray-100">
-                    <p class="text-[9px] font-black text-gray-400 uppercase mb-1">Default</p>
+                    <p class="text-[9px] font-black text-gray-400 uppercase mb-1">Bawaan</p>
                     <p class="text-lg font-black text-gray-900">{{ $q['default_quota'] }}</p>
                 </div>
                 <div class="bg-pink-50 rounded-2xl p-4 border border-pink-100">
-                    <p class="text-[9px] font-black text-pink-500 uppercase mb-1">Today</p>
+                    <p class="text-[9px] font-black text-pink-500 uppercase mb-1">Hari Ini</p>
                     <p class="text-lg font-black text-pink-600">{{ $q['current_quota'] }}</p>
                 </div>
             </div>
@@ -65,7 +65,7 @@
             <div class="mt-auto pt-6 border-t border-gray-50 flex items-center gap-3">
                 <button onclick="openQuotaModal('{{ $q['id'] }}', '{{ $q['nama'] }}', '{{ $q['current_quota'] }}')" 
                         class="flex-1 bg-gray-900 text-white py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-black transition shadow-lg shadow-gray-200">
-                    Update Quota
+                    Perbarui Kuota
                 </button>
                 @if($q['is_custom'])
                 <form action="{{ route('admin.clinic-quotas.reset', $q['id']) }}" method="POST" onsubmit="return confirm('Kembalikan ke kuota default?')">
@@ -88,7 +88,7 @@
                 <button onclick="closeQuotaModal()" class="absolute top-6 right-6 text-gray-400 hover:text-white transition">
                     <span class="material-symbols-outlined">close</span>
                 </button>
-                <h3 class="text-xl font-black mb-1">Update Daily Quota</h3>
+                <h3 class="text-xl font-black mb-1">Perbarui Kuota Harian</h3>
                 <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest" id="modal-clinic-name">Poliklinik</p>
             </div>
             

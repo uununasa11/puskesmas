@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
-@section('title', 'Visit Reports')
-@section('page-title', 'Visit Reports')
+@section('title', 'Laporan Kunjungan')
+@section('page-title', 'Laporan Kunjungan')
 
 @section('content')
 <div class="flex flex-col gap-8">
@@ -38,7 +38,7 @@
         <div class="ml-auto flex items-center gap-3">
             <button class="bg-[#2d5a52] text-white px-6 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 shadow-lg shadow-teal-900/10 hover:scale-[1.02] transition">
                 <span class="material-symbols-outlined text-[18px]">download_for_offline</span>
-                Export Report
+                Ekspor Laporan
             </button>
         </div>
     </div>
@@ -74,8 +74,8 @@
             <div class="absolute -right-4 -bottom-4 opacity-10">
                 <span class="material-symbols-outlined text-8xl">analytics</span>
             </div>
-            <p class="text-[10px] font-black text-pink-200 uppercase tracking-widest mb-2">Health Pulse</p>
-            <h3 class="text-xl font-black leading-tight">System Status<br>Balanced</h3>
+            <p class="text-[10px] font-black text-pink-200 uppercase tracking-widest mb-2">Denyut Kesehatan</p>
+            <h3 class="text-xl font-black leading-tight">Status Sistem<br>Seimbang</h3>
         </div>
     </div>
 
@@ -100,7 +100,7 @@
                         <i class="{{ $stat['poli']->icon ?? 'fa-solid fa-hospital' }} text-sm"></i>
                     </div>
                     <div class="px-2 py-1 rounded-lg text-[9px] font-black {{ $isFull ? 'bg-red-50 text-red-500' : 'bg-green-50 text-green-500' }} uppercase tracking-widest">
-                        {{ $isFull ? 'FULL' : 'READY' }}
+                        {{ $isFull ? 'PENUH' : 'TERSEDIA' }}
                     </div>
                 </div>
                 <h3 class="text-sm font-black text-gray-900 mb-1">{{ $stat['poli']->nama_poli }}</h3>
@@ -145,7 +145,7 @@
                         $duration = '--';
                         if($log->check_in_at && ($log->dipanggil_at || $log->selesai_at)) {
                             $end = $log->selesai_at ?? now();
-                            $duration = $log->check_in_at->diffInMinutes($end) . 'm';
+                            $duration = $log->check_in_at->diffInMinutes($end) . ' mnt';
                         }
                     @endphp
                     <tr class="border-b border-gray-50 hover:bg-gray-50/30 transition group">
@@ -155,9 +155,9 @@
                         <td class="px-8 py-5">
                             <span class="text-xs font-mono font-bold bg-gray-100 text-gray-700 px-2 py-1 rounded-lg">{{ $log->nomor_antrian }}</span>
                         </td>
-                        <td class="px-8 py-5 text-gray-900 font-black uppercase">{{ $log->pasien->name ?? 'Unknown' }}</td>
+                        <td class="px-8 py-5 text-gray-900 font-black uppercase">{{ $log->pasien->name ?? 'Tidak Dikenal' }}</td>
                         <td class="px-8 py-5">
-                            <span class="inline-block px-3 py-1 bg-pink-50 text-pink-600 text-[10px] font-black rounded-full uppercase tracking-tighter">{{ $log->poli->nama_poli ?? 'General' }}</span>
+                            <span class="inline-block px-3 py-1 bg-pink-50 text-pink-600 text-[10px] font-black rounded-full uppercase tracking-tighter">{{ $log->poli->nama_poli ?? 'Umum' }}</span>
                         </td>
                         <td class="px-8 py-5 font-bold text-gray-600">{{ $duration }}</td>
                         <td class="px-8 py-5">

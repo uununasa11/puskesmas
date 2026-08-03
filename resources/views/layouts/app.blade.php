@@ -4,7 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Puskesmas') | CandyClinic</title>
+    <title>@yield('title', 'Puskesmas') | Puskesmas Jagapura</title>
+    <link rel="icon" type="image/png" href="{{ asset('assets/logo.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('assets/logo.png') }}">
+    <link rel="stylesheet" href="{{ asset('vendor/fontawesome/css/all.min.css') }}">
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
@@ -88,8 +91,8 @@
                         {{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 1)) }}
                     </div>
                     <div class="hidden sm:block">
-                        <p class="text-sm font-semibold leading-none">{{ auth()->user()->name ?? 'User' }}</p>
-                        <p class="text-xs text-on-surface-variant">{{ ucfirst(auth()->user()->role ?? 'user') }}</p>
+                        <p class="text-sm font-semibold leading-none">{{ auth()->user()->name ?? 'Pengguna' }}</p>
+                        <p class="text-xs text-on-surface-variant">{{ ucfirst(auth()->user()->role ?? 'pengguna') }}</p>
                     </div>
                 </div>
             </div>
@@ -114,7 +117,7 @@
 
         {{-- Footer --}}
         <footer class="px-6 py-3 text-center text-xs text-on-surface-variant border-t border-outline-variant/30">
-            © {{ date('Y') }} CandyClinic — Puskesmas Management System
+            © {{ date('Y') }} Puskesmas Jagapura — Sistem Manajemen Puskesmas
         </footer>
     </div>
 

@@ -24,8 +24,8 @@
             <div class="mb-6 text-center">
                 <div class="relative inline-block">
                     <div id="avatarPreview" class="w-32 h-32 rounded-full bg-pink-100 flex items-center justify-center mx-auto mb-3 overflow-hidden">
-                        @if($doctor->avatar)
-                            <img src="{{ Storage::url($doctor->avatar) }}" class="w-full h-full object-cover">
+                        @if($doctor->photo)
+                            <img src="{{ asset('storage/' . $doctor->photo) }}" class="w-full h-full object-cover">
                         @else
                             <span class="material-symbols-outlined text-5xl text-[#d81b60]">person</span>
                         @endif
@@ -33,11 +33,11 @@
                     <label for="avatar" class="absolute bottom-0 right-0 bg-white rounded-full p-1 shadow-md cursor-pointer">
                         <span class="material-symbols-outlined text-[18px] text-pink-600">camera_alt</span>
                     </label>
-                    <input type="file" name="avatar" id="avatar" class="hidden" accept="image/*" onchange="previewAvatar(this)">
+                    <input type="file" name="photo" id="avatar" class="hidden" accept="image/*" onchange="previewAvatar(this)">
                 </div>
                 <p class="text-xs text-gray-400 mt-2">Upload foto profil (opsional, maks 2MB)</p>
-                @if($doctor->avatar)
-                    <p class="text-xs text-gray-400 mt-1">Foto saat ini: {{ basename($doctor->avatar) }}</p>
+                @if($doctor->photo)
+                    <p class="text-xs text-gray-400 mt-1">Foto saat ini: {{ basename($doctor->photo) }}</p>
                 @endif
             </div>
             

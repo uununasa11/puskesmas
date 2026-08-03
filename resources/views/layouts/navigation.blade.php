@@ -15,7 +15,7 @@
 
         {{-- ===== ADMIN MENU ===== --}}
         @if (auth()->check() && auth()->user()->role === 'admin')
-            <p class="text-xs font-bold text-on-surface-variant/60 uppercase tracking-widest px-3 pt-2 pb-1">Admin Panel
+            <p class="text-xs font-bold text-on-surface-variant/60 uppercase tracking-widest px-3 pt-2 pb-1">Panel Admin
             </p>
 
             <a href="{{ route('admin.dashboard') }}"
@@ -36,7 +36,7 @@
             </a>
             <a href="{{ route('admin.health-tips.index') }}"
                 class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-on-surface {{ request()->routeIs('admin.health-tips.*') ? 'active' : '' }}">
-                <span class="material-symbols-outlined text-xl sidebar-icon">lightbulb</span> Health Tips
+                <span class="material-symbols-outlined text-xl sidebar-icon">lightbulb</span> Tips Kesehatan
             </a>
             <a href="{{ route('admin.visit-reports.index') }}"
                 class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-on-surface {{ request()->routeIs('admin.visit-reports.*') ? 'active' : '' }}">

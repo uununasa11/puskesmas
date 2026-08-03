@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Models\LaporanKunjungan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class DoctorController extends Controller
@@ -34,9 +36,10 @@ class DoctorController extends Controller
             'phone' => 'nullable|string|max:20',
             'address' => 'nullable|string',
             'birth_date' => 'nullable|date',
+            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
         ]);
 
-        User::create([
+        $data = [
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
@@ -45,7 +48,13 @@ class DoctorController extends Controller
             'phone' => $request->phone,
             'address' => $request->address,
             'birth_date' => $request->birth_date,
-        ]);
+        ];
+
+        if ($request->hasFile('photo')) {
+            $data['photo'] = $request->file('photo')->store('doctors/photos', 'public');
+        }
+
+        User::create($data);
 
         return redirect()->route('admin.doctors.index')
             ->with('success', 'Dokter berhasil ditambahkan.');
@@ -75,6 +84,7 @@ class DoctorController extends Controller
             'phone' => 'nullable|string|max:20',
             'address' => 'nullable|string',
             'birth_date' => 'nullable|date',
+            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
         ]);
 
         $data = [
@@ -91,6 +101,13 @@ class DoctorController extends Controller
             $data['password'] = Hash::make($request->password);
         }
 
+        if ($request->hasFile('photo')) {
+            if ($doctor->photo) {
+                Storage::disk('public')->delete($doctor->photo);
+            }
+            $data['photo'] = $request->file('photo')->store('doctors/photos', 'public');
+        }
+
         $doctor->update($data);
 
         return redirect()->route('admin.doctors.index')
@@ -103,8 +120,8 @@ class DoctorController extends Controller
         
         // Cek apakah dokter memiliki relasi data
         if ($doctor->jadwalDokter()->exists() || 
-            $doctor->antrianSebagaiDokter()->exists() || 
-            $doctor->resepSebagaiDokter()->exists()) {
+            $doctor->resepSebagaiDokter()->exists() || 
+            LaporanKunjungan::where('dokter_id', $doctor->id)->exists()) {
             return redirect()->route('admin.doctors.index')
                 ->with('error', 'Dokter tidak dapat dihapus karena memiliki data terkait (jadwal, antrian, atau resep).');
         }

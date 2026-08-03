@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Portal Admin') | Puskesmas Jagapura</title>
+    <link rel="icon" type="image/png" href="{{ asset('assets/logo.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('assets/logo.png') }}">
+    <link rel="stylesheet" href="{{ asset('vendor/fontawesome/css/all.min.css') }}">
     <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
@@ -113,30 +116,30 @@
             <div class="flex flex-col items-center text-center pt-2 pb-8">
                 <div
                     class="w-16 h-16 rounded-full bg-primary-light flex items-center justify-center mb-3 ring-2 ring-primary/20 overflow-hidden">
-                    @if (auth()->user()->avatar ?? false)
-                        <img src="{{ auth()->user()->avatar }}" class="w-full h-full object-cover" alt="avatar">
+                    @if (auth()->user()->photo)
+                        <img src="{{ asset('storage/' . auth()->user()->photo) }}" class="w-full h-full object-cover" alt="avatar">
                     @else
                         <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=f8bbd9&color=d81b60"
                             class="w-full h-full object-cover" alt="avatar">
                     @endif
                 </div>
-                <p class="text-primary font-black text-sm leading-tight">Welcome back!</p>
-                <p class="text-muted text-xs mt-0.5 font-medium">Stay healthy & joyful</p>
+                <p class="text-primary font-black text-sm leading-tight">Selamat datang kembali!</p>
+                <p class="text-muted text-xs mt-0.5 font-medium">Tetap sehat & bahagia</p>
             </div>
 
             {{-- Navigation --}}
             <nav class="flex flex-col gap-1 flex-1">
                 <a href="{{ route('admin.clinic-quotas.index') }}"
                     class="nav-item {{ request()->routeIs('admin.clinic-quotas.*') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">chair_alt</span> Clinic Quotas
+                    <span class="material-symbols-outlined">chair_alt</span> Kuota Poli
                 </a>
                 <a href="{{ route('admin.patient-checkins.index') }}"
                     class="nav-item {{ request()->routeIs('admin.patient-checkins.*') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">how_to_reg</span> Patient Check-ins
+                    <span class="material-symbols-outlined">how_to_reg</span> Check-in Pasien
                 </a>
                 <a href="{{ route('admin.queue-control.index') }}"
                     class="nav-item {{ request()->routeIs('admin.queue-control.*') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">campaign</span> Queue Control
+                    <span class="material-symbols-outlined">campaign</span> Kontrol Antrian
                 </a>
                 <a href="{{ route('admin.display') }}" target="_blank"
                     class="nav-item {{ request()->routeIs('admin.display') && !request()->routeIs('*.pemeriksaan') ? 'active' : '' }}">
@@ -148,23 +151,27 @@
                 </a>
                 <a href="{{ route('admin.reset-queues.index') }}"
                     class="nav-item {{ request()->routeIs('admin.reset-queues.*') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">history</span> Reset Queues
+                    <span class="material-symbols-outlined">history</span> Reset Antrian
                 </a>
                 <a href="{{ route('admin.visit-reports.index') }}"
                     class="nav-item {{ request()->routeIs('admin.visit-reports.*') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">bar_chart</span> Visit Reports
+                    <span class="material-symbols-outlined">bar_chart</span> Laporan Kunjungan
                 </a>
                 <a href="{{ route('admin.health-tips.index') }}"
                     class="nav-item {{ request()->routeIs('admin.health-tips.*') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">lightbulb</span> Health Tips
+                    <span class="material-symbols-outlined">lightbulb</span> Tips Kesehatan
                 </a>
                 <a href="{{ route('admin.doctors.index') }}"
                     class="nav-item {{ request()->routeIs('admin.doctors.*') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">medical_information</span> Doctors
+                    <span class="material-symbols-outlined">medical_information</span> Dokter
                 </a>
                 <a href="{{ route('admin.clinics.index') }}"
                     class="nav-item {{ request()->routeIs('admin.clinics.*') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">local_hospital</span> Clinics
+                    <span class="material-symbols-outlined">local_hospital</span> Poli
+                </a>
+                <a href="{{ route('admin.settings') }}"
+                    class="nav-item {{ request()->routeIs('admin.settings') ? 'active' : '' }}">
+                    <span class="material-symbols-outlined">settings</span> Pengaturan Lokasi
                 </a>
             </nav>
 
@@ -175,7 +182,7 @@
                 <button
                     class="w-full bg-[#df3d8b] text-white text-sm font-bold py-3 px-4 rounded-full hover:bg-primary transition-colors shadow flex items-center justify-center gap-2 mb-6">
                     <span class="material-symbols-outlined text-lg">podcasts</span>
-                    Emergency Alert
+                    Peringatan Darurat
                 </button>
 
                 <div class="flex items-center gap-3 px-2">

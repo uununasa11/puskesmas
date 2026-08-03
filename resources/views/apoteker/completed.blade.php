@@ -1,23 +1,23 @@
 @extends('layouts.apoteker')
-@section('title', 'Completed Orders')
+@section('title', 'Pesanan Selesai')
 
 @section('content')
 <div class="flex flex-col gap-6 h-full">
     {{-- Header --}}
     <div class="flex items-start justify-between">
         <div>
-            <span class="inline-block px-3 py-1 bg-pink-50 text-[#d81b60] text-[9px] font-black uppercase tracking-widest rounded-full border border-pink-100 mb-3">PHARMACY LOGS</span>
-            <h2 class="text-3xl font-black text-gray-900">Completed Orders</h2>
-            <p class="text-xs text-gray-400 font-medium mt-1">Manage and track prescriptions ready for pickup or already collected.</p>
+            <span class="inline-block px-3 py-1 bg-pink-50 text-[#d81b60] text-[9px] font-black uppercase tracking-widest rounded-full border border-pink-100 mb-3">LOG FARMASI</span>
+            <h2 class="text-3xl font-black text-gray-900">Pesanan Selesai</h2>
+            <p class="text-xs text-gray-400 font-medium mt-1">Kelola dan pantau resep yang siap diambil atau sudah diambil.</p>
         </div>
         {{-- Filter Tabs --}}
         <div class="flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-gray-100 shadow-sm">
             <a href="{{ route('apoteker.completed', ['filter' => 'today', 'search' => $search]) }}"
-               class="px-4 py-2 text-xs font-black rounded-xl transition {{ $filter === 'today' ? 'bg-[#d81b60] text-white shadow' : 'text-gray-500 hover:bg-gray-50' }}">Today</a>
+               class="px-4 py-2 text-xs font-black rounded-xl transition {{ $filter === 'today' ? 'bg-[#d81b60] text-white shadow' : 'text-gray-500 hover:bg-gray-50' }}">Hari Ini</a>
             <a href="{{ route('apoteker.completed', ['filter' => 'week', 'search' => $search]) }}"
-               class="px-4 py-2 text-xs font-black rounded-xl transition {{ $filter === 'week' ? 'bg-[#d81b60] text-white shadow' : 'text-gray-500 hover:bg-gray-50' }}">Weekly</a>
+               class="px-4 py-2 text-xs font-black rounded-xl transition {{ $filter === 'week' ? 'bg-[#d81b60] text-white shadow' : 'text-gray-500 hover:bg-gray-50' }}">Mingguan</a>
             <div class="flex items-center gap-1.5 px-3 py-2 text-xs font-black text-gray-500 cursor-pointer hover:bg-gray-50 rounded-xl">
-                <span class="material-symbols-outlined text-[15px]">tune</span> Filters
+                <span class="material-symbols-outlined text-[15px]">tune</span> Filter
             </div>
         </div>
     </div>
@@ -35,7 +35,7 @@
                 <span class="material-symbols-outlined text-[20px]">inventory_2</span>
             </div>
             <div>
-                <p class="text-[10px] font-bold text-teal-600 uppercase tracking-widest">Ready for Pickup</p>
+                <p class="text-[10px] font-bold text-teal-600 uppercase tracking-widest">Siap Diambil</p>
                 <p class="text-3xl font-black text-gray-900 leading-none mt-1">{{ $readyCount }}</p>
             </div>
         </div>
@@ -44,7 +44,7 @@
                 <span class="material-symbols-outlined text-[20px]">task_alt</span>
             </div>
             <div>
-                <p class="text-[10px] font-bold text-[#2d7a6e] uppercase tracking-widest">Collected Today</p>
+                <p class="text-[10px] font-bold text-[#2d7a6e] uppercase tracking-widest">Diambil Hari Ini</p>
                 <p class="text-3xl font-black text-gray-900 leading-none mt-1">{{ $takenCount }}</p>
             </div>
         </div>
@@ -53,8 +53,8 @@
                 <span class="material-symbols-outlined text-[20px]">timer</span>
             </div>
             <div>
-                <p class="text-[10px] font-bold text-[#d81b60] uppercase tracking-widest">Avg. Processing Time</p>
-                <p class="text-3xl font-black text-gray-900 leading-none mt-1">{{ $avgMinutes }}<span class="text-base font-bold text-gray-400 ml-1">min</span></p>
+                <p class="text-[10px] font-bold text-[#d81b60] uppercase tracking-widest">Rata-rata Waktu Proses</p>
+                <p class="text-3xl font-black text-gray-900 leading-none mt-1">{{ $avgMinutes }}<span class="text-base font-bold text-gray-400 ml-1">mnt</span></p>
             </div>
         </div>
     </div>
@@ -65,11 +65,11 @@
             <table class="w-full text-left">
                 <thead>
                     <tr class="bg-gray-50/50">
-                        <th class="px-8 py-4 text-[9px] font-black text-[#d81b60] uppercase tracking-widest">Prescription ID</th>
-                        <th class="px-8 py-4 text-[9px] font-black text-[#d81b60] uppercase tracking-widest">Patient Name</th>
-                        <th class="px-8 py-4 text-[9px] font-black text-[#d81b60] uppercase tracking-widest">Time Completed</th>
+                        <th class="px-8 py-4 text-[9px] font-black text-[#d81b60] uppercase tracking-widest">ID Resep</th>
+                        <th class="px-8 py-4 text-[9px] font-black text-[#d81b60] uppercase tracking-widest">Nama Pasien</th>
+                        <th class="px-8 py-4 text-[9px] font-black text-[#d81b60] uppercase tracking-widest">Waktu Selesai</th>
                         <th class="px-8 py-4 text-[9px] font-black text-[#d81b60] uppercase tracking-widest">Status</th>
-                        <th class="px-8 py-4 text-[9px] font-black text-[#d81b60] uppercase tracking-widest">Action</th>
+                        <th class="px-8 py-4 text-[9px] font-black text-[#d81b60] uppercase tracking-widest">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -88,7 +88,7 @@
                                 <div class="w-9 h-9 rounded-full bg-{{ $c }}-100 text-{{ $c }}-600 font-black text-xs flex items-center justify-center shrink-0">
                                     {{ $initials }}
                                 </div>
-                                <span class="font-black text-gray-900 uppercase text-sm">{{ $r->pasien->name ?? 'Unknown' }}</span>
+                                <span class="font-black text-gray-900 uppercase text-sm">{{ $r->pasien->name ?? 'Tidak Dikenal' }}</span>
                             </div>
                         </td>
                         <td class="px-8 py-5">
@@ -99,11 +99,11 @@
                         <td class="px-8 py-5">
                             @if($r->status === 'siap_ambil')
                             <span class="px-3 py-1.5 bg-teal-50 text-teal-600 rounded-full text-[9px] font-black border border-teal-100 flex items-center gap-1.5 w-fit">
-                                <span class="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse"></span> Ready for Pickup
+                                <span class="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse"></span> Siap Diambil
                             </span>
                             @else
                             <span class="px-3 py-1.5 bg-gray-100 text-gray-400 rounded-full text-[9px] font-black flex items-center gap-1.5 w-fit">
-                                <span class="w-1.5 h-1.5 rounded-full bg-gray-300"></span> Collected
+                                <span class="w-1.5 h-1.5 rounded-full bg-gray-300"></span> Diambil
                             </span>
                             @endif
                         </td>
@@ -138,7 +138,7 @@
 
         @if($completed->hasPages())
         <div class="px-8 py-4 border-t border-gray-50 flex items-center justify-between">
-            <p class="text-[10px] font-bold text-gray-400">Showing {{ $completed->firstItem() }}–{{ $completed->lastItem() }} of {{ $completed->total() }} completed prescriptions</p>
+            <p class="text-[10px] font-bold text-gray-400">Menampilkan {{ $completed->firstItem() }}–{{ $completed->lastItem() }} dari {{ $completed->total() }} resep selesai</p>
             <div class="flex items-center gap-2">
                 @if($completed->onFirstPage())
                 <span class="w-8 h-8 flex items-center justify-center rounded-full text-gray-200"><span class="material-symbols-outlined text-[18px]">chevron_left</span></span>

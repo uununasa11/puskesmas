@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Puskesmas Jagapura | Layanan Kesehatan Terpercaya</title>
+    <link rel="icon" type="image/png" href="{{ asset('assets/logo.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('assets/logo.png') }}">
+    <link rel="stylesheet" href="{{ asset('vendor/fontawesome/css/all.min.css') }}">
     <!-- Tailwind + Google Fonts + Material Icons -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link
@@ -251,24 +254,25 @@
         <nav class="flex justify-between items-center px-6 md:px-10 h-20 max-w-7xl mx-auto font-['DM_Sans'] font-bold">
             <div class="text-2xl font-black tracking-tight cursor-pointer group flex items-center gap-1">
                 <span
-                    class="material-symbols-outlined text-primary text-3xl group-hover:scale-110 transition-transform duration-200 h-12 w-12 mr-4"><img
-                        src="{{ asset('assets/logo.png') }}" alt="Logo"></span>
+                    class="group-hover:scale-110 transition-transform duration-200 h-12 w-12 mr-4 inline-flex items-center justify-center"><img
+                        src="{{ asset('assets/logo.png') }}" alt="Logo"
+                        class="h-12 w-12 object-contain rounded-full"></span>
                 <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Puskesmas
                     Jagapura</span>
             </div>
             <div class="hidden md:flex items-center gap-8 text-base">
                 <a class="text-on-surface/80 hover:text-primary transition-all duration-300 relative after:absolute after:bottom-[-6px] after:left-0 after:w-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
-                    href="#">Services</a>
+                    href="#layanan">Layanan</a>
                 <a class="text-on-surface/80 hover:text-primary transition-all duration-300 relative after:absolute after:bottom-[-6px] after:left-0 after:w-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
-                    href="#">Specialists</a>
+                    href="{{ route('spesialis') }}">Spesialis</a>
                 <a class="text-on-surface/80 hover:text-primary transition-all duration-300 relative after:absolute after:bottom-[-6px] after:left-0 after:w-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
-                    href="#">About</a>
+                    href="{{ route('tentang') }}">Tentang</a>
                 <a class="text-on-surface/80 hover:text-primary transition-all duration-300 relative after:absolute after:bottom-[-6px] after:left-0 after:w-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
-                    href="#">Contact</a>
+                    href="{{ route('kontak') }}">Kontak</a>
             </div>
             <a href="{{ route('login') }}"
                 class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-bold shadow-md hover:shadow-xl transition-all duration-300 active:scale-95 flex items-center gap-2 group decoration-transparent">
-                <span>Book Now</span>
+                <span>Daftar Sekarang</span>
                 <span
                     class="material-symbols-outlined text-lg group-hover:translate-x-1 transition">arrow_forward</span>
             </a>
@@ -301,11 +305,11 @@
                             <span>Ambil Antrian
                                 Sekarang</span>
                         </a>
-                        <button
-                            class="bg-white/70 backdrop-blur-sm border-2 border-primary/30 text-primary px-8 py-4 rounded-full text-lg font-bold hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 flex items-center gap-2">
+                        <a href="{{ route('tentang') }}"
+                            class="bg-white/70 backdrop-blur-sm border-2 border-primary/30 text-primary px-8 py-4 rounded-full text-lg font-bold hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 flex items-center gap-2 decoration-transparent">
                             Lihat Informasi
                             Puskesmas
-                        </button>
+                        </a>
                     </div>
                 </div>
                 <div class="relative scroll-reveal" style="transition-delay: 0.1s;">
@@ -316,7 +320,7 @@
                         class="relative rounded-2xl overflow-hidden shadow-2xl rotate-1 hover:rotate-0 transition-all duration-700 ease-out">
                         <img alt="Modern Medical Facility"
                             class="w-full h-[500px] object-cover hover:scale-105 transition duration-700"
-                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZA4GgUcAzNLrheS1S7KN_-RbQ1S2FXwsvIdjZ4QedDJ39ZcsspUNyVrxv4-6e38PxXVEwIAuiAkx6SA_E6RcxQ-4vwt2FOhy_omAN6GPgMlNKubG_5lmP2oXrxIQU6s259TGl1UdQEcrOv6y-L6TCuKMyjLyw5dIfNb06rQKmmfdR1ELRZHgkI9wuJqqm0WlzbnX5DvZ3RUwh9O_9PdyFTAmufDMLoDYXEYdJJIe6nDrYCi25lB6iVv2itQOrt5OkUdotYXsi6MPp" />
+                            src="{{ asset('assets/images/hero-clinic.jpg') }}" />
                     </div>
                     <div
                         class="absolute -bottom-6 -left-6 bg-white/90 backdrop-blur-md p-5 rounded-2xl shadow-xl hover-lift flex items-center gap-4 border border-white/40">
@@ -360,7 +364,7 @@
                         </p>
                         <img alt="General Medicine Consultation"
                             class="rounded-xl h-48 w-full object-cover transition-all duration-500 group-hover:scale-[1.02]"
-                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBVe1WiEb3HDUT3iHD3JG-Ug2Aawwjc5z8-t_F37CA09cYyAA84-YQf4nNJHApQh61Og1gTbhJ14n36e4_naonH_FfILfTigNTIUNvnJyAR7sD1i8jpRfoEklq1fnADk2490ZgWKIDm4Qwv0A8aAxyT7xXzk_ifa1uq4OEw421E0snzOW9dp5chhfb0ei6QzhoMu0vND3gn51K8PB6oK5EfgUKoHsYeJyf3BUDbsgCAYgxh74ZuDNjP4RM_Zf8eDj93R6xkaZL-tXi" />
+                            src="{{ asset('assets/images/konsultasi.jpg') }}" />
                     </div>
                     <!-- Pediatrics -->
                     <div
@@ -374,7 +378,7 @@
                             penanganan medis khusus anak. Pemeriksaan rutin, imunisasi, dan konsultasi tumbuh kembang
                             yang menyenangkan bagi si kecil.</p>
                         <img alt="Pediatrics Care" class="rounded-xl h-32 w-full object-cover mt-auto transition-all"
-                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNx6fPbC3Ur4V3FRRRIfICmTQDJsPPZoMUqcKvkcmPqD7qBDHC3errE3tePAFPw04YV5TMg5TfmYQpCGEYFmYg-9DlewJYyoD8eJxtKlV-0_Xk8YM1ZpYXQyfHz6nK-QrNZjDr6p3AJ0VftFUsaVQgfCTN1lT2gVZlmBfXDZyd-N9MWw78w8Lxi_lbpcpYRD6T4EfvsSa3BHLVA_d9bks7tZfVtFfg0SXK0HcKzD62EpSP5T_OwvtKjSraVLPKSRRfJeUbDKjGFBLG" />
+                            src="{{ asset('assets/images/anak.jpg') }}" />
                     </div>
                     <!-- Dental Care -->
                     <div
@@ -386,7 +390,7 @@
                         <p class="text-on-tertiary-container/80 mb-5">Perawatan gigi modern yang membuat Anda tersenyum.
                             Tindakan profesional tanpa rasa sakit, cepat, dan hasil estetis.</p>
                         <img alt="Modern Dental Clinic" class="rounded-xl h-32 w-full object-cover"
-                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI8mZfN3RNK24dTdEJZEfK6VfVdiEhAYZoHxUUHj0LQ4Ub9nP_Yrb6mWy4f7azl7C3SiJ5NPyzHf0ba4RSNf2vfzapwdNwMOdPurJ2BQBIWKpCT6FtN-EPv-IFW5xm3k40PdOlyVHTP3EJ15YXV0iWBHFSvRck82Sbdh0djt7TnhzWBe2OATJ1eJn30SI98SGZ14YwRl4VUPGYJ9GqemlJoEHwQnD4hnxDlZ-NzMLuOaD2bMCPibcFmiQc0BC84HX__ZeVfu3yWAKD" />
+                            src="{{ asset('assets/images/gigi.jpg') }}" />
                     </div>
                     <!-- Cardiology Expanded -->
                     <div
@@ -418,7 +422,7 @@
                         <div class="flex-1 w-full">
                             <img alt="Cardiology Diagnostic"
                                 class="rounded-xl h-64 w-full object-cover rotate-hover transition-all"
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5dke3Bao6s31-P0FAASGPy98lib7iXGNe1mccFxTchCtucjctVug06rKQmFnNMv1G_q7fxBZps65PrdTxBV0Rs4MwUHBg9GtwwDLRMxG10ioXDID_-mlsBEVV-wA9Bvr5rAUo6PYRMB3K5sxP9eSnyT5IouN32bb1y-n4LH22I8zcyD7dGUsxmtPKKSaAJX0Ff-xnoEOxYei70edQAwsMhAoR57hLzs2QCQbiy39nQnCF7nwFBxtlcGt3hpMlzXE1OYKF2iLp6fKy" />
+                                src="{{ asset('assets/images/jantung.jpg') }}" />
                         </div>
                     </div>
                 </div>
@@ -432,9 +436,9 @@
                     <div
                         class="absolute inset-0 bg-gradient-to-tr from-primary/10 to-secondary/10 rounded-full blur-2xl animate-spin-slow">
                     </div>
-                    <img alt="Patient Friendly Environment"
+                    <img alt="Lingkungan Ramah Pasien"
                         class="relative rounded-2xl shadow-2xl z-10 w-full object-cover aspect-square hover:scale-[1.02] transition duration-700"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6Oct4tOO1b7-o7OsWJqxB8-HfB9aWIBzjja-KfAfXd8G6AY5TAJaSUO6a6-26lK_8QWhgIrYSmeN5v2uyqs2kSTaXpACWxQvuETJGvsJLmO-wWyQvmDaiMaq4xzFs6Bj5JDtD_eiDwVQRLQO65pnw0wz5SlacTct0t5xmnZpkHGokADAVezB0_IBXoLg4IwS57dH8Uwxj_aIRCjCxcndNsbbfq1OJOPZtThcr6W0asjAfXSFUeibyix0QC-7nq-4DJ41wyMnylFA4" />
+                        src="{{ asset('assets/images/team.jpg') }}" />
                 </div>
                 <div class="flex-1 scroll-reveal">
                     <h2 class="text-4xl font-black mb-12">Mengapa Memilih <span
@@ -523,12 +527,12 @@
             </div>
             <div class="flex gap-8 flex-wrap justify-center">
                 <a class="hover:text-primary transition-all hover:-translate-y-0.5 duration-200"
-                    href="#">Privacy Policy</a>
-                <a class="hover:text-primary transition-all hover:-translate-y-0.5" href="#">Terms of
-                    Service</a>
-                <a class="text-primary font-semibold hover:underline decoration-wavy" href="#">Patient
-                    Portal</a>
-                <a class="hover:text-primary transition-all hover:-translate-y-0.5" href="#">Careers</a>
+                    href="#">Kebijakan Privasi</a>
+                <a class="hover:text-primary transition-all hover:-translate-y-0.5" href="#">Ketentuan
+                    Layanan</a>
+                <a class="text-primary font-semibold hover:underline decoration-wavy" href="#">Portal
+                    Pasien</a>
+                <a class="hover:text-primary transition-all hover:-translate-y-0.5" href="#">Karier</a>
             </div>
             <div class="flex gap-4">
                 <div

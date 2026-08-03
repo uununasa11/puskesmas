@@ -5,6 +5,9 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>@yield('title', 'Auth') | puskesmas jagapura</title>
+    <link rel="icon" type="image/png" href="{{ asset('assets/logo.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('assets/logo.png') }}">
+    <link rel="stylesheet" href="{{ asset('vendor/fontawesome/css/all.min.css') }}">
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
@@ -107,14 +110,16 @@
                 <!-- Product Identity from JSON -->
                 <a href="{{ url('/') }}"
                     class="mb-8 p-6 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 shadow-2xl hover:scale-105 transition-transform duration-300 block decoration-transparent">
+                    <img src="{{ asset('assets/logo.png') }}" alt="Logo Puskesmas Jagapura"
+                        class="w-24 h-24 object-contain rounded-full bg-white shadow-lg mx-auto mb-4">
                     <h1 class="text-4xl lg:text-6xl font-black text-white tracking-tighter mb-2">puskesmas jagapura</h1>
-                    <p class="text-white/80 text-xl font-medium tracking-wide">Patient Portal</p>
+                    <p class="text-white/80 text-xl font-medium tracking-wide">Portal Pasien</p>
                 </a>
 
                 <div
                     class="relative w-full max-w-md aspect-square mb-8 rounded-xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.2)]">
                     <img alt="Modern Medical Facility" class="object-cover w-full h-full"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ-qmggODt7H2Vg0c4JoMh10fj02_va9L57_Z-3tiRHxsEf3mMQH4OtR3aTPn27TnCkVReJruJidskJn8VXzayoqfSA3sRG_ewsBm8Zem3DxuabTXMakmlOLSHr0FX-tPnllLOXfoPIFlLlcRZjtOJB7hp6KLaDnbGG1OnYI3rW51FmrkE0cvdmXAWoFrsoarDbrtbWAYze9auucnBuzIxySPR1Bz1JZthyYGo_GwdK9zWCEaQztrBmJqV4FMKN63SuOBRuWys98B-" />
+                        src="{{ asset('assets/images/medical-facility.jpg') }}" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
                 </div>
 
@@ -131,6 +136,8 @@
             <div class="w-full max-w-md">
                 <!-- Brand Mobile Header -->
                 <div class="lg:hidden text-center mb-8">
+                    <img src="{{ asset('assets/logo.png') }}" alt="Logo Puskesmas Jagapura"
+                        class="w-20 h-20 object-contain mx-auto mb-3">
                     <h1 class="text-3xl font-black text-primary tracking-tight">puskesmas jagapura</h1>
                     <p class="text-secondary font-bold">Kesehatan Anda, Prioritas Kami.</p>
                 </div>
@@ -183,14 +190,14 @@
                     @yield('footer_text')
 
                     <div class="flex gap-4 text-xs font-bold text-secondary">
-                        <a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+                        <a class="hover:text-primary transition-colors" href="#">Kebijakan Privasi</a>
                         <span class="text-outline-variant">•</span>
-                        <a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+                        <a class="hover:text-primary transition-colors" href="#">Ketentuan Layanan</a>
                         <span class="text-outline-variant">•</span>
-                        <a class="hover:text-primary transition-colors" href="#">Contact Support</a>
+                        <a class="hover:text-primary transition-colors" href="#">Hubungi Dukungan</a>
                     </div>
                     <p class="text-xs text-outline-variant font-medium mt-2">© {{ date('Y') }} puskesmas jagapura.
-                        All rights reserved.</p>
+                        Hak cipta dilindungi.</p>
                 </div>
             </div>
         </section>

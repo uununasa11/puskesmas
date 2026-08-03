@@ -9,8 +9,8 @@
     {{-- Header section --}}
     <div class="flex justify-between items-end mb-10">
         <div>
-            <h1 class="text-3xl font-black text-gray-900 tracking-tight">Clinic & Quota</h1>
-            <p class="text-xs font-bold text-gray-400 mt-1 uppercase tracking-wider">Manage daily operations and patient limits across all departments.</p>
+            <h1 class="text-3xl font-black text-gray-900 tracking-tight">Poli & Kuota</h1>
+            <p class="text-xs font-bold text-gray-400 mt-1 uppercase tracking-wider">Kelola operasi harian dan batas pasien di semua unit layanan.</p>
         </div>
         <div class="flex items-center gap-3">
             <button class="bg-[#e9e3f7] text-[#6b4fa3] px-6 py-2.5 rounded-2xl text-xs font-black flex items-center gap-2 hover:bg-[#dcd1f0] transition">
@@ -19,7 +19,7 @@
             </button>
             <a href="{{ route('admin.clinics.create') }}" class="bg-[#df3d8b] text-white px-6 py-2.5 rounded-2xl text-xs font-black flex items-center gap-2 shadow-lg shadow-pink-200 hover:bg-[#c2185b] transition">
                 <span class="material-symbols-outlined text-[18px]">add_circle</span>
-                Add New Clinic
+                Tambah Poli Baru
             </a>
         </div>
     </div>
@@ -45,25 +45,25 @@
 
                     <div class="flex-1 w-full mt-12 md:mt-0">
                         <div class="flex items-center gap-2 mb-2">
-                            <span class="px-3 py-1 bg-pink-50 text-pink-600 text-[10px] font-black rounded-full uppercase tracking-widest">Priority Hub</span>
+                            <span class="px-3 py-1 bg-pink-50 text-pink-600 text-[10px] font-black rounded-full uppercase tracking-widest">Pusat Prioritas</span>
                         </div>
                         <h2 class="text-4xl font-black text-gray-900 leading-tight mb-4">{{ $clinic->nama_poli }}</h2>
-                        <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-8">{{ $clinic->deskripsi ?? 'Specialized Medical Center' }}</p>
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-8">{{ $clinic->deskripsi ?? 'Pusat Pelayanan Medis' }}</p>
                         
                         <div class="flex gap-8 items-center">
                             <div class="flex flex-col">
-                                <span class="text-[9px] font-black text-gray-400 uppercase tracking-widest">Active Doctors</span>
+                                <span class="text-[9px] font-black text-gray-400 uppercase tracking-widest">Dokter Aktif</span>
                                 <span class="text-2xl font-black text-gray-900">08</span>
                             </div>
                             <div class="flex flex-col">
-                                <span class="text-[9px] font-black text-gray-400 uppercase tracking-widest">Avg. Wait Time</span>
-                                <span class="text-2xl font-black text-gray-900">14<span class="text-sm"> m</span></span>
+                                <span class="text-[9px] font-black text-gray-400 uppercase tracking-widest">Rata-rata Waktu Tunggu</span>
+                                <span class="text-2xl font-black text-gray-900">14<span class="text-sm"> mnt</span></span>
                             </div>
                         </div>
 
                         <div class="mt-8 w-full max-w-xs">
                             <div class="flex justify-between items-center mb-2">
-                                <span class="text-[10px] font-black text-gray-900 uppercase">Current Load</span>
+                                <span class="text-[10px] font-black text-gray-900 uppercase">Beban Saat Ini</span>
                                 <span class="text-[10px] font-black text-gray-900 uppercase">{{ round($percentage) }}%</span>
                             </div>
                             <div class="h-3 bg-gray-100 rounded-full overflow-hidden">
@@ -73,8 +73,8 @@
                     </div>
 
                     <div class="flex flex-col gap-3 w-full md:w-48">
-                        <a href="{{ route('admin.clinics.doctors', $clinic->id) }}" class="w-full border-2 border-pink-200 text-pink-600 py-4 rounded-2xl text-xs font-black text-center hover:bg-pink-50 transition uppercase tracking-widest">Details</a>
-                        <a href="{{ route('admin.clinics.edit', $clinic->id) }}" class="w-full bg-[#df3d8b] text-white py-4 rounded-2xl text-xs font-black text-center shadow-lg shadow-pink-200 hover:bg-[#c2185b] transition uppercase tracking-widest">Settings</a>
+                        <a href="{{ route('admin.clinics.doctors', $clinic->id) }}" class="w-full border-2 border-pink-200 text-pink-600 py-4 rounded-2xl text-xs font-black text-center hover:bg-pink-50 transition uppercase tracking-widest">Detail</a>
+                        <a href="{{ route('admin.clinics.edit', $clinic->id) }}" class="w-full bg-[#df3d8b] text-white py-4 rounded-2xl text-xs font-black text-center shadow-lg shadow-pink-200 hover:bg-[#c2185b] transition uppercase tracking-widest">Pengaturan</a>
                     </div>
                 </div>
             @else
@@ -91,12 +91,12 @@
 
                     <h3 class="text-xl font-black text-gray-900 mb-1">{{ $clinic->nama_poli }}</h3>
                     <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-6 flex items-center gap-1">
-                        <span class="material-symbols-outlined text-sm">location_on</span> Building A • Level {{ $loop->iteration }}
+                        <span class="material-symbols-outlined text-sm">location_on</span> Gedung A • Lantai {{ $loop->iteration }}
                     </p>
 
                     <div class="mt-auto">
                         <div class="flex justify-between items-center mb-2">
-                            <span class="text-[10px] font-black text-gray-900 uppercase tracking-tight">Daily Quota Usage</span>
+                            <span class="text-[10px] font-black text-gray-900 uppercase tracking-tight">Penggunaan Kuota Harian</span>
                             <span class="text-[10px] font-black {{ $isFull ? 'text-red-500' : 'text-gray-400' }} uppercase">
                                 <span class="text-gray-900">{{ $clinic->terpakai_today }}</span> / {{ $clinic->kuota_today }}
                             </span>
@@ -107,13 +107,13 @@
 
                         @if($isFull)
                             <div class="flex items-center gap-1 text-red-500 text-[9px] font-black uppercase mb-6">
-                                <span class="material-symbols-outlined text-[14px]">warning</span> Quota Full
+                                <span class="material-symbols-outlined text-[14px]">warning</span> Kuota Penuh
                             </div>
                         @endif
 
                         <div class="pt-6 border-t border-gray-50">
                             <div class="flex justify-between items-center">
-                                <span class="text-[9px] font-black text-gray-400 uppercase">Quick Update Quota</span>
+                                <span class="text-[9px] font-black text-gray-400 uppercase">Perbarui Kuota Cepat</span>
                                 <a href="{{ route('admin.clinics.quota', $clinic->id) }}" class="w-8 h-8 rounded-full bg-pink-50 text-pink-600 flex items-center justify-center text-[10px] font-black hover:bg-pink-100 transition">
                                     {{ $clinic->kuota_today }}
                                 </a>
@@ -129,7 +129,7 @@
             <div class="col-span-full py-20 bg-gray-50 rounded-[2.5rem] border-2 border-dashed border-gray-200 flex flex-col items-center">
                  <span class="material-symbols-outlined text-gray-300 text-6xl">home_health</span>
                  <p class="text-gray-400 font-bold mt-4">Belum ada klinik terdaftar</p>
-                 <a href="{{ route('admin.clinics.create') }}" class="text-pink-500 text-sm font-black mt-2 hover:underline">Add Your First Clinic</a>
+                 <a href="{{ route('admin.clinics.create') }}" class="text-pink-500 text-sm font-black mt-2 hover:underline">Tambah Poli Pertama Anda</a>
             </div>
         @endforelse
 
@@ -138,14 +138,14 @@
             <div class="w-14 h-14 rounded-full bg-white border border-gray-100 text-gray-300 group-hover:text-pink-500 group-hover:border-pink-200 flex items-center justify-center mb-6 transition shadow-sm">
                 <span class="material-symbols-outlined text-4xl">add</span>
             </div>
-            <h3 class="text-lg font-black text-gray-400 group-hover:text-pink-500 transition">Add Department</h3>
-            <p class="text-[10px] font-bold text-gray-300 uppercase tracking-widest mt-1">Configure new clinic quotas</p>
+            <h3 class="text-lg font-black text-gray-400 group-hover:text-pink-500 transition">Tambah Unit</h3>
+            <p class="text-[10px] font-bold text-gray-300 uppercase tracking-widest mt-1">Atur kuota poli baru</p>
         </a>
     </div>
 
     {{-- Live System Pulse --}}
     <div class="bg-white rounded-[2.5rem] p-10 shadow-sm border border-gray-50">
-        <h2 class="text-2xl font-black text-gray-900 mb-8">Live System Pulse</h2>
+        <h2 class="text-2xl font-black text-gray-900 mb-8">Pemantauan Sistem Langsung</h2>
         
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             {{-- Stat 1 --}}
@@ -155,7 +155,7 @@
                 </div>
                 <div>
                     <div class="text-3xl font-black text-gray-900 tracking-tight">{{ number_format($totalPatientsToday) }}</div>
-                    <div class="text-[10px] font-black text-gray-400 uppercase tracking-wider">Daily Patients</div>
+                    <div class="text-[10px] font-black text-gray-400 uppercase tracking-wider">Pasien Harian</div>
                 </div>
             </div>
 
@@ -166,7 +166,7 @@
                 </div>
                 <div>
                     <div class="text-3xl font-black text-gray-900 tracking-tight">{{ $quotaEfficiency }}%</div>
-                    <div class="text-[10px] font-black text-gray-400 uppercase tracking-wider">Quota Efficiency</div>
+                    <div class="text-[10px] font-black text-gray-400 uppercase tracking-wider">Efisiensi Kuota</div>
                 </div>
             </div>
 
@@ -177,14 +177,14 @@
                 </div>
                 <div>
                     <div class="text-3xl font-black text-gray-900 tracking-tight">{{ $activeClinicsCount }}</div>
-                    <div class="text-[10px] font-black text-gray-400 uppercase tracking-wider">Active Clinics</div>
+                    <div class="text-[10px] font-black text-gray-400 uppercase tracking-wider">Poli Aktif</div>
                 </div>
             </div>
         </div>
 
         <div class="mt-10 pt-10 border-t border-gray-50">
             <button class="bg-gray-900 text-white px-10 py-4 rounded-2xl text-[11px] font-black uppercase tracking-widest hover:bg-black transition shadow-xl shadow-gray-200">
-                Generate Daily Report
+                Buat Laporan Harian
             </button>
         </div>
     </div>

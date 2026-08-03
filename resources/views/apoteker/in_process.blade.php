@@ -1,5 +1,5 @@
 @extends('layouts.apoteker')
-@section('title', 'In Process')
+@section('title', 'Sedang Diproses')
 
 @section('content')
 <div class="flex gap-6 h-full">
@@ -42,7 +42,7 @@
 
                 {{-- Progress bar --}}
                 <div class="flex items-center justify-between mb-1">
-                    <span class="text-[9px] font-bold text-gray-400">Progress</span>
+                    <span class="text-[9px] font-bold text-gray-400">Progres</span>
                     <span id="list-progress-label-{{ $r->id }}" class="text-[9px] font-black text-[#d81b60]">{{ $progress }}%</span>
                 </div>
                 <div class="h-2 w-full bg-pink-50 rounded-full overflow-hidden">
@@ -146,7 +146,7 @@
                         <div class="w-32 h-2 bg-gray-100 rounded-full overflow-hidden">
                             <div id="progress-bar-{{ $selectedResep->id }}" class="h-full bg-[#d81b60] rounded-full transition-all duration-700" style="width: {{ $progress }}%"></div>
                         </div>
-                        <span id="progress-label-{{ $selectedResep->id }}" class="text-xs font-black text-[#d81b60]">{{ $progress }}% Complete</span>
+                        <span id="progress-label-{{ $selectedResep->id }}" class="text-xs font-black text-[#d81b60]">{{ $progress }}% Selesai</span>
                     </div>
                 </div>
                 <div class="flex gap-3">
@@ -158,7 +158,6 @@
                         @csrf
                         <button type="submit" class="bg-[#880e4f] text-white py-2.5 px-5 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#6a0036] shadow-lg shadow-pink-200 transition">
                             Update Status
-                        </button>
                     </form>
                 </div>
             </div>
@@ -207,7 +206,7 @@ async function toggleItem(resepId, itemId, btn) {
         const listLabel = document.getElementById(`list-progress-label-${resepId}`);
 
         if (bar) bar.style.width = data.progress + '%';
-        if (label) label.textContent = data.progress + '% Complete';
+        if (label) label.textContent = data.progress + '% Selesai';
         if (listBar) listBar.style.width = data.progress + '%';
         if (listLabel) listLabel.textContent = data.progress + '%';
     } catch(e) {

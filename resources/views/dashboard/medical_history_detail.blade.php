@@ -1,5 +1,5 @@
 @extends('layouts.pasien')
-@section('title', 'Visit Details')
+@section('title', 'Detail Kunjungan')
 
 @section('content')
 @php
@@ -30,16 +30,16 @@
                 <span class="material-symbols-outlined">arrow_back</span>
             </a>
             <div>
-                <h1 class="text-2xl font-black text-gray-900">Visit Details</h1>
-                <p class="text-[11px] font-bold text-gray-400">Record ID: <span class="text-gray-900">{{ $recordId }}</span></p>
+                <h1 class="text-2xl font-black text-gray-900">Detail Kunjungan</h1>
+                <p class="text-[11px] font-bold text-gray-400">ID Rekam Medis: <span class="text-gray-900">{{ $recordId }}</span></p>
             </div>
         </div>
         <div class="flex items-center gap-3">
             <button class="flex items-center gap-2 px-6 py-2.5 bg-white border-2 border-teal-600 text-teal-700 rounded-full text-xs font-black hover:bg-teal-50 transition">
-                <span class="material-symbols-outlined text-[18px]">download</span> Download PDF
+                <span class="material-symbols-outlined text-[18px]">download</span> Unduh PDF
             </button>
             <button class="flex items-center gap-2 px-6 py-2.5 bg-[#880e4f] text-white rounded-full text-xs font-black shadow-lg shadow-pink-100">
-                <span class="material-symbols-outlined text-[18px]">share</span> Share Record
+                <span class="material-symbols-outlined text-[18px]">share</span> Bagikan Rekam Medis
             </button>
         </div>
     </div>
@@ -58,7 +58,7 @@
                 </div>
                 
                 <h2 class="text-4xl font-black text-gray-900 leading-tight mb-8 max-w-md">
-                    {{ $record->diagnosa ?? 'General Health Checkup' }}
+                    {{ $record->diagnosa ?? 'Pemeriksaan Kesehatan Umum' }}
                 </h2>
 
                 <div class="flex items-center justify-between gap-6 flex-wrap">
@@ -72,19 +72,19 @@
                             @endif
                         </div>
                         <div>
-                            <p class="text-[8px] font-black text-gray-400 uppercase tracking-widest">Attending Doctor</p>
+                            <p class="text-[8px] font-black text-gray-400 uppercase tracking-widest">Dokter Pemeriksa</p>
                             <p class="text-xs font-black text-gray-900">Dr. {{ $record->dokter->name ?? '-' }}</p>
-                            <p class="text-[8px] font-bold text-[#d81b60] uppercase mt-0.5">{{ $record->poli->nama_poli ?? 'General' }} Specialist</p>
+                            <p class="text-[8px] font-bold text-[#d81b60] uppercase mt-0.5">{{ $record->poli->nama_poli ?? 'Poli Umum' }}</p>
                         </div>
                     </div>
 
                     {{-- Category Badges --}}
                     <div class="flex items-center gap-2">
                         <span class="px-4 py-2 bg-teal-50 text-teal-700 rounded-full text-[10px] font-black border border-teal-100 flex items-center gap-1.5">
-                            <span class="material-symbols-outlined text-[14px]">local_hospital</span> Internal Medicine
+                            <span class="material-symbols-outlined text-[14px]">local_hospital</span> Penyakit Dalam
                         </span>
                         <span class="px-4 py-2 bg-cyan-100 text-cyan-800 rounded-full text-[10px] font-black border border-cyan-200 flex items-center gap-1.5">
-                            <span class="material-symbols-outlined text-[14px]">check_circle</span> Completed
+                            <span class="material-symbols-outlined text-[14px]">check_circle</span> Selesai
                         </span>
                     </div>
                 </div>
@@ -98,7 +98,7 @@
                 <span class="material-symbols-outlined text-teal-600 bg-white w-8 h-8 rounded-lg flex items-center justify-center text-[18px]">favorite</span>
                 <div class="mt-auto">
                     <p class="text-2xl font-black text-gray-900 leading-none">{{ $record->detak_jantung ? round($record->detak_jantung) : '--' }} <span class="text-xs font-bold text-gray-400">bpm</span></p>
-                    <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mt-1">Heart Rate</p>
+                    <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mt-1">Detak Jantung</p>
                 </div>
             </div>
             {{-- Temperature --}}
@@ -106,7 +106,7 @@
                 <span class="material-symbols-outlined text-teal-600 bg-white w-8 h-8 rounded-lg flex items-center justify-center text-[18px]">thermostat</span>
                 <div class="mt-auto">
                     <p class="text-2xl font-black text-gray-900 leading-none">{{ $record->suhu_tubuh ? number_format($record->suhu_tubuh, 1) : '--' }} <span class="text-xs font-bold text-gray-400">°C</span></p>
-                    <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mt-1">Temperature</p>
+                    <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mt-1">Suhu Tubuh</p>
                 </div>
             </div>
             {{-- Blood Pressure --}}
@@ -114,7 +114,7 @@
                 <span class="material-symbols-outlined text-pink-600 bg-white w-8 h-8 rounded-lg flex items-center justify-center text-[18px]">monitor_heart</span>
                 <div class="mt-auto">
                     <p class="text-2xl font-black text-gray-900 leading-none">{{ $record->tekanan_darah ?? '--' }}</p>
-                    <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mt-1">Blood Pressure</p>
+                    <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mt-1">Tekanan Darah</p>
                 </div>
             </div>
             {{-- SpO2 --}}
@@ -136,7 +136,7 @@
                 <div class="w-10 h-10 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center">
                     <span class="material-symbols-outlined text-[20px]">assignment</span>
                 </div>
-                <h3 class="text-lg font-black text-gray-900 tracking-tight">Reported Symptoms</h3>
+                <h3 class="text-lg font-black text-gray-900 tracking-tight">Gejala yang Dilaporkan</h3>
             </div>
 
             @if(!empty($symptomLines))
@@ -146,13 +146,13 @@
                             <div class="w-1.5 h-1.5 rounded-full bg-teal-600 mt-2 shrink-0"></div>
                             <div>
                                 <p class="text-sm font-black text-gray-900">{{ $line }}</p>
-                                <p class="text-[11px] text-gray-400 font-medium leading-relaxed mt-0.5">Reported by patient during clinical observation.</p>
+                                <p class="text-[11px] text-gray-400 font-medium leading-relaxed mt-0.5">Dilaporkan oleh pasien saat pemeriksaan klinis.</p>
                             </div>
                         </div>
                     @endforeach
                 </div>
             @else
-                <p class="text-sm text-gray-400 italic">No specific symptoms documented.</p>
+                <p class="text-sm text-gray-400 italic">Tidak ada gejala spesifik yang dicatat.</p>
             @endif
         </div>
 
@@ -162,22 +162,22 @@
                 <div class="w-10 h-10 rounded-full bg-cyan-50 text-cyan-600 flex items-center justify-center">
                     <span class="material-symbols-outlined text-[20px]">clinical_notes</span>
                 </div>
-                <h3 class="text-lg font-black text-gray-900 tracking-tight">Doctor's Diagnosis & Notes</h3>
+                <h3 class="text-lg font-black text-gray-900 tracking-tight">Diagnosis & Catatan Dokter</h3>
             </div>
 
             <div class="bg-pink-50/50 rounded-3xl p-6 mb-6 border border-pink-100 relative overflow-hidden">
-                <p class="text-[9px] font-black text-[#d81b60] uppercase tracking-widest mb-1.5">PRIMARY DIAGNOSIS</p>
+                <p class="text-[9px] font-black text-[#d81b60] uppercase tracking-widest mb-1.5">DIAGNOSIS UTAMA</p>
                 <p class="text-sm font-black text-gray-900 leading-tight">
                     {{ $record->diagnosa ?? 'Post-Viral Fatigue Syndrome' }}
                 </p>
             </div>
 
             <p class="text-sm text-gray-600 font-medium leading-relaxed flex-1">
-                {{ $doctorNotes ?: 'Patient reports symptoms consistent with recovery fatigue. Physical examination reveals stable vital signs and no acute abnormalities.' }}
+                {{ $doctorNotes ?: 'Pasien melaporkan gejala yang sesuai dengan kelelahan pasca pemulihan. Pemeriksaan fisik menunjukkan tanda vital yang stabil dan tidak ada kelainan akut.' }}
             </p>
 
             <div class="mt-6 pt-6 border-t border-gray-50">
-                <p class="text-[11px] text-gray-400 font-bold"><span class="text-gray-900 font-black">Recommendations:</span> Regular rest, hydration, and follow-up in 4 weeks.</p>
+                <p class="text-[11px] text-gray-400 font-bold"><span class="text-gray-900 font-black">Rekomendasi:</span> Istirahat teratur, cukup minum air, dan kontrol ulang dalam 4 minggu.</p>
             </div>
         </div>
     </div>
@@ -189,7 +189,7 @@
                 <div class="w-10 h-10 rounded-full bg-pink-50 text-[#d81b60] flex items-center justify-center">
                     <span class="material-symbols-outlined text-[20px]">medication</span>
                 </div>
-                <h3 class="text-lg font-black text-gray-900 tracking-tight">Digital Prescription</h3>
+                <h3 class="text-lg font-black text-gray-900 tracking-tight">Resep Digital</h3>
             </div>
             @if($resep)
                 <span class="px-4 py-1.5 bg-gray-50 text-gray-400 rounded-full text-[10px] font-black border border-gray-100 uppercase tracking-widest">
@@ -203,11 +203,11 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     @foreach($obatList as $obat)
                         @php
-                            $tag = 'DAILY';
+                            $tag = 'HARIAN';
                             $cls = 'bg-gray-100 text-gray-600';
-                            if(str_contains(strtolower($obat->aturan_pakai), 'pagi')) { $tag = 'MORNING'; $cls='bg-orange-100 text-orange-700'; }
-                            if(str_contains(strtolower($obat->aturan_pakai), 'malam')) { $tag = 'EVENING'; $cls='bg-indigo-100 text-indigo-700'; }
-                            if(str_contains(strtolower($obat->aturan_pakai), 'sesuai kebutuhan')) { $tag = 'AS NEEDED'; $cls='bg-cyan-100 text-cyan-700'; }
+                            if(str_contains(strtolower($obat->aturan_pakai), 'pagi')) { $tag = 'PAGI'; $cls='bg-orange-100 text-orange-700'; }
+                            if(str_contains(strtolower($obat->aturan_pakai), 'malam')) { $tag = 'MALAM'; $cls='bg-indigo-100 text-indigo-700'; }
+                            if(str_contains(strtolower($obat->aturan_pakai), 'sesuai kebutuhan')) { $tag = 'SESUAI KEBUTUHAN'; $cls='bg-cyan-100 text-cyan-700'; }
                         @endphp
                         <div class="bg-white rounded-[2rem] p-6 border-2 border-gray-100 relative group hover:border-[#d81b60]/20 transition-all duration-300">
                             <div class="flex items-center justify-between mb-4">
@@ -217,31 +217,31 @@
                             <div class="space-y-2">
                                 <div class="flex items-start gap-2 text-xs text-gray-500 font-bold">
                                     <span class="material-symbols-outlined text-[16px] text-gray-300">pill</span>
-                                    <span>Dosage: <span class="text-gray-900">{{ $obat->dosis }} mg</span></span>
+                                    <span>Dosis: <span class="text-gray-900">{{ $obat->dosis }} mg</span></span>
                                 </div>
                                 <div class="flex items-start gap-2 text-xs text-gray-500 font-bold">
                                     <span class="material-symbols-outlined text-[16px] text-gray-300">schedule</span>
-                                    <span>Instructions: <span class="text-gray-900">{{ $obat->aturan_pakai }}</span></span>
+                                    <span>Aturan Pakai: <span class="text-gray-900">{{ $obat->aturan_pakai }}</span></span>
                                 </div>
                                 <div class="flex items-start gap-2 text-xs text-gray-500 font-bold">
                                     <span class="material-symbols-outlined text-[16px] text-gray-300">timer</span>
-                                    <span>Duration: <span class="text-gray-900">{{ $obat->jumlah }} Days</span></span>
+                                    <span>Durasi: <span class="text-gray-900">{{ $obat->jumlah }} Hari</span></span>
                                 </div>
                             </div>
                         </div>
                     @endforeach
                 </div>
             @else
-                <p class="text-center text-gray-400 py-12">No prescription data available.</p>
+                <p class="text-center text-gray-400 py-12">Belum ada data resep.</p>
             @endif
         </div>
 
         <div class="bg-teal-50 px-10 py-5 flex items-center justify-between border-t border-teal-100">
             <div class="flex items-center gap-3">
                 <span class="material-symbols-outlined text-teal-600 bg-white w-8 h-8 rounded-lg flex items-center justify-center text-[18px]">storefront</span>
-                <p class="text-xs font-bold text-gray-500">Sent to: <span class="text-teal-700 font-black">Apotek Poliklinik Puskesmas</span></p>
+                <p class="text-xs font-bold text-gray-500">Dikirim ke: <span class="text-teal-700 font-black">Apotek Poliklinik Puskesmas</span></p>
             </div>
-            <button class="text-[10px] font-black text-teal-700 uppercase tracking-widest hover:underline transition">Change Pharmacy</button>
+            <button class="text-[10px] font-black text-teal-700 uppercase tracking-widest hover:underline transition">Ganti Apotek</button>
         </div>
     </div>
 </div>

@@ -1,13 +1,13 @@
 @extends('layouts.pasien')
 
-@section('title', 'Live Queue')
+@section('title', 'Pantau Antrian')
 
 @section('content')
 <div class="max-w-[1200px] mx-auto">
     
     <div class="flex items-center justify-between mb-8">
         <div>
-            <h2 class="text-2xl font-black text-gray-900">Live Queue (Antrian Berjalan)</h2>
+            <h2 class="text-2xl font-black text-gray-900">Pantau Antrian</h2>
             <p class="text-sm text-gray-500 mt-1">Pantau antrian yang sedang berlangsung di seluruh poli saat ini.</p>
         </div>
         <div class="text-right">

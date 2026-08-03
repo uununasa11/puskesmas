@@ -1,6 +1,6 @@
 @extends('layouts.dokter')
 
-@section('title', 'History Pasien')
+@section('title', 'Riwayat Pasien')
 
 @section('content')
 <div class="max-w-[1200px] mx-auto flex flex-col gap-6">
@@ -8,7 +8,7 @@
     {{-- Header & Search --}}
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-            <h2 class="text-2xl font-black text-[#1b4353]">History Pemeriksaan Pasien</h2>
+            <h2 class="text-2xl font-black text-[#1b4353]">Riwayat Pemeriksaan Pasien</h2>
             <p class="text-sm font-bold text-gray-500 mt-1">Daftar seluruh pasien yang pernah dilayani di poli ini</p>
         </div>
         
@@ -57,7 +57,7 @@
                         </td>
                         <td class="py-5 px-4">
                             <span class="bg-[#e1f5fe]/70 text-[#0288d1] text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full inline-block">
-                                {{ $item->laporanKunjungan->diagnosa ?? 'General Checkup' }}
+                                {{ $item->laporanKunjungan->diagnosa ?? 'Pemeriksaan Umum' }}
                             </span>
                         </td>
                         <td class="py-5 px-8 text-right">
@@ -128,7 +128,7 @@
         {{-- Pagination --}}
         @if($history->hasPages())
         <div class="px-8 py-6 border-t border-gray-50 flex justify-between items-center">
-            <p class="text-xs font-bold text-gray-400">Menampilkan {{ $history->firstItem() }} - {{ $history->lastItem() }} dari {{ $history->total() }} record</p>
+            <p class="text-xs font-bold text-gray-400">Menampilkan {{ $history->firstItem() }} - {{ $history->lastItem() }} dari {{ $history->total() }} catatan</p>
             <div class="flex gap-2">
                 {{ $history->links() }}
             </div>

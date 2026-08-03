@@ -1,6 +1,6 @@
 @extends('layouts.dokter')
 
-@section('title', 'My Patients')
+@section('title', 'Pasien Saya')
 
 @section('content')
 <div class="max-w-[1200px] mx-auto flex flex-col gap-6">
@@ -13,7 +13,7 @@
                  <span class="material-symbols-outlined text-3xl">groups</span>
             </div>
             <div>
-                <p class="text-[12px] font-bold text-gray-500 mb-0.5">Total Patients (Month)</p>
+                <p class="text-[12px] font-bold text-gray-500 mb-0.5">Total Pasien (Bulan Ini)</p>
                 <div class="text-3xl font-black text-[#d81b60] leading-none">{{ number_format($totalPatientsMonth) }}</div>
             </div>
         </div>
@@ -24,7 +24,7 @@
                  <span class="material-symbols-outlined text-3xl">medication</span>
             </div>
             <div>
-                <p class="text-[12px] font-bold text-gray-500 mb-0.5">Most Prescribed</p>
+                <p class="text-[12px] font-bold text-gray-500 mb-0.5">Paling Sering Diresepkan</p>
                 <div class="text-2xl font-black text-teal-600 leading-none">{{ $mostPrescribed }}</div>
             </div>
         </div>
@@ -35,7 +35,7 @@
                  <span class="material-symbols-outlined text-3xl">trending_up</span>
             </div>
             <div>
-                <p class="text-[12px] font-bold text-gray-500 mb-0.5">Avg Daily Visits</p>
+                <p class="text-[12px] font-bold text-gray-500 mb-0.5">Rata-rata Kunjungan Harian</p>
                 <div class="text-3xl font-black text-gray-900 leading-none">{{ $avgDailyVisits }}</div>
             </div>
         </div>
@@ -194,12 +194,12 @@
                                     <span class="material-symbols-outlined text-[20px]">prescriptions</span>
                                 </div>
                                 <div>
-                                    <h4 class="text-base font-black text-gray-900 leading-tight">Digital Prescription</h4>
-                                    <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-0.5">MANAGE PATIENT MEDICATIONS</p>
+                                    <h4 class="text-base font-black text-gray-900 leading-tight">Resep Digital</h4>
+                                    <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-0.5">KELOLA OBAT PASIEN</p>
                                 </div>
                             </div>
                             <button type="button" id="btnAddMedicine" class="bg-[#00bcd4] hover:bg-[#00acc1] text-white px-5 py-2.5 rounded-full font-bold text-xs flex items-center gap-2 shadow-md hover:shadow-lg transition">
-                                <span class="material-symbols-outlined text-[16px]">add</span> Add Medicine
+                                <span class="material-symbols-outlined text-[16px]">add</span> Tambah Obat
                             </button>
                         </div>
                         
@@ -207,19 +207,19 @@
                             {{-- Prescribed Medicine Item --}}
                             <div class="bg-gray-50/50 rounded-2xl p-4 border border-gray-100 flex items-center justify-between mb-4 hover:border-teal-100 transition medicine-item">
                                 <div class="w-[30%]">
-                                    <p class="text-[9px] font-black tracking-widest text-[#00897b] uppercase mb-1">DRUG NAME</p>
+                                    <p class="text-[9px] font-black tracking-widest text-[#00897b] uppercase mb-1">NAMA OBAT</p>
                                     <input type="text" form="finishConsultationForm" name="obat[]" class="text-sm font-black text-gray-900 bg-transparent outline-none w-full border-b border-dashed border-gray-300 focus:border-[#00897b]" placeholder="Nama obat" value="Amoxicillin">
                                 </div>
                                 <div class="w-[15%]">
-                                    <p class="text-[9px] font-black tracking-widest text-[#0288d1] uppercase mb-1">DOSAGE</p>
+                                    <p class="text-[9px] font-black tracking-widest text-[#0288d1] uppercase mb-1">DOSIS</p>
                                     <input type="text" form="finishConsultationForm" name="dosis[]" class="text-sm font-bold text-gray-800 bg-transparent outline-none w-full border-b border-dashed border-gray-300 focus:border-[#0288d1]" placeholder="Dosis" value="500mg">
                                 </div>
                                 <div class="w-[30%]">
-                                    <p class="text-[9px] font-black tracking-widest text-[#0288d1] uppercase mb-1">INSTRUCTIONS</p>
+                                    <p class="text-[9px] font-black tracking-widest text-[#0288d1] uppercase mb-1">ATURAN PAKAI</p>
                                     <input type="text" form="finishConsultationForm" name="instruksi[]" class="text-sm font-bold text-gray-800 bg-transparent outline-none w-full border-b border-dashed border-gray-300 focus:border-[#0288d1]" placeholder="Aturan pakai" value="3x sehari setelah makan">
                                 </div>
                                 <div class="w-[10%]">
-                                    <p class="text-[9px] font-black tracking-widest text-[#0288d1] uppercase mb-1">QTY</p>
+                                    <p class="text-[9px] font-black tracking-widest text-[#0288d1] uppercase mb-1">JML</p>
                                     <input type="number" form="finishConsultationForm" name="jumlah[]" class="text-sm font-bold text-gray-800 bg-transparent outline-none w-full border-b border-dashed border-gray-300 focus:border-[#0288d1]" placeholder="0" value="10">
                                 </div>
                                 <button type="button" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-red-500 rounded-full hover:bg-red-50 transition remove-medicine">
@@ -231,7 +231,7 @@
                         {{-- Add more placeholder --}}
                         <div id="addMorePlaceholder" class="border-2 border-dashed border-gray-200 rounded-2xl p-4 text-center cursor-pointer hover:border-[#00bcd4] hover:bg-[#e1f5fe]/20 sm:col-span-3 transition flex items-center justify-center gap-2 text-gray-400">
                             <span class="material-symbols-outlined text-[20px]">medication</span>
-                            <span class="text-xs font-bold tracking-wide">Search and add more drugs to the list</span>
+                            <span class="text-xs font-bold tracking-wide">Cari dan tambahkan lebih banyak obat ke daftar</span>
                         </div>
                     </div>
                 </div>
@@ -269,13 +269,13 @@
                         <div class="bg-gradient-to-br from-[#ac4471] to-[#802a50] rounded-2xl p-5 text-white shadow-lg shadow-[#ac4471]/30 cursor-pointer flex justify-between items-center relative overflow-hidden transition transform hover:scale-[1.02]">
                             <div class="z-10 relative">
                                 <p class="text-[10px] font-bold tracking-widest uppercase mb-1 opacity-80">
-                                    {{ $date->isToday() ? 'TODAY' : ($date->isYesterday() ? 'YESTERDAY' : $date->format('l')) }}
+                                    {{ $date->isToday() ? 'HARI INI' : ($date->isYesterday() ? 'KEMARIN' : $date->format('l')) }}
                                 </p>
                                 <p class="text-xl font-black">{{ $date->format('M d') }}</p>
                             </div>
                             <div class="text-right z-10 relative">
                                 <p class="text-3xl font-black">{{ $count }}</p>
-                                <p class="text-[9px] uppercase tracking-widest font-bold opacity-80">PATIENTS</p>
+                                <p class="text-[9px] uppercase tracking-widest font-bold opacity-80">PASIEN</p>
                             </div>
                             <span class="material-symbols-outlined absolute -right-4 -bottom-4 text-[80px] opacity-10">calendar_today</span>
                         </div>
@@ -284,13 +284,13 @@
                         <div class="bg-pink-50/30 rounded-2xl p-5 text-gray-600 hover:bg-pink-50 cursor-pointer flex justify-between items-center border border-transparent hover:border-pink-100 transition">
                             <div>
                                 <p class="text-[10px] font-bold tracking-widest uppercase mb-1 text-gray-400">
-                                    {{ $date->isToday() ? 'TODAY' : ($date->isYesterday() ? 'YESTERDAY' : $date->format('l')) }}
+                                    {{ $date->isToday() ? 'HARI INI' : ($date->isYesterday() ? 'KEMARIN' : $date->format('l')) }}
                                 </p>
                                 <p class="text-lg font-black text-gray-800">{{ $date->format('M d') }}</p>
                             </div>
                             <div class="text-right">
                                 <p class="text-2xl font-black text-[#d81b60]">{{ $count }}</p>
-                                <p class="text-[9px] uppercase tracking-widest font-bold text-gray-400">PATIENTS</p>
+                                <p class="text-[9px] uppercase tracking-widest font-bold text-gray-400">PASIEN</p>
                             </div>
                         </div>
                         @endif
@@ -301,7 +301,7 @@
             <div class="relative mt-4">
                 <input type="date" id="fullCalendarInput" class="absolute inset-0 opacity-0 cursor-pointer pointer-events-none" onchange="window.location.href='{{ route('dokter.my-patients') }}?date=' + this.value">
                 <button type="button" onclick="document.getElementById('fullCalendarInput').showPicker ? document.getElementById('fullCalendarInput').showPicker() : document.getElementById('fullCalendarInput').focus()" class="w-full bg-white border-2 border-dashed border-pink-200 text-[#d81b60] py-3.5 rounded-full font-black text-[13px] hover:bg-pink-50 transition flex items-center justify-center gap-2">
-                    <span class="material-symbols-outlined text-[18px]">calendar_month</span> View Full Calendar
+                    <span class="material-symbols-outlined text-[18px]">calendar_month</span> Lihat Kalender Lengkap
                 </button>
             </div>
 
@@ -311,12 +311,12 @@
         <div class="flex-1 bg-white border border-gray-100 rounded-[2.5rem] shadow-sm flex flex-col min-w-0">
             <div class="p-8 pb-6 border-b border-gray-50 flex justify-between items-center bg-gray-50/30 rounded-t-[2.5rem]">
                 <div>
-                    <h3 class="text-xl font-black text-[#1b4353]">Visit Log: {{ $selectedDate->format('F d, Y') }}</h3>
-                    <p class="text-xs font-medium text-gray-500 mt-1">Detailed report of patient interactions</p>
+                    <h3 class="text-xl font-black text-[#1b4353]">Log Kunjungan: {{ $selectedDate->translatedFormat('d F Y') }}</h3>
+                    <p class="text-xs font-medium text-gray-500 mt-1">Laporan rinci interaksi pasien</p>
                 </div>
                 <div class="flex gap-3">
                     <a href="{{ route('dokter.export-report', ['date' => $selectedDate->format('Y-m-d')]) }}" class="bg-[#1b4353] hover:bg-[#122c36] text-white px-5 py-2.5 rounded-full font-bold text-xs flex items-center gap-2 shadow-md transition">
-                        <span class="material-symbols-outlined text-sm">download</span> Export Report
+                        <span class="material-symbols-outlined text-sm">download</span> Ekspor Laporan
                     </a>
                     <button class="w-10 h-10 rounded-full bg-[#e1f5fe] text-[#0288d1] flex items-center justify-center shadow-sm">
                         <span class="material-symbols-outlined">filter_list</span>
@@ -328,10 +328,10 @@
                 <table class="w-full text-left border-collapse">
                     <thead class="sticky top-0 bg-white border-b border-gray-100 z-10">
                         <tr>
-                            <th class="py-4 px-8 text-[11px] font-black tracking-widest text-[#00897b] uppercase">Patient</th>
-                            <th class="py-4 px-4 text-[11px] font-black tracking-widest text-[#00897b] uppercase">Time</th>
-                            <th class="py-4 px-4 text-[11px] font-black tracking-widest text-[#00897b] uppercase">Diagnosis Summary</th>
-                            <th class="py-4 px-8 text-[11px] font-black tracking-widest text-[#00897b] uppercase text-right">Digital Prescription</th>
+                            <th class="py-4 px-8 text-[11px] font-black tracking-widest text-[#00897b] uppercase">Pasien</th>
+                            <th class="py-4 px-4 text-[11px] font-black tracking-widest text-[#00897b] uppercase">Jam</th>
+                            <th class="py-4 px-4 text-[11px] font-black tracking-widest text-[#00897b] uppercase">Ringkasan Diagnosis</th>
+                            <th class="py-4 px-8 text-[11px] font-black tracking-widest text-[#00897b] uppercase text-right">Resep Digital</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -343,18 +343,18 @@
                                         {{ substr($visit->pasien->name ?? 'U', 0, 2) }}
                                     </div>
                                     <div>
-                                        <p class="text-[14px] font-black text-gray-900">{{ $visit->pasien->name ?? 'Patient Name' }}</p>
+                                        <p class="text-[14px] font-black text-gray-900">{{ $visit->pasien->name ?? 'Nama Pasien' }}</p>
                                         <p class="text-[10px] text-gray-400 font-bold tracking-wider mt-0.5">PID: #{{ 90000 + $visit->pasien_id }}</p>
                                     </div>
                                 </div>
                             </td>
                             <td class="py-5 px-4">
                                 <p class="text-[13px] font-black text-gray-900">{{ $visit->selesai_at ? $visit->selesai_at->format('H:i') : '10:30' }}</p>
-                                <p class="text-[11px] font-medium text-gray-400 font-bold italic mt-0.5">{{ rand(0,1) ? 'Regular Follow-up' : 'Urgent' }}</p>
+                                <p class="text-[11px] font-medium text-gray-400 font-bold italic mt-0.5">{{ rand(0,1) ? 'Kontrol Rutin' : 'Mendesak' }}</p>
                             </td>
                             <td class="py-5 px-4">
                                 <span class="bg-[#e1f5fe]/70 text-[#0288d1] text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full inline-block">
-                                    {{ $visit->laporanKunjungan->diagnosa ?? 'General Checkup' }}
+                                    {{ $visit->laporanKunjungan->diagnosa ?? 'Pemeriksaan Umum' }}
                                 </span>
                             </td>
                             <td class="py-5 px-8 text-right">
@@ -428,7 +428,7 @@
             </div>
             
             <div class="px-8 py-4 border-t border-gray-50 flex justify-between items-center text-xs text-gray-500 font-bold">
-                <span>Showing {{ $visits->firstItem() ?? 0 }}-{{ $visits->lastItem() ?? 0 }} of {{ $visits->total() }} patients</span>
+                <span>Menampilkan {{ $visits->firstItem() ?? 0 }}-{{ $visits->lastItem() ?? 0 }} dari {{ $visits->total() }} pasien</span>
                 <div class="flex gap-1">
                     {{-- Previous Page Link --}}
                     @if ($visits->onFirstPage())
@@ -553,19 +553,19 @@
                 newItem.className = 'bg-gray-50/50 rounded-2xl p-4 border border-gray-100 flex items-center justify-between mb-4 hover:border-teal-100 transition medicine-item';
                 newItem.innerHTML = `
                     <div class="w-[30%]">
-                        <p class="text-[9px] font-black tracking-widest text-[#00897b] uppercase mb-1">DRUG NAME</p>
+                        <p class="text-[9px] font-black tracking-widest text-[#00897b] uppercase mb-1">NAMA OBAT</p>
                         <input type="text" form="finishConsultationForm" name="obat[]" class="text-sm font-black text-gray-900 bg-transparent outline-none w-full border-b border-dashed border-gray-300 focus:border-[#00897b]" placeholder="Nama obat" value="${data ? (data.obat || '') : ''}">
                     </div>
                     <div class="w-[15%]">
-                        <p class="text-[9px] font-black tracking-widest text-[#0288d1] uppercase mb-1">DOSAGE</p>
+                        <p class="text-[9px] font-black tracking-widest text-[#0288d1] uppercase mb-1">DOSIS</p>
                         <input type="text" form="finishConsultationForm" name="dosis[]" class="text-sm font-bold text-gray-800 bg-transparent outline-none w-full border-b border-dashed border-gray-300 focus:border-[#0288d1]" placeholder="Dosis" value="${data ? (data.dosis || '') : ''}">
                     </div>
                     <div class="w-[30%]">
-                        <p class="text-[9px] font-black tracking-widest text-[#0288d1] uppercase mb-1">INSTRUCTIONS</p>
+                        <p class="text-[9px] font-black tracking-widest text-[#0288d1] uppercase mb-1">ATURAN PAKAI</p>
                         <input type="text" form="finishConsultationForm" name="instruksi[]" class="text-sm font-bold text-gray-800 bg-transparent outline-none w-full border-b border-dashed border-gray-300 focus:border-[#0288d1]" placeholder="Aturan pakai" value="${data ? (data.instruksi || '') : ''}">
                     </div>
                     <div class="w-[10%]">
-                        <p class="text-[9px] font-black tracking-widest text-[#0288d1] uppercase mb-1">QTY</p>
+                        <p class="text-[9px] font-black tracking-widest text-[#0288d1] uppercase mb-1">JML</p>
                         <input type="number" form="finishConsultationForm" name="jumlah[]" class="text-sm font-bold text-gray-800 bg-transparent outline-none w-full border-b border-dashed border-gray-300 focus:border-[#0288d1]" placeholder="0" value="${data ? (data.jumlah || '') : ''}">
                     </div>
                     <button type="button" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-red-500 rounded-full hover:bg-red-50 transition remove-medicine">

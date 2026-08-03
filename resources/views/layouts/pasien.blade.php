@@ -6,13 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Pasien Portal') | Puskesmas Jagapura</title>
+    <link rel="icon" type="image/png" href="{{ asset('assets/logo.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('assets/logo.png') }}">
     <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
         rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ asset('vendor/fontawesome/css/all.min.css') }}">
     <script>
         tailwind.config = {
             theme: {
@@ -122,8 +124,8 @@
                     @endif
                 </div>
                 <div>
-                    <p class="text-primary font-black text-sm leading-tight">Welcome back!</p>
-                    <p class="text-muted text-[11px] mt-0.5 font-medium">Stay healthy & joyful</p>
+                    <p class="text-primary font-black text-sm leading-tight">Selamat datang kembali!</p>
+                    <p class="text-muted text-[11px] mt-0.5 font-medium">Tetap sehat & bahagia</p>
                 </div>
             </div>
 
@@ -135,11 +137,11 @@
                 </a>
                 <a href="{{ route('pasien.live-queue') }}"
                     class="nav-item {{ request()->routeIs('pasien.live-queue') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">assignment_add</span> Live Queue
+                    <span class="material-symbols-outlined">assignment_add</span> Pantau Antrian
                 </a>
                 <a href="{{ route('pasien.book-appointment') }}"
                     class="nav-item {{ request()->routeIs('pasien.book-appointment') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">calendar_month</span> Book Appointment
+                    <span class="material-symbols-outlined">calendar_month</span> Janji Temu
                 </a>
                 <a href="{{ route('pasien.checkin.page') }}"
                     class="nav-item {{ request()->routeIs('pasien.checkin.page') ? 'active' : '' }}">
@@ -147,11 +149,11 @@
                 </a>
                 <a href="{{ route('pasien.medical-history') }}"
                     class="nav-item {{ request()->routeIs('pasien.medical-history*') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">history_edu</span> Medical History
+                    <span class="material-symbols-outlined">history_edu</span> Riwayat Medis
                 </a>
                 <a href="{{ route('pasien.settings') }}"
                     class="nav-item {{ request()->routeIs('pasien.settings*') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">settings</span> Settings
+                    <span class="material-symbols-outlined">settings</span> Pengaturan
                 </a>
             </nav>
 
@@ -159,8 +161,8 @@
             <div class="pt-6">
                 <button
                     class="w-full bg-[#9f2b4c] text-white text-sm font-bold py-3.5 px-4 rounded-full hover:bg-[[#872440]] transition-colors shadow-lg flex flex-col items-center justify-center gap-0.5">
-                    <span>Emergency</span>
-                    <span>Support</span>
+                    <span>Kontak</span>
+                    <span>Darurat</span>
                 </button>
             </div>
         </aside>
@@ -216,11 +218,11 @@
                             </div>
                             <a href="{{ route('pasien.settings') }}"
                                 class="flex items-center gap-3 px-4 py-2.5 text-xs font-bold text-gray-600 hover:bg-pink-50 hover:text-[#d81b60] transition">
-                                <span class="material-symbols-outlined text-[18px]">person</span> Profile
+                                <span class="material-symbols-outlined text-[18px]">person</span> Profil
                             </a>
                             <button onclick="document.getElementById('logout-form').submit()"
                                 class="w-full flex items-center gap-3 px-4 py-2.5 text-xs font-bold text-red-500 hover:bg-red-50 transition">
-                                <span class="material-symbols-outlined text-[18px]">logout</span> Log Out
+                                <span class="material-symbols-outlined text-[18px]">logout</span> Keluar
                             </button>
                         </div>
                     </div>
@@ -248,7 +250,7 @@
                 <span class="material-symbols-outlined text-2xl lg:text-3xl font-black">campaign</span>
             </div>
             <div class="min-w-0">
-                <h4 class="text-base lg:text-lg font-black leading-tight">IT'S YOUR TURN!</h4>
+                <h4 class="text-base lg:text-lg font-black leading-tight">GILIRAN ANDA!</h4>
                 <p class="text-[10px] lg:text-[11px] font-bold opacity-90 uppercase tracking-widest mt-0.5 truncate">
                     Menuju ruang poli sekarang</p>
             </div>
@@ -322,7 +324,10 @@
 
         function updateLiveQueue() {
             fetch("{{ route('pasien.api.live-status') }}")
-                .then(response => response.json())
+                .then(response => {
+                    if (!response.ok) throw new Error('Live status tidak tersedia');
+                    return response.json();
+                })
                 .then(data => {
                     // 1. Update Dashboards (Now Serving & Feed)
                     const nowServingEl = document.getElementById('now-serving-number');
@@ -345,7 +350,7 @@
                             if (statusContainer) {
                                 statusContainer.innerHTML = `
                                     <div class="mt-2 px-3 py-0.5 bg-white/20 backdrop-blur-md rounded-full shadow-sm animate-bounce">
-                                        <p class="text-[9px] font-bold text-white uppercase">PROCEED TO ROOM</p>
+                                        <p class="text-[9px] font-bold text-white uppercase">MENUJU RUANG POLI</p>
                                     </div>
                                 `;
                             }
@@ -361,7 +366,7 @@
                         } else {
                             if (statusContainer) {
                                 statusContainer.innerHTML =
-                                    `<p class="text-[10px] mt-2 font-bold opacity-70">Live Status</p>`;
+                                            `<p class="text-[10px] mt-2 font-bold opacity-70">Status Langsung</p>`;
                             }
                             // Stop the interval if no longer called
                             if (lastIsCalled) {

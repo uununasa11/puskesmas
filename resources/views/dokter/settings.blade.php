@@ -1,6 +1,6 @@
 @extends('layouts.dokter')
 
-@section('title', 'Profile Settings')
+@section('title', 'Pengaturan Profil')
 
 @section('content')
 <div class="max-w-[1000px] mx-auto flex flex-col gap-8">
@@ -50,7 +50,7 @@
             <div class="bg-gradient-to-br from-[#ac4471] to-[#802a50] rounded-[2.5rem] p-7 text-white shadow-lg shadow-[#ac4471]/20">
                 <div class="flex items-center gap-3 mb-4">
                     <span class="material-symbols-outlined text-2xl">verified</span>
-                    <h4 class="font-black text-sm">Professional Badge</h4>
+                    <h4 class="font-black text-sm">Lencana Profesional</h4>
                 </div>
                 <p class="text-[11px] leading-relaxed opacity-80 font-medium">Informasi profesional Anda ditampilkan pada tiket pasien dan laporan kunjungan sistem jagapura.</p>
             </div>
@@ -75,7 +75,7 @@
                         @error('name') <p class="text-[10px] text-red-500 font-bold ml-1">{{ $message }}</p> @enderror
                     </div>
                     <div class="flex flex-col gap-1.5">
-                        <label class="text-[11px] font-black tracking-widest text-[#00897b] uppercase ml-1">Email Address</label>
+                        <label class="text-[11px] font-black tracking-widest text-[#00897b] uppercase ml-1">Alamat Email</label>
                         <input type="email" name="email" value="{{ old('email', $user->email) }}" class="bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#d81b60]/10 focus:border-[#d81b60] transition">
                         @error('email') <p class="text-[10px] text-red-500 font-bold ml-1">{{ $message }}</p> @enderror
                     </div>

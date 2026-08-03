@@ -1,21 +1,21 @@
 {{-- resources/views/admin/doctors/index.blade.php --}}
 @extends('layouts.admin')
 
-@section('title', 'Doctor Management')
-@section('page-title', 'Doctor Management')
+@section('title', 'Manajemen Dokter')
+@section('page-title', 'Manajemen Dokter')
 
 @section('content')
 <div class="flex flex-col gap-8 pb-12">
     {{-- Header Section --}}
     <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
         <div>
-            <h1 class="text-3xl font-black text-gray-900 tracking-tight">Doctor Management</h1>
-            <p class="text-sm font-bold text-gray-400 mt-1 uppercase tracking-widest">Manage and monitor {{ $doctors->count() }} active practitioners in your facility.</p>
+            <h1 class="text-3xl font-black text-gray-900 tracking-tight">Manajemen Dokter</h1>
+            <p class="text-sm font-bold text-gray-400 mt-1 uppercase tracking-widest">Kelola dan pantau {{ $doctors->count() }} praktisi aktif di fasilitas Anda.</p>
         </div>
         <a href="{{ route('admin.doctors.create') }}" 
            class="bg-[#d81b60] text-white px-10 py-4 rounded-full text-base font-black hover:bg-[#c2185b] transition shadow-xl shadow-pink-500/20 flex items-center gap-3 active:scale-95">
             <span class="material-symbols-outlined text-[24px]">person_add</span>
-            Add New Doctor
+            Tambah Dokter Baru
         </a>
     </div>
 
@@ -28,7 +28,7 @@
                  <span class="material-symbols-outlined text-3xl">stethoscope</span>
             </div>
             <div class="relative z-10">
-                <p class="text-[11px] font-black text-gray-400 uppercase tracking-[0.15em] mb-1">TOTAL STAFF</p>
+                <p class="text-[11px] font-black text-gray-400 uppercase tracking-[0.15em] mb-1">TOTAL TENAGA MEDIS</p>
                 <div class="text-4xl font-black text-gray-900 leading-none">{{ $doctors->count() }}</div>
             </div>
         </div>
@@ -45,7 +45,7 @@
                  <span class="material-symbols-outlined text-3xl">verified</span>
             </div>
             <div class="relative z-10">
-                <p class="text-[11px] font-black text-gray-400 uppercase tracking-[0.15em] mb-1">ON-DUTY</p>
+                <p class="text-[11px] font-black text-gray-400 uppercase tracking-[0.15em] mb-1">BERTUGAS HARI INI</p>
                 <div class="text-4xl font-black text-gray-900 leading-none">{{ $onDuty }}</div>
             </div>
         </div>
@@ -57,7 +57,7 @@
                  <span class="material-symbols-outlined text-3xl">assignment_turned_in</span>
             </div>
             <div class="relative z-10">
-                <p class="text-[11px] font-black text-gray-400 uppercase tracking-[0.15em] mb-1">AVG. RATING</p>
+                <p class="text-[11px] font-black text-gray-400 uppercase tracking-[0.15em] mb-1">RATING RATA-RATA</p>
                 <div class="text-4xl font-black text-gray-900 leading-none">4.9</div>
             </div>
         </div>
@@ -81,8 +81,8 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         @foreach($doctors as $doctor)
         @php
-            $spec = $doctor->dokter->keahlian ?? ($doctor->dokter->poli->nama_poli ?? 'General Medicine');
-            $role = $doctor->dokter->alumni ?? 'General Practitioner';
+            $spec = $doctor->dokter->keahlian ?? ($doctor->dokter->poli->nama_poli ?? 'Poli Umum');
+            $role = $doctor->dokter->alumni ?? 'Dokter Umum';
         @endphp
         <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100 relative group hover:border-pink-200 transition-all flex flex-col hover:shadow-xl hover:shadow-pink-500/5">
             {{-- Header info: Rating & Badge --}}
@@ -138,7 +138,7 @@
                             @endphp
                             {{ $jadwal->hari }} • {{ substr($jadwal->jam_mulai,0,5) }} - {{ substr($jadwal->jam_selesai,0,5) }}
                         @else
-                            No Active Schedule
+                            Tidak Ada Jadwal Aktif
                         @endif
                     </span>
                 </div>
@@ -148,7 +148,7 @@
             <div class="mt-auto flex gap-4 pt-2">
                 <a href="{{ route('admin.doctors.edit', $doctor->id) }}" 
                    class="flex-1 bg-gray-100 hover:bg-[#1b4353] hover:text-white text-gray-800 py-4 rounded-3xl font-black text-xs uppercase tracking-[0.2em] transition-all flex items-center justify-center gap-2 active:scale-95 shadow-sm">
-                    <span class="material-symbols-outlined text-sm">edit</span> Edit
+                    <span class="material-symbols-outlined text-sm">edit</span> Ubah
                 </a>
                 <button onclick="confirmDelete({{ $doctor->id }}, '{{ $doctor->name }}')" 
                         class="w-14 h-14 rounded-3xl border border-red-100 text-red-500 hover:bg-red-500 hover:text-white transition-all flex items-center justify-center shadow-inner active:scale-95">
@@ -164,8 +164,8 @@
             <div class="w-20 h-20 rounded-full bg-[#fce4ec] text-[#d81b60] flex items-center justify-center mb-8 group-hover:scale-110 transition-transform shadow-inner border border-white">
                 <span class="material-symbols-outlined text-4xl">add</span>
             </div>
-            <h4 class="text-2xl font-black text-gray-900 leading-tight">Add Member</h4>
-            <p class="text-[13px] font-bold text-gray-400 mt-2">Register a new specialist</p>
+            <h4 class="text-2xl font-black text-gray-900 leading-tight">Tambah Anggota</h4>
+            <p class="text-[13px] font-bold text-gray-400 mt-2">Daftarkan spesialis baru</p>
         </a>
     </div>
 </div>

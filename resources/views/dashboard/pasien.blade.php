@@ -17,18 +17,18 @@
             <div class="z-10 w-full sm:w-auto text-center sm:text-left flex-1">
                 <div class="flex items-center justify-center sm:justify-start gap-2 mb-4">
                     <span class="bg-[#fce4ec] text-[#d81b60] font-bold text-[10px] px-3 py-1 rounded-full uppercase tracking-wider animate-pulse">
-                        LIVE MONITOR
+                        PEMANTAUAN LANGSUNG
                     </span>
-                    @if($antrianAktif && $antrianAktif->status == 'dipanggil')
+                    @if($antrianAktif && in_array($antrianAktif->status, ['dipanggil', 'dipanggil_dokter']))
                         <span class="bg-green-100 text-green-700 font-bold text-[10px] px-3 py-1 rounded-full uppercase tracking-wider">
-                            IT'S YOUR TURN!
+                            GILIRAN ANDA!
                         </span>
                     @endif
                 </div>
                 
                 @if($antrianAktif)
                     <div class="mb-6">
-                        <p class="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-1">Your Ticket Status</p>
+                        <p class="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-1">Status Tiket Anda</p>
                         <h2 class="text-3xl font-black text-gray-900 leading-tight">
                             {{ $antrianAktif->nomor_antrian }}
                             <span class="text-xs font-bold text-[#d81b60] bg-pink-50 px-2 py-0.5 rounded-md ml-1">{{ $antrianAktif->poli->nama_poli }}</span>
@@ -36,18 +36,18 @@
                         <div class="flex items-center justify-center sm:justify-start gap-4 mt-2">
                              <div class="flex items-center gap-1 text-[11px] font-bold text-gray-500">
                                 <span class="material-symbols-outlined text-[14px] text-teal-500">schedule</span>
-                                <span id="wait-time-text">{{ $peopleAhead * 5 }}</span> mins wait
+                                <span id="wait-time-text">{{ $peopleAhead * 5 }}</span> menit tunggu
                             </div>
                             <div class="flex items-center gap-1 text-[11px] font-bold text-gray-500">
                                 <span class="material-symbols-outlined text-[14px] text-blue-500">groups</span>
-                                <span id="people-ahead-text">{{ $peopleAhead }}</span> people ahead
+                                <span id="people-ahead-text">{{ $peopleAhead }}</span> orang di depan
                             </div>
                         </div>
                     </div>
                 @else
                     <div class="mb-6">
-                        <h2 class="text-2xl font-black text-gray-900 leading-tight">Welcome to Live Queue</h2>
-                        <p class="text-sm text-gray-400 mt-1 font-medium">Monitor real-time patient calls from all clinics.</p>
+                        <h2 class="text-2xl font-black text-gray-900 leading-tight">Selamat Datang di Pantau Antrian</h2>
+                        <p class="text-sm text-gray-400 mt-1 font-medium">Pantau pemanggilan pasien secara real-time dari semua poli.</p>
                     </div>
                 @endif
 
@@ -68,19 +68,19 @@
             <div class="z-10 shrink-0 group relative cursor-pointer" onclick="window.location.href='{{ route('pasien.live-queue') }}'">
                 <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-gradient-to-tr from-[#ce1c64] via-[#f05a96] to-[#ff80ab] flex flex-col items-center justify-center text-white ring-[15px] ring-[#fce4ec]/50 shadow-[0_20px_40px_rgba(216,27,96,0.3)] border border-white/20 relative transition-transform hover:scale-105 duration-300">
                     <div class="absolute -top-2 -right-2 bg-white text-[#d81b60] px-3 py-1 rounded-full text-[9px] font-black shadow-md border border-pink-100 uppercase tracking-tighter">
-                        @if($antrianAktif) {{ $antrianAktif->poli->kode_poli }} Clinic @else Public @endif
+                        @if($antrianAktif) {{ $antrianAktif->poli->kode_poli }} Poli @else Umum @endif
                     </div>
                     
-                    <p class="text-[10px] font-black uppercase tracking-[0.2em] mb-1 opacity-80">NOW SERVING</p>
+                    <p class="text-[10px] font-black uppercase tracking-[0.2em] mb-1 opacity-80">SEDANG DILAYANI</p>
                     <p id="now-serving-number" class="text-6xl font-black leading-none drop-shadow-lg">{{ $nowServing ?? '-' }}</p>
                     
                     <div id="serving-status-container">
-                        @if($nowServing && $antrianAktif && $nowServing == $antrianAktif->nomor_antrian)
+                        @if($nowServing && $antrianAktif && ($nowServing == $antrianAktif->nomor_antrian || in_array($antrianAktif->status, ['dipanggil', 'dipanggil_dokter'])))
                             <div class="mt-2 px-3 py-0.5 bg-white/20 backdrop-blur-md rounded-full">
-                                <p class="text-[9px] font-bold">PROCEED TO ROOM</p>
+                                <p class="text-[9px] font-bold">MENUJU RUANG POLI</p>
                             </div>
                         @else
-                            <p class="text-[10px] mt-2 font-bold opacity-70">Live Status</p>
+                            <p class="text-[10px] mt-2 font-bold opacity-70">Status Langsung</p>
                         @endif
                     </div>
                 </div>
@@ -92,16 +92,29 @@
 
         {{-- 2. Quick Actions --}}
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <button onclick="document.getElementById('modal-ambil-tiket').classList.remove('hidden')" class="bg-white border border-pink-50 rounded-[1.5rem] p-5 flex items-center gap-4 hover:shadow-md transition shadow-sm group text-left w-full cursor-pointer focus:outline-none">
-                <div class="w-12 h-12 rounded-full bg-[#fce4ec] text-[#d81b60] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform shadow-[0_4px_10px_rgba(216,27,96,0.15)]">
-                    <span class="material-symbols-outlined text-2xl">confirmation_number</span>
-                </div>
-                <div class="flex-1 min-w-0">
-                    <h3 class="text-[15px] font-black text-gray-900 truncate">Ambil Nomor Antrian</h3>
-                    <p class="text-xs text-gray-400 mt-0.5 truncate">Get a new queue ticket</p>
-                </div>
-                <span class="material-symbols-outlined text-[#d81b60] bg-pink-50 p-1.5 rounded-full group-hover:bg-[#d81b60] group-hover:text-white transition">arrow_forward</span>
-            </button>
+            @if($antrianAktif)
+                <a href="{{ route('pasien.checkin.page') }}" class="bg-white border border-blue-50 rounded-[1.5rem] p-5 flex items-center gap-4 hover:shadow-md transition shadow-sm group text-left w-full cursor-pointer focus:outline-none block w-full">
+                    <div class="w-12 h-12 rounded-full bg-[#e1f5fe] text-[#0288d1] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform shadow-[0_4px_10px_rgba(2,136,209,0.15)]">
+                        <span class="material-symbols-outlined text-2xl">confirmation_number</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h3 class="text-[15px] font-black text-gray-900 truncate">Tiket Anda: {{ $antrianAktif->nomor_antrian }}</h3>
+                        <p class="text-xs text-gray-400 mt-0.5 truncate">{{ $antrianAktif->poli->nama_poli }} • {{ in_array($antrianAktif->status, ['dipanggil', 'dipanggil_dokter']) ? 'Sedang dipanggil' : 'Aktif' }}</p>
+                    </div>
+                    <span class="material-symbols-outlined text-[#0288d1] bg-blue-50 p-1.5 rounded-full group-hover:bg-[#0288d1] group-hover:text-white transition">arrow_forward</span>
+                </a>
+            @else
+                <button onclick="document.getElementById('modal-ambil-tiket').classList.remove('hidden')" class="bg-white border border-pink-50 rounded-[1.5rem] p-5 flex items-center gap-4 hover:shadow-md transition shadow-sm group text-left w-full cursor-pointer focus:outline-none">
+                    <div class="w-12 h-12 rounded-full bg-[#fce4ec] text-[#d81b60] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform shadow-[0_4px_10px_rgba(216,27,96,0.15)]">
+                        <span class="material-symbols-outlined text-2xl">confirmation_number</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h3 class="text-[15px] font-black text-gray-900 truncate">Ambil Nomor Antrian</h3>
+                        <p class="text-xs text-gray-400 mt-0.5 truncate">Ambil tiket antrian baru</p>
+                    </div>
+                    <span class="material-symbols-outlined text-[#d81b60] bg-pink-50 p-1.5 rounded-full group-hover:bg-[#d81b60] group-hover:text-white transition">arrow_forward</span>
+                </button>
+            @endif
 
             <a href="{{ route('pasien.checkin.page') }}" class="bg-white border border-blue-50 rounded-[1.5rem] p-5 flex items-center gap-4 hover:shadow-md transition shadow-sm group text-left w-full cursor-pointer focus:outline-none block w-full">
                 <div class="w-12 h-12 rounded-full bg-[#e1f5fe] text-[#0288d1] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform shadow-[0_4px_10px_rgba(2,136,209,0.15)]">
@@ -184,7 +197,7 @@
             </div>
 
             <h3 class="text-[15px] font-black flex items-center gap-2 mb-5 relative z-10">
-                <span class="material-symbols-outlined">lightbulb</span> Recent Health Tips
+                <span class="material-symbols-outlined">lightbulb</span> Tips Kesehatan Terbaru
             </h3>
 
             <div class="flex flex-col gap-3 relative z-10">
@@ -195,7 +208,7 @@
                     </p>
                     <p class="text-xs leading-snug font-medium mb-2">{{ $tip->tip }}</p>
                     <div class="text-[9px] flex items-center gap-1 text-purple-100 group-hover:text-white font-bold opacity-80">
-                        Read more <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+                        Baca selengkapnya <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
                     </div>
                 </div>
                 @endforeach
@@ -207,7 +220,7 @@
         {{-- Quick Vitals (Now: Last Health History) --}}
         <div class="bg-white rounded-[2rem] p-6 border border-pink-50 shadow-sm relative">
             <h3 class="text-sm font-black text-gray-900 mb-1 flex items-center justify-between">
-                {{ $lastVisit ? 'Riwayat Kesehatan Terakhir' : 'Quick Vitals' }}
+                {{ $lastVisit ? 'Riwayat Kesehatan Terakhir' : 'Ringkasan Kesehatan' }}
                 <span class="material-symbols-outlined text-[#0288d1] text-lg bg-blue-50 p-1 rounded-full">equalizer</span>
             </h3>
             <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-4">
@@ -215,16 +228,19 @@
             </p>
 
             <div class="grid grid-cols-2 gap-4">
+                @php
+                    $lastBerat = $lastVisit ? (preg_match('/BB:\s*([\d.]+)/', $lastVisit->catatan ?? '', $m) ? $m[1] : null) : null;
+                @endphp
                 <div class="bg-[#f0fbfa] rounded-2xl p-4 flex flex-col justify-center items-center text-center">
-                    <p class="text-[9px] font-bold text-[#00897b] uppercase tracking-wider mb-1">Heart Rate</p>
+                    <p class="text-[9px] font-bold text-[#00897b] uppercase tracking-wider mb-1">Detak Jantung</p>
                     <p class="text-2xl font-black text-gray-900 flex items-baseline gap-1">
                         {{ $lastVisit->detak_jantung ?? '—' }} <span class="text-[10px] text-gray-500 font-bold">bpm</span>
                     </p>
                 </div>
                 <div class="bg-[#fff1f2] rounded-2xl p-4 flex flex-col justify-center items-center text-center">
-                    <p class="text-[9px] font-bold text-[#e91e63] uppercase tracking-wider mb-1">Weight</p>
+                    <p class="text-[9px] font-bold text-[#e91e63] uppercase tracking-wider mb-1">Berat Badan</p>
                     <p class="text-2xl font-black text-gray-900 flex items-baseline gap-1">
-                        {{ $lastVisit->berat_badan ?? '—' }} <span class="text-[10px] text-gray-500 font-bold">kg</span>
+                        {{ $lastBerat ?? '—' }} <span class="text-[10px] text-gray-500 font-bold">kg</span>
                     </p>
                 </div>
                 <div class="bg-[#f5f3fa] rounded-2xl p-4 flex flex-col justify-center items-center text-center">
@@ -246,18 +262,6 @@
                 <p class="text-[10px] text-gray-400 font-medium italic text-center">Belum ada riwayat pemeriksaan medis sebelumnya.</p>
             </div>
             @endif
-        </div>
-
-        {{-- Upload Lab Results --}}
-        <div class="border-2 border-dashed border-pink-200 bg-[#fff5f8] rounded-[2rem] p-6 text-center hover:bg-pink-50 transition cursor-pointer relative group overflow-hidden">
-            <div class="w-14 h-14 bg-[#f48fb1] text-white rounded-full flex items-center justify-center mx-auto mb-3 shadow-[0_4px_15px_rgba(244,143,177,0.4)] group-hover:scale-110 transition-transform">
-                <span class="material-symbols-outlined text-2xl">add_a_photo</span>
-            </div>
-            <h3 class="text-sm font-black text-gray-900 mb-1">Upload Lab Results</h3>
-            <p class="text-xs text-gray-500 font-medium mb-4">Got a PDF or image of your tests?</p>
-            <button class="bg-[#df3d8b] text-white text-[11px] font-bold py-2.5 px-6 rounded-full w-full hover:bg-[#c2185b] transition shadow-md">
-                Browse Files
-            </button>
         </div>
 
     </div>
@@ -302,16 +306,16 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 max-h-[35vh] overflow-y-auto pr-2" id="poli-selection-container">
                 @foreach($polis as $poli)
                 <label class="cursor-pointer group relative">
-                    <input type="radio" name="poli_id" value="{{ $poli->id }}" class="peer sr-only" required>
-                    <div class="p-4 rounded-2xl border-2 border-gray-100 peer-checked:border-[#d81b60] peer-checked:bg-[#fce4ec] hover:border-pink-200 hover:bg-pink-50 transition w-full text-left">
+                    <input type="radio" name="poli_id" value="{{ $poli->id }}" class="sr-only" required>
+                    <div class="p-4 rounded-2xl border-2 border-gray-100 group-has-checked:border-[#d81b60] group-has-checked:bg-[#fce4ec] hover:border-pink-200 hover:bg-pink-50 transition w-full text-left">
                         <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center mb-3 text-[#d81b60]">
                             <i class="{{ $poli->icon ?? 'fa-solid fa-hospital' }} text-xl"></i>
                         </div>
-                        <h4 class="font-black text-gray-900 text-[14px] leading-tight mb-1 group-hover:text-[#d81b60] peer-checked:text-[#d81b60]">{{ $poli->nama_poli }}</h4>
+                        <h4 class="font-black text-gray-900 text-[14px] leading-tight mb-1 group-hover:text-[#d81b60] group-has-checked:text-[#d81b60]">{{ $poli->nama_poli }}</h4>
                         <p class="text-[10px] text-gray-500 uppercase tracking-widest font-bold">{{ $poli->kode_poli }}</p>
                         
-                        <div class="absolute top-4 right-4 w-5 h-5 rounded-full border-2 border-gray-200 peer-checked:border-[#d81b60] peer-checked:bg-[#d81b60] flex items-center justify-center transition">
-                            <span class="material-symbols-outlined text-white text-[12px] opacity-0 peer-checked:opacity-100">check</span>
+                        <div class="absolute top-4 right-4 w-5 h-5 rounded-full border-2 border-gray-200 group-has-checked:border-[#d81b60] group-has-checked:bg-[#d81b60] flex items-center justify-center transition">
+                            <span class="material-symbols-outlined text-white text-[12px] opacity-0 group-has-checked:opacity-100">check</span>
                         </div>
                     </div>
                 </label>

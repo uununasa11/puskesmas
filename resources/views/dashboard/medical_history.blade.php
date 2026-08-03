@@ -5,7 +5,7 @@
 <div class="flex flex-col gap-6">
     {{-- Header --}}
     <div>
-        <h2 class="text-2xl font-black text-gray-900">Medical History</h2>
+        <h2 class="text-2xl font-black text-gray-900">Riwayat Medis</h2>
         <p class="text-xs text-gray-400 font-medium mt-1">Riwayat seluruh pemeriksaan & kunjungan ke Puskesmas Jagapura.</p>
     </div>
 
@@ -62,7 +62,7 @@
                         <span class="material-symbols-outlined text-red-500 text-[15px]" style="font-variation-settings:'FILL' 1">favorite</span>
                         <div>
                             <p class="text-sm font-black text-gray-900 leading-none">{{ number_format($h->detak_jantung, 0) }} <span class="text-[9px] font-bold text-gray-400">bpm</span></p>
-                            <p class="text-[8px] text-gray-400 font-bold uppercase">Heart Rate</p>
+                            <p class="text-[8px] text-gray-400 font-bold uppercase">Detak Jantung</p>
                         </div>
                     </div>
                     @endif
@@ -71,7 +71,7 @@
                         <span class="material-symbols-outlined text-orange-500 text-[15px]">thermostat</span>
                         <div>
                             <p class="text-sm font-black text-gray-900 leading-none">{{ number_format($h->suhu_tubuh, 1) }}<span class="text-[9px] font-bold text-gray-400">°C</span></p>
-                            <p class="text-[8px] text-gray-400 font-bold uppercase">Temperature</p>
+                            <p class="text-[8px] text-gray-400 font-bold uppercase">Suhu Tubuh</p>
                         </div>
                     </div>
                     @endif
@@ -80,13 +80,13 @@
                         <span class="material-symbols-outlined text-teal-500 text-[15px]">monitor_heart</span>
                         <div>
                             <p class="text-sm font-black text-gray-900 leading-none">{{ $h->tekanan_darah }}</p>
-                            <p class="text-[8px] text-gray-400 font-bold uppercase">Blood Pressure</p>
+                            <p class="text-[8px] text-gray-400 font-bold uppercase">Tekanan Darah</p>
                         </div>
                     </div>
                     @endif
 
                     <span class="px-3 py-1.5 bg-green-50 text-green-600 rounded-full text-[9px] font-black uppercase tracking-widest border border-green-100">
-                        Completed
+                        Selesai
                     </span>
                     <span class="material-symbols-outlined text-gray-200 group-hover:text-pink-400 transition text-[22px]">chevron_right</span>
                 </div>

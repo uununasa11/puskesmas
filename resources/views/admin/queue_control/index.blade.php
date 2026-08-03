@@ -122,7 +122,7 @@
                                 {{ (!$poli->next_queue && !$hasActive) ? 'opacity-50 cursor-not-allowed' : '' }}"
                                 {{ (!$poli->next_queue && !$hasActive) ? 'disabled' : '' }}>
                                 <span class="material-symbols-outlined text-[16px]">{{ $hasActive ? 'skip_next' : 'campaign' }}</span>
-                                {{ $hasActive ? 'Next' : 'Panggil' }}
+                                {{ $hasActive ? 'Selanjutnya' : 'Panggil' }}
                             </button>
                         </form>
                     </div>

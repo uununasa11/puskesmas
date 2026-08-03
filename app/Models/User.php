@@ -39,11 +39,6 @@ class User extends Authenticatable
         return $this->hasMany(JadwalDokter::class, 'dokter_id');
     }
 
-    public function antrianSebagaiDokter()
-    {
-        return $this->hasMany(Antrian::class, 'dokter_id');
-    }
-
     public function resepSebagaiDokter()
     {
         return $this->hasMany(Resep::class, 'dokter_id');

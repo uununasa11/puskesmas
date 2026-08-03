@@ -1,12 +1,12 @@
 @extends('layouts.apoteker')
-@section('title', 'Pharmacy Reports')
+@section('title', 'Laporan Farmasi')
 
 @section('content')
 <div class="flex flex-col gap-6">
     {{-- Header --}}
     <div class="flex items-start justify-between">
         <div>
-            <h2 class="text-3xl font-black text-gray-900">Pharmacy Insights</h2>
+            <h2 class="text-3xl font-black text-gray-900">Analisis Farmasi</h2>
             <p class="text-xs text-gray-400 font-medium mt-1">Laporan aktivitas resep & performa pelayanan farmasi.</p>
         </div>
         <div class="flex items-center gap-3">
@@ -21,7 +21,7 @@
             </div>
             <button onclick="window.print()" 
                     class="flex items-center gap-2 px-4 py-2.5 bg-[#2d7a6e] text-white rounded-2xl text-xs font-black shadow-lg shadow-teal-100 hover:bg-[#205a50] transition">
-                <span class="material-symbols-outlined text-[16px]">download_for_offline</span> Export
+                <span class="material-symbols-outlined text-[16px]">download_for_offline</span> Ekspor
             </button>
         </div>
     </div>
@@ -59,7 +59,7 @@
             <div class="w-10 h-10 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mb-4">
                 <span class="material-symbols-outlined text-[20px]">percent</span>
             </div>
-            <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">Completion Rate</p>
+            <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">Tingkat Penyelesaian</p>
             <p class="text-3xl font-black text-gray-900">{{ $completionRate }}<span class="text-sm font-bold text-gray-400 ml-0.5">%</span></p>
             <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-200 to-purple-600"></div>
         </div>
@@ -185,14 +185,14 @@
                             <th class="px-7 py-3 text-[9px] font-black text-gray-400 uppercase tracking-widest">Dokter / Poli</th>
                             <th class="px-7 py-3 text-[9px] font-black text-gray-400 uppercase tracking-widest">Status</th>
                             <th class="px-7 py-3 text-[9px] font-black text-gray-400 uppercase tracking-widest">Waktu</th>
-                            <th class="px-7 py-3 text-[9px] font-black text-gray-400 uppercase tracking-widest">Action</th>
+                            <th class="px-7 py-3 text-[9px] font-black text-gray-400 uppercase tracking-widest">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse($activityLog as $r)
                         @php
                             $statusMap = [
-                                'pending'    => ['label' => 'Pending',     'cls' => 'bg-orange-50 text-orange-500'],
+                                'pending'    => ['label' => 'Menunggu',    'cls' => 'bg-orange-50 text-orange-500'],
                                 'diproses'   => ['label' => 'Diproses',    'cls' => 'bg-blue-50 text-blue-500'],
                                 'siap_ambil' => ['label' => 'Siap Ambil',  'cls' => 'bg-teal-50 text-teal-600'],
                                 'diambil'    => ['label' => 'Diambil',     'cls' => 'bg-gray-100 text-gray-500'],
@@ -303,7 +303,7 @@
         const list = document.getElementById('modal-medicines-list');
         
         document.getElementById('modal-rx-id').innerText = 'ID: #' + (resep.nomor_resep || ('RX-' + String(resep.id).padStart(5, '0')));
-        document.getElementById('modal-pasien-name').innerText = resep.pasien ? resep.pasien.name : 'Unknown';
+        document.getElementById('modal-pasien-name').innerText = resep.pasien ? resep.pasien.name : 'Tidak Dikenal';
         document.getElementById('modal-dokter-info').innerText = (resep.dokter ? resep.dokter.name : '-') + ' / ' + (resep.antrian && resep.antrian.poli ? resep.antrian.poli.nama_poli : '-');
         
         list.innerHTML = '';
@@ -317,7 +317,7 @@
                         <p class="text-sm font-black text-[#d81b60] uppercase">${item.nama_obat}</p>
                         <p class="text-[10px] text-gray-400 font-bold mt-0.5">${item.dosis} &bull; ${item.aturan_pakai}</p>
                     </div>
-                    <span class="text-[10px] font-black text-gray-500 bg-white px-3 py-1.5 rounded-lg border border-gray-200">QTY: ${item.jumlah}</span>
+                    <span class="text-[10px] font-black text-gray-500 bg-white px-3 py-1.5 rounded-lg border border-gray-200">JML: ${item.jumlah}</span>
                 `;
                 list.appendChild(div);
             });
@@ -326,7 +326,7 @@
             const div = document.createElement('div');
             div.className = 'p-4 bg-orange-50 rounded-xl border border-orange-100';
             div.innerHTML = `
-                <p class="text-[10px] font-black text-orange-600 uppercase mb-2">Legacy Data (Raw Text):</p>
+                <p class="text-[10px] font-black text-orange-600 uppercase mb-2">Data Lama (Teks Mentah):</p>
                 <p class="text-xs text-orange-800 font-bold leading-relaxed whitespace-pre-line">${resep.obat || 'Tidak ada data obat'}</p>
             `;
             list.appendChild(div);

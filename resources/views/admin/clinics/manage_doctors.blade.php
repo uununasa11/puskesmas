@@ -70,10 +70,10 @@
                         </div>
                     </div>
                     <div>
-                        <label class="block text-[10px] font-black text-pink-500 uppercase tracking-widest mb-2">Verified</label>
+                        <label class="block text-[10px] font-black text-pink-500 uppercase tracking-widest mb-2">Terverifikasi</label>
                         <div class="flex items-center gap-2 px-4 py-3 bg-blue-50 text-blue-700 rounded-full text-xs font-black border border-blue-100">
                             <span class="material-symbols-outlined text-sm">verified</span>
-                            VERIFIED SLOT
+                            SLOT TERVERIFIKASI
                         </div>
                     </div>
                 </div>
@@ -103,7 +103,7 @@
                     <span class="material-symbols-outlined text-teal-500">auto_awesome</span>
                 </div>
                 <div>
-                    <h4 class="text-sm font-black text-teal-900 mb-1">Smart Scheduling</h4>
+                    <h4 class="text-sm font-black text-teal-900 mb-1">Penjadwalan Pintar</h4>
                     <p class="text-[11px] text-teal-700 leading-relaxed">Sistem akan otomatis mengatur antrean berdasarkan kuota harian yang ditetapkan untuk setiap dokter.</p>
                 </div>
             </div>

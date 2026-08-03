@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Antrian;
 use App\Models\Poli;
 use App\Models\KuotaHarianPoli;
+use App\Models\Setting;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 
@@ -37,7 +38,7 @@ class PasienDashboardController extends Controller
             $peopleAhead = Antrian::where('poli_id', $antrianAktif->poli_id)
                 ->whereDate('tanggal', $antrianAktif->tanggal)
                 ->where('nomor_urut', '<', $antrianAktif->nomor_urut)
-                ->whereNotIn('status', ['selesai', 'batal'])
+                ->whereIn('status', ['menunggu', 'check_in'])
                 ->count();
         }
 
@@ -108,61 +109,82 @@ class PasienDashboardController extends Controller
         $poli = Poli::findOrFail($request->poli_id);
         $tanggal = \Carbon\Carbon::parse($request->tanggal)->format('Y-m-d');
 
-        // Cek apakah pasien sudah punya antrian di poli ini pada tanggal tersebut
-        $hasTicket = Antrian::where('pasien_id', $user->id)
-            ->where('poli_id', $poli->id)
-            ->whereDate('tanggal', $tanggal)
-            ->where('status', '!=', 'batal')
-            ->exists();
+        return \DB::transaction(function () use ($user, $poli, $tanggal, $request) {
 
-        if ($hasTicket) {
-            $dateText = $tanggal == today()->format('Y-m-d') ? 'hari ini' : 'pada tanggal ' . \Carbon\Carbon::parse($tanggal)->format('d M Y');
-            return back()->with('popup_error', 'Anda sudah memiliki antrian aktif di ' . $poli->nama_poli . ' ' . $dateText . '.');
-        }
+            // Cek global: pasien hanya boleh punya SATU tiket aktif (hari ini atau mendatang).
+            // Tiket dianggap expired bila tanggalnya sudah lewat (tanggal < hari ini).
+            $hasActiveTicket = Antrian::where('pasien_id', $user->id)
+                ->whereDate('tanggal', '>=', today())
+                ->whereNotIn('status', ['selesai', 'batal'])
+                ->exists();
 
-        // Cek Kuota
-        $kuota = KuotaHarianPoli::firstOrCreate(
-            ['poli_id' => $poli->id, 'tanggal' => $tanggal],
-            ['kuota' => $poli->kuota_harian_default ?? 20, 'terpakai' => 0]
-        );
+            if ($hasActiveTicket) {
+                return back()->with('popup_error', 'Anda masih memiliki tiket antrian aktif. Silakan gunakan tiket tersebut terlebih dahulu atau tunggu hingga kedaluwarsa sebelum mengambil tiket baru.');
+            }
 
-        if ($kuota->sisaKuota() <= 0) {
-            $dateText = $tanggal == today()->format('Y-m-d') ? 'hari ini' : 'untuk tanggal ' . \Carbon\Carbon::parse($tanggal)->format('d M Y');
-            return back()->with('popup_error', 'Maaf kuota poli ' . $poli->nama_poli . ' ' . $dateText . ' sudah habis, silahkan pilih tanggal lain dan datang kembali besok.');
-        }
+            // Cek apakah pasien sudah punya antrian di poli ini pada tanggal tersebut
+            $hasTicket = Antrian::where('pasien_id', $user->id)
+                ->where('poli_id', $poli->id)
+                ->whereDate('tanggal', $tanggal)
+                ->whereNotIn('status', ['selesai', 'batal'])
+                ->exists();
 
-        // Generate Prefix based on Poli name or code
-        $prefix = strtoupper(substr($poli->nama_poli, 0, 1));
-        if ($poli->kode_poli) {
-            $parts = explode('-', $poli->kode_poli);
-            // Ambil karakter pertama dari bagian kedua kode_poli (misal: POL-KANDUNGAN -> K)
-            $prefix = isset($parts[1]) ? substr($parts[1], 0, 1) : substr($poli->kode_poli, 0, 1);
-            $prefix = strtoupper($prefix);
-        }
+            if ($hasTicket) {
+                $dateText = $tanggal == today()->format('Y-m-d') ? 'hari ini' : 'pada tanggal ' . \Carbon\Carbon::parse($tanggal)->format('d M Y');
+                return back()->with('popup_error', 'Anda sudah memiliki antrian aktif di ' . $poli->nama_poli . ' ' . $dateText . '.');
+            }
 
-        // Generate Nomor Antrian & Urut
-        // Cari nomor urut terakhir UNTUK PREFIX YANG SAMA di tanggal yang sama
-        // Hal ini dilakukan supaya tidak bentrok antar poli yang punya karakter depan sama (misal Kandungan & Kulit sama-sama 'K')
-        $maxUrut = Antrian::whereDate('tanggal', $tanggal)
-            ->where('nomor_antrian', 'like', $prefix . '-%')
-            ->max('nomor_urut');
-            
-        $nomorUrut = $maxUrut ? $maxUrut + 1 : 1;
-        $nomorAntrian = $prefix . '-' . $nomorUrut;
+            // Pastikan baris kuota ada, lalu kunci baris tsb agar request bersamaan untuk poli+tanggal sama terserialisasi
+            KuotaHarianPoli::firstOrCreate(
+                ['poli_id' => $poli->id, 'tanggal' => $tanggal],
+                ['kuota' => $poli->kuota_harian_default ?? 20, 'terpakai' => 0]
+            );
 
-        Antrian::create([
-            'nomor_antrian' => $nomorAntrian,
-            'pasien_id' => $user->id,
-            'poli_id' => $poli->id,
-            'keluhan' => $request->keluhan,
-            'tanggal' => $tanggal,
-            'nomor_urut' => $nomorUrut,
-            'status' => 'menunggu',
-        ]);
+            $kuota = KuotaHarianPoli::where('poli_id', $poli->id)
+                ->whereDate('tanggal', $tanggal)
+                ->lockForUpdate()
+                ->first();
 
-        $kuota->incrementTerpakai();
+            if ($kuota->sisaKuota() <= 0) {
+                $dateText = $tanggal == today()->format('Y-m-d') ? 'hari ini' : 'untuk tanggal ' . \Carbon\Carbon::parse($tanggal)->format('d M Y');
+                return back()->with('popup_error', 'Maaf kuota poli ' . $poli->nama_poli . ' ' . $dateText . ' sudah habis, silahkan pilih tanggal lain dan datang kembali besok.');
+            }
 
-        return back()->with('popup_success', 'Tiket antrian berhasil diambil! Nomor Antrian anda: ' . $nomorAntrian);
+            // Generate Prefix based on Poli name or code
+            $prefix = strtoupper(substr($poli->nama_poli, 0, 1));
+            if ($poli->kode_poli) {
+                $parts = explode('-', $poli->kode_poli);
+                // Ambil karakter pertama dari bagian kedua kode_poli (misal: POL-KANDUNGAN -> K)
+                $prefix = isset($parts[1]) ? substr($parts[1], 0, 1) : substr($poli->kode_poli, 0, 1);
+                $prefix = strtoupper($prefix);
+            }
+
+            // Generate Nomor Antrian & Urut
+            // Cari nomor urut terakhir UNTUK PREFIX YANG SAMA di tanggal yang sama
+            // Hal ini dilakukan supaya tidak bentrok antar poli yang punya karakter depan sama (misal Kandungan & Kulit sama-sama 'K')
+            $maxUrut = Antrian::whereDate('tanggal', $tanggal)
+                ->where('nomor_antrian', 'like', $prefix . '-%')
+                ->lockForUpdate()
+                ->max('nomor_urut');
+
+            $nomorUrut = $maxUrut ? $maxUrut + 1 : 1;
+            $nomorAntrian = $prefix . '-' . $nomorUrut;
+
+            $antrian = Antrian::create([
+                'nomor_antrian' => $nomorAntrian,
+                'pasien_id' => $user->id,
+                'poli_id' => $poli->id,
+                'keluhan' => $request->keluhan,
+                'tanggal' => $tanggal,
+                'nomor_urut' => $nomorUrut,
+                'status' => 'menunggu',
+            ]);
+
+            $kuota->increment('terpakai');
+
+            return redirect()->route('pasien.checkin.page', ['ticket_id' => $antrian->id])
+                ->with('popup_success', 'Tiket antrian berhasil diambil! Nomor Antrian anda: ' . $nomorAntrian);
+        });
     }
 
     public function liveQueue()
@@ -194,7 +216,7 @@ class PasienDashboardController extends Controller
         
         $allTickets = Antrian::with(['poli', 'jadwalDokter.dokter'])
             ->where('pasien_id', $user->id)
-            ->whereIn('status', ['menunggu', 'check_in'])
+            ->whereNotIn('status', ['selesai', 'batal'])
             ->orderBy('tanggal', 'asc')
             ->orderBy('created_at', 'asc')
             ->get();
@@ -205,11 +227,17 @@ class PasienDashboardController extends Controller
         } else {
             // Priority: A waiting/checked-in ticket for today. Else just the first available ticket.
             $activeTicket = $allTickets->filter(function($t) {
-                return \Carbon\Carbon::parse($t->tanggal)->isToday() && in_array($t->status, ['menunggu', 'check_in']);
+                return \Carbon\Carbon::parse($t->tanggal)->isToday();
             })->first() ?? $allTickets->first();
         }
 
-        return view('dashboard.checkin', compact('allTickets', 'activeTicket'));
+        $checkinLocation = [
+            'lat'    => Setting::get('puskesmas_latitude'),
+            'lng'    => Setting::get('puskesmas_longitude'),
+            'radius' => Setting::get('puskesmas_checkin_radius'),
+        ];
+
+        return view('dashboard.checkin', compact('allTickets', 'activeTicket', 'checkinLocation'));
     }
 
     public function checkIn(Request $request)
@@ -229,6 +257,27 @@ class PasienDashboardController extends Controller
             return back()->with('popup_error', 'Tiket tidak ditemukan atau tidak bisa dicheck-in (mungkin sudah dicheck-in sebelumnya atau bukan untuk hari ini).');
         }
 
+        $latPuskesmas  = Setting::get('puskesmas_latitude');
+        $lngPuskesmas  = Setting::get('puskesmas_longitude');
+        $radius        = Setting::get('puskesmas_checkin_radius');
+
+        if ($latPuskesmas !== null && $lngPuskesmas !== null && $radius) {
+            if (!$request->filled('latitude') || !$request->filled('longitude')) {
+                return back()->with('popup_error', 'Lokasi Anda tidak terdeteksi. Mohon aktifkan izin lokasi pada perangkat Anda, lalu coba check-in kembali.');
+            }
+
+            $distance = $this->haversine(
+                (float) $request->latitude,
+                (float) $request->longitude,
+                (float) $latPuskesmas,
+                (float) $lngPuskesmas
+            );
+
+            if ($distance > (float) $radius) {
+                return back()->with('popup_error', 'Anda berada ' . round($distance) . ' m dari Puskesmas. Check-in hanya dapat dilakukan di dalam area Puskesmas (radius ' . $radius . ' m).');
+            }
+        }
+
         $antrian->update([
             'status' => 'check_in',
             'check_in_at' => now(),
@@ -237,10 +286,38 @@ class PasienDashboardController extends Controller
         return back()->with('popup_success', 'Berhasil Check-in! Silahkan menuju ruang tunggu poli ' . $antrian->poli->nama_poli . '. Nomor antrian anda: ' . $antrian->nomor_antrian);
     }
 
+    protected function haversine(float $lat1, float $lng1, float $lat2, float $lng2): float
+    {
+        $earthRadius = 6371000;
+
+        $dLat = deg2rad($lat2 - $lat1);
+        $dLng = deg2rad($lng2 - $lng1);
+
+        $a = sin($dLat / 2) ** 2
+            + cos(deg2rad($lat1)) * cos(deg2rad($lat2)) * sin($dLng / 2) ** 2;
+
+        return $earthRadius * 2 * atan2(sqrt($a), sqrt(1 - $a));
+    }
+
     public function bookAppointment()
     {
+        $user = Auth::user();
+
+        $hasActiveTicket = Antrian::where('pasien_id', $user->id)
+            ->whereDate('tanggal', '>=', today())
+            ->whereNotIn('status', ['selesai', 'batal'])
+            ->exists();
+
+        $activeTicket = Antrian::with(['poli', 'jadwalDokter.dokter'])
+            ->where('pasien_id', $user->id)
+            ->whereDate('tanggal', '>=', today())
+            ->whereNotIn('status', ['selesai', 'batal'])
+            ->orderBy('tanggal', 'asc')
+            ->orderBy('nomor_urut', 'asc')
+            ->first();
+
         $polis = Poli::with(['jadwalDokter' => function($q) {
-            $q->where('hari', now()->locale('id')->dayName)->orWhere('hari', now()->englishDayOfWeek);
+            $q->where('hari', strtolower(now()->locale('id')->dayName));
         }, 'jadwalDokter.dokter'])->where('is_active', true)->get();
 
         foreach ($polis as $poli) {
@@ -250,7 +327,7 @@ class PasienDashboardController extends Controller
                 ->count();
         }
 
-        return view('dashboard.book_appointment', compact('polis'));
+        return view('dashboard.book_appointment', compact('polis', 'hasActiveTicket', 'activeTicket'));
     }
 
     public function medicalHistory()
@@ -361,7 +438,7 @@ class PasienDashboardController extends Controller
             $peopleAhead = Antrian::where('poli_id', $antrianAktif->poli_id)
                 ->whereDate('tanggal', $antrianAktif->tanggal)
                 ->where('nomor_urut', '<', $antrianAktif->nomor_urut)
-                ->whereNotIn('status', ['selesai', 'batal', 'siap_pemeriksaan', 'dipanggil_dokter'])
+                ->whereIn('status', ['menunggu', 'check_in'])
                 ->count();
 
             $personalStatus = [

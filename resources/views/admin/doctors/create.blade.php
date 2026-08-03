@@ -28,7 +28,7 @@
                     <label for="avatar" class="absolute bottom-0 right-0 bg-white rounded-full p-1 shadow-md cursor-pointer">
                         <span class="material-symbols-outlined text-[18px] text-pink-600">camera_alt</span>
                     </label>
-                    <input type="file" name="avatar" id="avatar" class="hidden" accept="image/*" onchange="previewAvatar(this)">
+                    <input type="file" name="photo" id="avatar" class="hidden" accept="image/*" onchange="previewAvatar(this)">
                 </div>
                 <p class="text-xs text-gray-400 mt-2">Upload foto profil (opsional, maks 2MB)</p>
             </div>

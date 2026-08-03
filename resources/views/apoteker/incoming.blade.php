@@ -1,5 +1,5 @@
 @extends('layouts.apoteker')
-@section('title', 'Incoming Prescriptions')
+@section('title', 'Resep Masuk')
 
 @section('content')
 <div class="flex gap-6 h-full">
@@ -8,15 +8,15 @@
         {{-- Header --}}
         <div class="flex items-start justify-between">
             <div>
-                <h2 class="text-2xl font-black text-gray-900">Incoming Prescriptions</h2>
-                <p class="text-xs text-gray-400 font-medium mt-0.5">Manage and process active pharmaceutical requests.</p>
+                <h2 class="text-2xl font-black text-gray-900">Resep Masuk</h2>
+                <p class="text-xs text-gray-400 font-medium mt-0.5">Kelola dan proses permintaan obat aktif.</p>
             </div>
         </div>
 
         {{-- Search --}}
         <form method="GET" action="{{ route('apoteker.incoming') }}" class="relative">
             <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-300 text-[18px]">search</span>
-            <input type="text" name="search" value="{{ $search }}" placeholder="Search Patient..."
+            <input type="text" name="search" value="{{ $search }}" placeholder="Cari Pasien..."
                    class="w-full pl-11 pr-4 py-3 bg-white border border-gray-100 rounded-2xl text-xs font-medium focus:ring-2 focus:ring-pink-200 focus:border-pink-300 outline-none shadow-sm">
         </form>
 
@@ -38,9 +38,9 @@
                     default      => 'bg-green-100 text-green-600'
                 };
                 $statusLabel = match($r->status) {
-                    'pending'    => 'PENDING',
-                    'diproses'   => 'IN PROGRESS',
-                    default      => 'READY'
+                    'pending'    => 'MENUNGGU',
+                    'diproses'   => 'DIPROSES',
+                    default      => 'SIAP'
                 };
             @endphp
             <a href="{{ route('apoteker.incoming', ['selected' => $r->id, 'search' => $search]) }}"
@@ -49,8 +49,8 @@
                     {{ $initials }}
                 </div>
                 <div class="flex-1 min-w-0">
-                    <p class="font-black text-gray-900 text-sm truncate">{{ $r->pasien->name ?? 'Unknown' }}</p>
-                    <p class="text-[10px] text-gray-400 font-medium truncate">{{ $r->dokter->name ?? '-' }} &bull; {{ $r->antrian->poli->nama_poli ?? 'General' }}</p>
+                    <p class="font-black text-gray-900 text-sm truncate">{{ $r->pasien->name ?? 'Tidak Dikenal' }}</p>
+                    <p class="text-[10px] text-gray-400 font-medium truncate">{{ $r->dokter->name ?? '-' }} &bull; {{ $r->antrian->poli->nama_poli ?? 'Umum' }}</p>
                 </div>
                 <div class="flex flex-col items-end gap-2 shrink-0">
                     <span class="text-[10px] font-bold text-gray-400">{{ $r->created_at->format('h:i A') }}</span>
@@ -78,7 +78,7 @@
 
             {{-- Header --}}
             <div class="p-6 border-b border-gray-50 flex items-center justify-between">
-                <h3 class="text-lg font-black text-gray-900">Prescription Details</h3>
+                <h3 class="text-lg font-black text-gray-900">Detail Resep</h3>
                 <span class="bg-pink-50 text-[#d81b60] px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-pink-100">
                     ID: #{{ $selectedResep->nomor_resep ?? 'DRAFT-' . $selectedResep->id }}
                 </span>
@@ -92,7 +92,7 @@
                         {{ $initials }}
                     </div>
                     <div>
-                        <p class="font-black text-gray-900 text-base">{{ $patient->name ?? 'Unknown' }}</p>
+                        <p class="font-black text-gray-900 text-base">{{ $patient->name ?? 'Tidak Dikenal' }}</p>
                         <p class="text-[10px] text-gray-400 font-medium">
                             Poli: {{ $selectedResep->antrian->poli->nama_poli ?? '-' }}
                             &bull; Dr. {{ $selectedResep->dokter->name ?? '-' }}
@@ -112,7 +112,7 @@
                 <div>
                     <div class="flex items-center gap-2 mb-3">
                         <span class="material-symbols-outlined text-[#d81b60] text-[18px]">medication</span>
-                        <p class="text-[10px] font-black text-gray-900 uppercase tracking-widest">Medicines</p>
+                        <p class="text-[10px] font-black text-gray-900 uppercase tracking-widest">Obat-obatan</p>
                     </div>
                     <div class="flex flex-col gap-2">
                         @foreach($selectedResep->detailResep as $item)
@@ -124,7 +124,7 @@
                                     @if($item->keterangan) &bull; {{ $item->keterangan }}@endif
                                 </p>
                             </div>
-                            <span class="text-[10px] font-black text-gray-500 bg-white px-2 py-1 rounded-lg border">Qty: {{ $item->jumlah }}</span>
+                            <span class="text-[10px] font-black text-gray-500 bg-white px-2 py-1 rounded-lg border">Jml: {{ $item->jumlah }}</span>
                         </div>
                         @endforeach
                     </div>
@@ -149,7 +149,7 @@
                 <form action="{{ route('apoteker.resep.hold', $selectedResep->id) }}" method="POST">
                     @csrf
                     <button type="submit" class="flex-1 border-2 border-gray-200 text-gray-600 py-3 px-6 rounded-2xl text-xs font-black uppercase tracking-widest hover:border-gray-300 transition">
-                        Hold Ticket
+                        Tahan Tiket
                     </button>
                 </form>
                 <form action="{{ route('apoteker.resep.start', $selectedResep->id) }}" method="POST" class="flex-1">

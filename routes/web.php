@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\ClinicController;
 use App\Http\Controllers\Admin\QueueDisplayController;
 
 use App\Http\Controllers\Admin\HealthTipController;
+use App\Http\Controllers\Admin\SettingsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -26,6 +27,17 @@ use App\Http\Controllers\Admin\HealthTipController;
 Route::get('/', function () {
     return view('landing');
 })->name('home');
+
+Route::get('/spesialis', function () {
+    $polis = \App\Models\Poli::with(['dokter.user'])
+        ->where('is_active', true)
+        ->get();
+
+    return view('spesialis', compact('polis'));
+})->name('spesialis');
+
+Route::view('/tentang', 'tentang')->name('tentang');
+Route::view('/kontak', 'kontak')->name('kontak');
 
 /*
 |--------------------------------------------------------------------------
@@ -43,7 +55,9 @@ Route::middleware('guest')->group(function () {
 
     // Forgot Password
     Route::get('/forgot-password', [AuthController::class, 'showForgotPasswordForm'])->name('password.request');
+    Route::post('/forgot-password', [AuthController::class, 'sendResetLink'])->name('password.email');
     Route::get('/reset-password/{token}', [AuthController::class, 'showResetPasswordForm'])->name('password.reset');
+    Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.store');
 });
 
 // Logout
@@ -105,6 +119,10 @@ Route::middleware('auth')->group(function () {
         // Health Tips CRUD
         Route::resource('health-tips', HealthTipController::class);
         Route::post('health-tips/{healthTip}/toggle', [HealthTipController::class, 'toggleStatus'])->name('health-tips.toggle');
+
+        // Settings
+        Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
+        Route::put('/settings', [SettingsController::class, 'update'])->name('settings.update');
     });
 
     /*

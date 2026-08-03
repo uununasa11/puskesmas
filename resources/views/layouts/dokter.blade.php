@@ -5,7 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Doctor Portal') | Puskesmas Jagapura</title>
+    <title>@yield('title', 'Portal Dokter') | Puskesmas Jagapura</title>
+    <link rel="icon" type="image/png" href="{{ asset('assets/logo.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('assets/logo.png') }}">
+    <link rel="stylesheet" href="{{ asset('vendor/fontawesome/css/all.min.css') }}">
     <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
@@ -97,8 +100,8 @@
 
             {{-- Welcome --}}
             <div class="pt-2 pb-8 pl-2">
-                <p class="text-[#714bca] font-black text-base leading-tight">Welcome Back Doctor!</p>
-                <p class="text-gray-400 text-xs mt-0.5 font-bold">Doctor Portal</p>
+                <p class="text-[#714bca] font-black text-base leading-tight">Selamat datang kembali, Dokter!</p>
+                <p class="text-gray-400 text-xs mt-0.5 font-bold">Portal Dokter</p>
             </div>
 
             {{-- Navigation --}}
@@ -109,15 +112,15 @@
                 </a>
                 <a href="{{ route('dokter.my-patients') }}"
                     class="nav-item {{ request()->routeIs('dokter.my-patients') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">groups</span> My Patients
+                    <span class="material-symbols-outlined">groups</span> Pasien Saya
                 </a>
                 <a href="{{ route('dokter.history') }}"
                     class="nav-item {{ request()->routeIs('dokter.history') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">history</span> History
+                    <span class="material-symbols-outlined">history</span> Riwayat
                 </a>
                 <a href="{{ route('dokter.settings') }}"
                     class="nav-item {{ request()->routeIs('dokter.settings') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">settings</span> Settings
+                    <span class="material-symbols-outlined">settings</span> Pengaturan
                 </a>
             </nav>
 
@@ -126,7 +129,7 @@
                 <button
                     class="w-full bg-[#df3d8b] text-white text-[13px] font-bold py-3.5 px-4 rounded-full hover:bg-[#c2185b] transition shadow flex items-center justify-center gap-2">
                     <span class="material-symbols-outlined text-base">add</span>
-                    New Appointment
+                    Janji Temu Baru
                 </button>
 
                 <div class="flex items-center justify-between gap-1 px-1">

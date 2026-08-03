@@ -1,14 +1,14 @@
 @extends('layouts.admin')
 
-@section('title', 'Patient Check-ins')
-@section('page-title', 'Patient Check-ins')
+@section('title', 'Check-in Pasien')
+@section('page-title', 'Check-in Pasien')
 
 @section('content')
 <div class="flex flex-col gap-8">
     {{-- Search & Header --}}
     <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-pink-50 flex flex-wrap items-center justify-between gap-6">
         <div>
-            <h2 class="text-2xl font-black text-gray-900">Patient Arrival Control</h2>
+            <h2 class="text-2xl font-black text-gray-900">Kontrol Kedatangan Pasien</h2>
             <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-1">Konfirmasi kedatangan pasien di Puskesmas</p>
         </div>
         
@@ -50,7 +50,7 @@
                                         {{ $p->nomor_antrian }}
                                     </div>
                                     <div>
-                                        <p class="font-black text-gray-900 uppercase leading-none">{{ $p->pasien->name ?? 'Unknown' }}</p>
+                                        <p class="font-black text-gray-900 uppercase leading-none">{{ $p->pasien->name ?? 'Tidak Dikenal' }}</p>
                                         <p class="text-[9px] font-bold text-gray-400 mt-1 uppercase tracking-tighter">{{ $p->poli->nama_poli }}</p>
                                     </div>
                                 </div>
@@ -60,7 +60,7 @@
                                     @csrf
                                     @method('PUT')
                                     <button type="submit" class="bg-gray-900 text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-orange-500 hover:scale-105 transition shadow-lg shadow-gray-200">
-                                        Check-In
+                                        Check-in
                                     </button>
                                 </form>
                             </td>
@@ -101,7 +101,7 @@
                                         {{ $p->nomor_antrian }}
                                     </div>
                                     <div>
-                                        <p class="font-black text-gray-900 uppercase leading-none">{{ $p->pasien->name ?? 'Unknown' }}</p>
+                                        <p class="font-black text-gray-900 uppercase leading-none">{{ $p->pasien->name ?? 'Tidak Dikenal' }}</p>
                                         <div class="flex items-center gap-2 mt-1">
                                             <span class="text-[9px] font-bold text-gray-400 uppercase tracking-tighter">{{ $p->poli->nama_poli }}</span>
                                             <span class="w-1 h-1 rounded-full bg-gray-200"></span>

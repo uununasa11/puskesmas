@@ -13,7 +13,7 @@ class QueueDisplayController extends Controller
     {
         $polis = Poli::where('is_active', true)->get();
         $selectedPoliId = $request->poli_id;
-        $type = 'loket';
+        $type = $request->type === 'pemeriksaan' ? 'pemeriksaan' : 'loket';
         
         return view('dashboard.admin.display', compact('polis', 'selectedPoliId', 'type'));
     }

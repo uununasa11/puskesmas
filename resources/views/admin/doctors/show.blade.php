@@ -15,8 +15,8 @@
         
         <div class="text-center mb-6">
             <div class="w-24 h-24 rounded-full bg-pink-100 flex items-center justify-center text-[#d81b60] font-black text-2xl mx-auto mb-3 border-2 border-white shadow-sm overflow-hidden">
-                @if($doctor->avatar)
-                    <img src="{{ $doctor->avatar }}" class="w-full h-full object-cover">
+                @if($doctor->photo)
+                    <img src="{{ asset('storage/' . $doctor->photo) }}" class="w-full h-full object-cover">
                 @else
                     {{ strtoupper(substr($doctor->name, 0, 2)) }}
                 @endif

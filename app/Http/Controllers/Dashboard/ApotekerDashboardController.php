@@ -19,8 +19,10 @@ class ApotekerDashboardController extends Controller
         $incoming = Resep::with(['pasien', 'dokter', 'antrian.poli', 'detailResep'])
             ->incoming()
             ->when($search, function($q) use ($search) {
-                $q->whereHas('pasien', fn($s) => $s->where('name', 'like', "%$search%"))
-                  ->orWhere('nomor_resep', 'like', "%$search%");
+                $q->where(function($sub) use ($search) {
+                    $sub->whereHas('pasien', fn($s) => $s->where('name', 'like', "%$search%"))
+                        ->orWhere('nomor_resep', 'like', "%$search%");
+                });
             })
             ->latest()
             ->get();
@@ -58,8 +60,10 @@ class ApotekerDashboardController extends Controller
         $query = Resep::with(['pasien', 'dokter', 'antrian.poli'])
             ->completed()
             ->when($search, function($q) use ($search) {
-                $q->whereHas('pasien', fn($s) => $s->where('name', 'like', "%$search%"))
-                  ->orWhere('nomor_resep', 'like', "%$search%");
+                $q->where(function($sub) use ($search) {
+                    $sub->whereHas('pasien', fn($s) => $s->where('name', 'like', "%$search%"))
+                        ->orWhere('nomor_resep', 'like', "%$search%");
+                });
             });
 
         if ($filter === 'today') {
@@ -71,7 +75,7 @@ class ApotekerDashboardController extends Controller
         $completed  = $query->latest('selesai_at')->paginate(15);
         $readyCount = Resep::where('status', 'siap_ambil')->whereDate('selesai_at', today())->count();
         $takenCount = Resep::where('status', 'diambil')->whereDate('diambil_at', today())->count();
-        $avgMinutes = $this->getAvgProcessingMinutes();
+        $avgMinutes = $this->getAvgProcessingMinutes($filter);
 
         return view('apoteker.completed', compact('completed', 'filter', 'search', 'readyCount', 'takenCount', 'avgMinutes'));
     }
@@ -93,11 +97,12 @@ class ApotekerDashboardController extends Controller
         $totalResep    = Resep::whereBetween('created_at', [$dateFrom, $dateTo])->count();
         $totalSelesai  = Resep::whereBetween('created_at', [$dateFrom, $dateTo])->whereIn('status', ['siap_ambil', 'diambil'])->count();
         $totalDiambil  = Resep::whereBetween('created_at', [$dateFrom, $dateTo])->where('status', 'diambil')->count();
-        $avgMin        = $this->getAvgProcessingMinutes();
+        $avgMin        = $this->getAvgProcessingMinutes($period);
         $completionRate = $totalResep > 0 ? round(($totalSelesai / $totalResep) * 100, 1) : 0;
 
         // Most prescribed medicine
         $topObat = DetailResep::select('nama_obat', \DB::raw('COUNT(*) as total'))
+            ->whereHas('resep', fn($q) => $q->whereBetween('created_at', [$dateFrom, $dateTo]))
             ->groupBy('nama_obat')
             ->orderByDesc('total')
             ->first();
@@ -116,6 +121,7 @@ class ApotekerDashboardController extends Controller
 
         // Top 5 most prescribed medicines in period
         $topMedicines = DetailResep::select('nama_obat', \DB::raw('SUM(jumlah) as total_qty'), \DB::raw('COUNT(*) as total_rx'))
+            ->whereHas('resep', fn($q) => $q->whereBetween('created_at', [$dateFrom, $dateTo]))
             ->groupBy('nama_obat')
             ->orderByDesc('total_qty')
             ->limit(5)
@@ -216,12 +222,19 @@ class ApotekerDashboardController extends Controller
     }
 
     // ---- Helper ----
-    private function getAvgProcessingMinutes(): int
+    private function getAvgProcessingMinutes(string $period = 'today'): int
     {
-        $reseps = Resep::whereNotNull('diproses_at')
-            ->whereNotNull('selesai_at')
-            ->whereDate('selesai_at', today())
-            ->get();
+        $query = Resep::whereNotNull('diproses_at')
+            ->whereNotNull('selesai_at');
+
+        match ($period) {
+            'week'    => $query->whereBetween('selesai_at', [now()->startOfWeek(), now()->endOfWeek()]),
+            'monthly' => $query->whereBetween('selesai_at', [now()->startOfMonth(), now()->endOfMonth()]),
+            'yearly'  => $query->whereBetween('selesai_at', [now()->startOfYear(), now()->endOfYear()]),
+            default   => $query->whereDate('selesai_at', today()),
+        };
+
+        $reseps = $query->get();
         if ($reseps->isEmpty()) return 0;
         $total = $reseps->sum(fn($r) => $r->diproses_at->diffInMinutes($r->selesai_at));
         return (int) round($total / $reseps->count());

@@ -75,7 +75,7 @@
                 </div>
 
                 @if($nowServing)
-                    <h1 class="text-7xl font-black text-[#d81b60] tracking-tight mb-2" style="text-shadow: 0 4px 20px rgba(216,27,96,0.15)">
+                    <h1 class="now-serving-number text-7xl font-black text-[#d81b60] tracking-tight mb-2" style="text-shadow: 0 4px 20px rgba(216,27,96,0.15)">
                         {{ $nowServing->nomor_antrian }}
                     </h1>
                     
@@ -205,7 +205,7 @@
                         @forelse($todaysPatients as $patient)
                         <tr class="group hover:bg-pink-50/30 transition border-b border-gray-50/50 last:border-0" data-id="{{ $patient->id }}">
                             <td class="py-4 px-8 text-[14px] font-black text-[#d81b60]">{{ $patient->nomor_antrian }}</td>
-                            <td class="py-4 px-4 text-[14px] font-black text-gray-900">{{ $patient->pasien->name ?? 'Unknown' }}</td>
+                            <td class="py-4 px-4 text-[14px] font-black text-gray-900">{{ $patient->pasien->name ?? 'Tidak Dikenal' }}</td>
                             <td class="py-4 px-4 text-[13px] font-medium text-gray-500">{{ $patient->nomor_urut }}</td>
                             <td class="py-4 px-8 text-right">
                                  @if($patient->status == 'dipanggil_dokter')

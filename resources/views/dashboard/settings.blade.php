@@ -4,7 +4,7 @@
 @section('content')
 @php
     $golonganOptions = ['A+','A-','B+','B-','O+','O-','AB+','AB-'];
-    $age = $user->birth_date ? $user->birth_date->diffInYears(now()) : null;
+    $age = $user->birth_date ? (int) $user->birth_date->diffInYears(now()) : null;
 @endphp
 
 <div class="max-w-3xl mx-auto flex flex-col gap-6">
@@ -57,7 +57,7 @@
                     <div class="flex-1">
                         <h3 class="text-2xl font-black text-gray-900 leading-tight">{{ $user->name }}</h3>
                         <span class="inline-flex items-center gap-1.5 mt-2 px-3 py-1 bg-pink-100 text-[#d81b60] rounded-full text-[10px] font-black">
-                            <span class="material-symbols-outlined text-[12px]">verified</span> Verified Patient
+                            <span class="material-symbols-outlined text-[12px]">verified</span> Pasien Terverifikasi
                         </span>
                     </div>
                 </div>
@@ -124,7 +124,7 @@
     {{-- Edit Profile Form --}}
     <div class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden">
         <div class="px-8 pt-7 pb-2">
-            <h3 class="text-base font-black text-gray-900">Edit Profil</h3>
+            <h3 class="text-base font-black text-gray-900">Ubah Profil</h3>
             <p class="text-xs text-gray-400 font-medium mt-0.5">Perbarui informasi pribadi dan kesehatan Anda</p>
         </div>
 
@@ -200,7 +200,7 @@
                 </p>
                 <button type="submit"
                         class="flex items-center gap-2 bg-[#880e4f] text-white px-8 py-3.5 rounded-full font-black text-sm shadow-lg shadow-pink-200 hover:bg-[#6a0036] transition">
-                    <span class="material-symbols-outlined text-[18px]">edit</span> Edit Profil
+                    <span class="material-symbols-outlined text-[18px]">edit</span> Simpan Profil
                 </button>
             </div>
         </form>

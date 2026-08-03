@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Case Report - {{ $visit->nomor_antrian }}</title>
+    <title>Laporan Kasus - {{ $visit->nomor_antrian }}</title>
     <style>
         @page { size: A4; margin: 1.5cm; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: white; color: #111; line-height: 1.6; }
@@ -42,7 +42,7 @@
     </style>
 </head>
 <body>
-    <div class="watermark">MEDICAL RECORD</div>
+    <div class="watermark">REKAM MEDIS</div>
 
     <div class="header">
         <h1>Puskesmas Jagapura</h1>
@@ -51,70 +51,70 @@
     </div>
 
     <div style="text-align: right; font-size: 8.5pt; color: #999; margin-bottom: 10px;">
-        <strong>Reference:</strong> {{ $visit->nomor_antrian }} / {{ $visit->tanggal->format('YMD') }} / {{ $visit->id }}
+        <strong>Referensi:</strong> {{ $visit->nomor_antrian }} / {{ $visit->tanggal->format('YMD') }} / {{ $visit->id }}
     </div>
 
-    <div class="section-title">Patient Information</div>
+    <div class="section-title">Informasi Pasien</div>
     <div class="grid clearfix">
         <div class="grid-item">
-            <div class="label">Patient Name</div>
+            <div class="label">Nama Pasien</div>
             <div class="value">{{ $visit->pasien->name ?? '-' }}</div>
         </div>
         <div class="grid-item">
-            <div class="label">Age / Gender</div>
-            <div class="value">{{ \Carbon\Carbon::parse($visit->pasien->birth_date)->age }} Years / {{ $visit->pasien->gender ?? 'N/A' }}</div>
+            <div class="label">Usia / Jenis Kelamin</div>
+            <div class="value">{{ \Carbon\Carbon::parse($visit->pasien->birth_date)->age }} Tahun / {{ $visit->pasien->gender ?? 'N/A' }}</div>
         </div>
         <div class="grid-item">
-            <div class="label">Patient Identifier</div>
+            <div class="label">ID Pasien</div>
             <div class="value">PID-#{{ 90000 + $visit->pasien_id }}</div>
         </div>
         <div class="grid-item">
-            <div class="label">Clinic Department</div>
-            <div class="value">{{ $visit->antrian->poli->nama_poli ?? 'General Clinic' }}</div>
+            <div class="label">Unit Poli</div>
+            <div class="value">{{ $visit->antrian->poli->nama_poli ?? 'Poli Umum' }}</div>
         </div>
     </div>
 
-    <div class="section-title">Vitals and Physical Examination</div>
+    <div class="section-title">Pemeriksaan Fisik & Tanda Vital</div>
     <table class="vitals-grid">
         <tr>
             <td>
-                <div class="vitals-label">Height / Weight</div>
+                <div class="vitals-label">Tinggi / Berat</div>
                 <div class="vitals-val">{{ $visit->laporanKunjungan->tinggi_badan ?? '-' }} cm / {{ $visit->laporanKunjungan->berat_badan ?? '-' }} kg</div>
             </td>
             <td>
-                <div class="vitals-label">Blood Pressure</div>
+                <div class="vitals-label">Tekanan Darah</div>
                 <div class="vitals-val">{{ $visit->laporanKunjungan->tekanan_darah ?? '-' }} mmHg</div>
             </td>
             <td>
-                <div class="vitals-label">Heart Rate</div>
+                <div class="vitals-label">Detak Jantung</div>
                 <div class="vitals-val">{{ $visit->laporanKunjungan->detak_jantung ?? '-' }} BPM</div>
             </td>
             <td>
-                <div class="vitals-label">Body Temp</div>
+                <div class="vitals-label">Suhu Tubuh</div>
                 <div class="vitals-val">{{ $visit->laporanKunjungan->suhu_tubuh ?? '-' }} °C</div>
             </td>
         </tr>
     </table>
 
-    <div class="section-title">Clinical Findings & Diagnosis</div>
+    <div class="section-title">Temuan Klinis & Diagnosis</div>
     <div style="margin-bottom: 15px;">
-        <div class="label">Chief Complaint:</div>
+        <div class="label">Keluhan Utama:</div>
         <div style="font-style: italic; color: #495057; font-size: 10pt; margin-top: 5px;">"{{ $visit->keluhan }}"</div>
     </div>
 
     <div style="margin-bottom: 20px;">
-        <div class="label">Primary Diagnosis:</div>
-        <div class="value" style="color: #d81b60; font-size: 13pt; margin-top: 5px;">{{ $visit->laporanKunjungan->diagnosa ?? 'General Checkup / No Specific Diagnosis' }}</div>
+        <div class="label">Diagnosis Utama:</div>
+        <div class="value" style="color: #d81b60; font-size: 13pt; margin-top: 5px;">{{ $visit->laporanKunjungan->diagnosa ?? 'Pemeriksaan Umum / Tidak Ada Diagnosis Spesifik' }}</div>
     </div>
 
     <div>
-        <div class="label">Doctor's Clinical Notes:</div>
+        <div class="label">Catatan Klinis Dokter:</div>
         <div class="content-box">
-            {!! nl2br(e($visit->laporanKunjungan->catatan ?? 'No additional clinical findings documented.')) !!}
+            {!! nl2br(e($visit->laporanKunjungan->catatan ?? 'Tidak ada temuan klinis tambahan yang dicatat.')) !!}
         </div>
     </div>
 
-    <div class="section-title">Digital Prescription List</div>
+    <div class="section-title">Daftar Resep Digital</div>
     @if($visit->resep && $visit->resep->obat)
         <div class="content-box">
             <ul class="prescription-list">
@@ -126,12 +126,12 @@
             </ul>
         </div>
     @else
-        <div class="content-box" style="text-align: center; color: #adb5bd; font-style: italic;">No medications prescribed during this visit.</div>
+        <div class="content-box" style="text-align: center; color: #adb5bd; font-style: italic;">Tidak ada obat yang diresepkan pada kunjungan ini.</div>
     @endif
 
     <div class="footer">
         <div class="signature-box">
-            <p style="font-size: 8.5pt; color: #666; margin-bottom: 5px;">Date: {{ now()->format('d/m/Y H:i') }}</p>
+            <p style="font-size: 8.5pt; color: #666; margin-bottom: 5px;">Tanggal: {{ now()->format('d/m/Y H:i') }}</p>
             <div class="signature-line">
                 Dr. {{ $visit->dokter->name ?? '-' }}<br>
                 <div style="font-size: 8pt; font-weight: normal; margin-top: 3px;">NIP/SIP: {{ $visit->dokter->dokter->nip ?? '........................' }}</div>
@@ -141,7 +141,7 @@
 
     <div class="no-print" style="position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);">
         <button onclick="window.print()" style="background: #1b4353; color: white; border: none; padding: 12px 30px; border-radius: 99px; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; box-shadow: 0 10px 20px rgba(27,67,83,0.3); transition: all 0.3s hover:scale-105 active:scale-95;">
-            Print / Save as PDF
+            Cetak / Simpan sebagai PDF
         </button>
     </div>
 

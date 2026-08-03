@@ -1,6 +1,6 @@
 @extends('layouts.pasien')
 
-@section('title', 'Check-in Arrival')
+@section('title', 'Check-in Kedatangan')
 
 @section('content')
 
@@ -38,12 +38,12 @@
                 <div class="w-32 h-32 rounded-full bg-gray-50 flex items-center justify-center mb-6">
                     <span class="material-symbols-outlined text-gray-300 text-[80px]">location_off</span>
                 </div>
-                <h2 class="text-2xl font-black text-gray-900 mb-2">No Active Tickets Today</h2>
-                <p class="text-gray-500 font-medium max-w-sm mb-6">You don't have any appointments scheduled for today that
-                    require check-in.</p>
+                <h2 class="text-2xl font-black text-gray-900 mb-2">Tidak Ada Tiket Aktif Hari Ini</h2>
+                <p class="text-gray-500 font-medium max-w-sm mb-6">Anda tidak memiliki janji temu hari ini yang
+                    memerlukan check-in.</p>
                 <a href="{{ route('pasien.book-appointment') }}"
                     class="bg-[#d81b60] text-white px-8 py-3.5 rounded-full font-bold text-sm hover:bg-[#c2185b] transition shadow-lg shadow-pink-500/30">
-                    Book an Appointment
+                    Buat Janji Temu
                 </a>
             </div>
         @else
@@ -80,7 +80,7 @@
                     @if (\Carbon\Carbon::parse($activeTicket->tanggal)->isToday())
                         <div
                             class="absolute top-6 right-6 bg-[#f8bbd9] text-[#d81b60] text-[10px] font-black tracking-widest px-3 py-1 rounded-full uppercase">
-                            TODAY
+                            HARI INI
                         </div>
                     @else
                         <div
@@ -98,21 +98,21 @@
                             <h2 class="text-xl font-black text-gray-900 mb-1">{{ $activeTicket->poli->nama_poli }}</h2>
                             <p class="text-xs font-bold text-gray-500 flex items-center gap-1">
                                 <span class="material-symbols-outlined text-[14px]">person</span>
-                                Dr. {{ $activeTicket->jadwalDokter->dokter->name ?? 'TBA' }}
+                                Dr. {{ $activeTicket->jadwalDokter->dokter->name ?? 'Belum ditentukan' }}
                             </p>
                         </div>
                     </div>
 
                     <div class="flex gap-12 mb-6 ml-[72px]">
                         <div>
-                            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Time</p>
+                            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Jam</p>
                             <p class="text-sm font-black text-gray-900">
-                                {{ $activeTicket->jadwalDokter ? \Carbon\Carbon::parse($activeTicket->jadwalDokter->jam_mulai)->format('H:i A') : 'Queue' }}
+                                {{ $activeTicket->jadwalDokter ? \Carbon\Carbon::parse($activeTicket->jadwalDokter->jam_mulai)->format('H:i') : 'Antrian' }}
                             </p>
                         </div>
                         <div class="h-8 w-px bg-gray-200"></div>
                         <div>
-                            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Room</p>
+                            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Ruang</p>
                             <p class="text-sm font-black text-gray-900">Studio {{ $activeTicket->poli->kode_poli ?? '1A' }}
                             </p>
                         </div>
@@ -122,15 +122,18 @@
                         <div class="flex items-center gap-2">
                             @if ($activeTicket->status == 'check_in')
                                 <div class="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse"></div>
-                                <span class="text-xs font-black text-green-600">Status: Checked In</span>
+                                <span class="text-xs font-black text-green-600">Status: Sudah Check-in</span>
+                            @elseif (in_array($activeTicket->status, ['dipanggil', 'dipanggil_dokter', 'dilayani', 'siap_pemeriksaan']))
+                                <div class="w-2.5 h-2.5 bg-[#d81b60] rounded-full animate-pulse"></div>
+                                <span class="text-xs font-black text-[#d81b60]">Status: {{ $activeTicket->status == 'dilayani' ? 'Sedang Dilayani' : 'Sedang Dipanggil' }}</span>
                             @else
                                 <div class="w-2.5 h-2.5 bg-amber-400 rounded-full animate-pulse"></div>
-                                <span class="text-xs font-black text-amber-600">Status: Awaiting Arrival</span>
+                                <span class="text-xs font-black text-amber-600">Status: Menunggu Kedatangan</span>
                             @endif
                         </div>
                         @if ($activeTicket->status == 'menunggu')
-                            <p class="text-[11px] font-medium text-gray-400 italic">Please check-in once you are on site.
-                            </p>
+                            <p class="text-[11px] font-medium text-gray-400 italic">Silakan check-in setelah Anda tiba di
+                                lokasi.</p>
                         @endif
                     </div>
                 </div>
@@ -145,11 +148,31 @@
                             class="w-24 h-24 rounded-full bg-green-50 text-green-500 border border-green-100 flex items-center justify-center mb-6 ring-[12px] ring-green-50/50">
                             <span class="material-symbols-outlined text-[48px]">where_to_vote</span>
                         </div>
-                        <h3 class="text-2xl font-black text-gray-900 mb-2">You are checked in!</h3>
-                        <p class="text-gray-500 font-medium mb-8 max-w-[280px]">Please wait comfortably in the designated
-                            area. The doctor will call your queue number shortly.</p>
-                        <p class="text-xs font-bold text-gray-400 border border-gray-100 px-4 py-2 rounded-full">Your Queue:
+                        <h3 class="text-2xl font-black text-gray-900 mb-2">Anda sudah check-in!</h3>
+                        <p class="text-gray-500 font-medium mb-8 max-w-[280px]">Silakan menunggu dengan nyaman di area yang
+                            telah ditentukan. Dokter akan memanggil nomor antrian Anda sebentar lagi.</p>
+                        <p class="text-xs font-bold text-gray-400 border border-gray-100 px-4 py-2 rounded-full">Antrian
+                            Anda:
                             <span class="text-green-600">{{ $activeTicket->nomor_antrian }}</span></p>
+                    @elseif (in_array($activeTicket->status, ['dipanggil', 'dipanggil_dokter', 'dilayani', 'siap_pemeriksaan']))
+                        {{-- Called / Being served state --}}
+                        <div
+                            class="w-24 h-24 rounded-full bg-[#fce4ec] text-[#d81b60] flex items-center justify-center mb-6 border-4 border-white shadow-[0_0_0_8px_rgba(216,27,96,0.05)]">
+                            <span class="material-symbols-outlined text-[48px]">campaign</span>
+                        </div>
+
+                        @if ($activeTicket->status == 'dilayani')
+                            <h3 class="text-2xl font-black text-gray-900 mb-2">Anda sedang dilayani!</h3>
+                            <p class="text-gray-500 font-medium mb-8 max-w-[280px]">Dokter sedang memeriksa Anda. Mohon
+                                ikuti arahan petugas medis.</p>
+                        @else
+                            <h3 class="text-2xl font-black text-gray-900 mb-2">Giliran Anda sudah dipanggil!</h3>
+                            <p class="text-gray-500 font-medium mb-8 max-w-[280px]">Silakan menuju ruang poli
+                                {{ $activeTicket->poli->nama_poli }} dan tunggu instruksi dokter.</p>
+                        @endif
+                        <p class="text-xs font-bold text-gray-400 border border-gray-100 px-4 py-2 rounded-full">Antrian
+                            Anda:
+                            <span class="text-[#d81b60]">{{ $activeTicket->nomor_antrian }}</span></p>
                     @else
                         {{-- Default Waiting State --}}
                         <div
@@ -157,7 +180,7 @@
                             <span class="material-symbols-outlined text-[48px]">location_on</span>
                         </div>
 
-                        <h3 class="text-2xl font-black text-gray-900 mb-2">You're at the clinic!</h3>
+                        <h3 class="text-2xl font-black text-gray-900 mb-2">Konfirmasi Kehadiran Anda</h3>
 
                         @if (!\Carbon\Carbon::parse($activeTicket->tanggal)->isToday())
                             <p class="text-gray-500 font-medium mb-8 max-w-[280px]">Jadwal kunjungan Anda bukan hari ini
@@ -169,22 +192,23 @@
                                 <span class="material-symbols-outlined">event_upcoming</span> Check-in Belum Tersedia
                             </button>
                         @else
-                            <p class="text-gray-500 font-medium mb-8 max-w-[280px]">We've detected you are within the
-                                Puskesmas Jagapura grounds. Confirm your arrival to join the queue.</p>
+                            <div id="location-status"
+                                class="text-gray-500 font-medium mb-8 max-w-[320px] flex flex-col items-center gap-2">
+                                <span id="location-spinner"
+                                    class="material-symbols-outlined text-[22px] text-[#b45c7e] animate-spin">progress_activity</span>
+                                <span id="location-text">Memeriksa lokasi Anda...</span>
+                            </div>
                             <form action="{{ route('pasien.checkin') }}" method="POST" class="w-full max-w-[320px]">
                                 @csrf
                                 <input type="hidden" name="antrian_id" value="{{ $activeTicket->id }}">
-                                <button type="submit"
-                                    class="w-full bg-gradient-to-r from-[#90305a] to-[#ab3e6f] hover:from-[#7c284d] hover:to-[#90305a] text-white py-4 rounded-full font-black text-[15px] shadow-lg shadow-pink-900/20 flex items-center justify-center gap-2 transition transform hover:scale-[1.02]">
-                                    <span class="material-symbols-outlined">check_circle</span> Check-in Now
+                                <input type="hidden" name="latitude" id="checkin-lat">
+                                <input type="hidden" name="longitude" id="checkin-lng">
+                                <button type="submit" id="checkin-btn" disabled
+                                    class="w-full bg-gradient-to-r from-[#90305a] to-[#ab3e6f] hover:from-[#7c284d] hover:to-[#90305a] text-white py-4 rounded-full font-black text-[15px] shadow-lg shadow-pink-900/20 flex items-center justify-center gap-2 transition transform hover:scale-[1.02] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:shadow-none">
+                                    <span class="material-symbols-outlined">check_circle</span>
+                                    <span id="checkin-btn-text">Check-in Sekarang</span>
                                 </button>
                             </form>
-
-                            <button
-                                class="mt-6 flex items-center gap-2 text-[12px] font-bold text-[#b45c7e] hover:text-[#90305a] transition">
-                                <span class="material-symbols-outlined text-[16px]">qr_code_scanner</span> Or scan clinic QR
-                                code
-                            </button>
                         @endif
                     @endif
 
@@ -215,6 +239,80 @@
                 background: #bdbdbd;
             }
         </style>
+    @endpush
+
+    @push('scripts')
+        <script>
+            const checkinLocation = @json($checkinLocation);
+            const latInput = document.getElementById('checkin-lat');
+            const lngInput = document.getElementById('checkin-lng');
+            const checkinBtn = document.getElementById('checkin-btn');
+            const btnText = document.getElementById('checkin-btn-text');
+            const locText = document.getElementById('location-text');
+            const locSpinner = document.getElementById('location-spinner');
+
+            const EARTH_RADIUS_M = 6371000;
+
+            function distanceMeters(lat1, lng1, lat2, lng2) {
+                const dLat = (lat2 - lat1) * Math.PI / 180;
+                const dLng = (lng2 - lng1) * Math.PI / 180;
+                const a = Math.sin(dLat / 2) ** 2 +
+                    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+                return EARTH_RADIUS_M * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            }
+
+            function setStatus(text, ok) {
+                locText.textContent = text;
+                locText.classList.remove('text-green-600', 'text-red-500');
+                if (ok === true) locText.classList.add('text-green-600');
+                if (ok === false) locText.classList.add('text-red-500');
+                if (locSpinner) locSpinner.style.display = 'none';
+            }
+
+            function enableCheckin() {
+                checkinBtn.disabled = false;
+                btnText.textContent = 'Check-in Sekarang';
+            }
+
+            if (checkinBtn) {
+                const lat = parseFloat(checkinLocation.lat);
+                const lng = parseFloat(checkinLocation.lng);
+                const radius = parseFloat(checkinLocation.radius);
+
+                if (!lat || !lng || !radius) {
+                    setStatus('Check-in tersedia tanpa verifikasi lokasi.', true);
+                    enableCheckin();
+                } else if (!navigator.geolocation) {
+                    setStatus('Perangkat Anda tidak mendukung geolokasi.', false);
+                } else {
+                    navigator.geolocation.getCurrentPosition(
+                        (pos) => {
+                            const userLat = pos.coords.latitude;
+                            const userLng = pos.coords.longitude;
+                            latInput.value = userLat;
+                            lngInput.value = userLng;
+
+                            const dist = distanceMeters(userLat, userLng, lat, lng);
+                            if (dist <= radius) {
+                                setStatus('Lokasi terverifikasi. Anda berada di area Puskesmas.', true);
+                                enableCheckin();
+                            } else {
+                                setStatus('Anda berada ' + Math.round(dist) +
+                                    ' m dari Puskesmas. Check-in hanya bisa dilakukan di dalam area Puskesmas (radius ' +
+                                    Math.round(radius) + ' m).', false);
+                            }
+                        },
+                        (err) => {
+                            setStatus('Lokasi tidak dapat diakses. Mohon izinkan akses lokasi, lalu muat ulang halaman.', false);
+                        }, {
+                            enableHighAccuracy: true,
+                            timeout: 10000,
+                            maximumAge: 30000
+                        }
+                    );
+                }
+            }
+        </script>
     @endpush
 
 @endsection

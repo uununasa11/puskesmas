@@ -7,7 +7,7 @@ $poliIcons = [
     'Umum & Dasar' => [
         ['icon' => 'fa-solid fa-hospital',         'label' => 'Rumah Sakit'],
         ['icon' => 'fa-solid fa-house-medical',    'label' => 'Poli Umum'],
-        ['icon' => 'fa-solid fa-stethoscope',      'label' => 'Stethoscope'],
+        ['icon' => 'fa-solid fa-stethoscope',      'label' => 'Stetoskop'],
         ['icon' => 'fa-solid fa-user-doctor',      'label' => 'Dokter'],
         ['icon' => 'fa-solid fa-kit-medical',      'label' => 'P3K'],
         ['icon' => 'fa-solid fa-heart-pulse',      'label' => 'Jantung'],
@@ -29,7 +29,7 @@ $poliIcons = [
         ['icon' => 'fa-solid fa-head-side-cough',  'label' => 'Paru'],
         ['icon' => 'fa-solid fa-brain',            'label' => 'Saraf'],
         ['icon' => 'fa-solid fa-bone',             'label' => 'Ortopedi'],
-        ['icon' => 'fa-solid fa-kidneys',          'label' => 'Urologi'],
+        ['icon' => 'fa-solid fa-filter',           'label' => 'Urologi'],
         ['icon' => 'fa-solid fa-syringe',          'label' => 'Imunisasi'],
     ],
     'Jiwa & Lainnya' => [

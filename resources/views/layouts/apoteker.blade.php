@@ -6,13 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Apoteker Portal') | Puskesmas Jagapura</title>
+    <link rel="icon" type="image/png" href="{{ asset('assets/logo.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('assets/logo.png') }}">
     <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
         rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
         rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('vendor/fontawesome/css/all.min.css') }}">
     <script>
         tailwind.config = {
             theme: {
@@ -115,28 +117,28 @@
 
             {{-- Welcome --}}
             <div class="pt-2 pb-8 px-2">
-                <p class="text-[#d81b60] font-black text-base leading-tight">Welcome Back</p>
-                <p class="text-[#d81b60] font-black text-base leading-tight">Apothecary!</p>
-                <p class="text-gray-400 text-[10px] mt-1 font-black uppercase tracking-widest">Apothecary Portal</p>
+                <p class="text-[#d81b60] font-black text-base leading-tight">Selamat Datang Kembali</p>
+                <p class="text-[#d81b60] font-black text-base leading-tight">Apoteker!</p>
+                <p class="text-gray-400 text-[10px] mt-1 font-black uppercase tracking-widest">Portal Apoteker</p>
             </div>
 
             {{-- Navigation --}}
             <nav class="flex flex-col gap-0.5 flex-1">
                 <a href="{{ route('apoteker.incoming') }}"
                     class="nav-item {{ request()->routeIs('apoteker.incoming') || request()->routeIs('apoteker.dashboard') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">pill</span> Incoming Prescriptions
+                    <span class="material-symbols-outlined">pill</span> Resep Masuk
                 </a>
                 <a href="{{ route('apoteker.in-process') }}"
                     class="nav-item {{ request()->routeIs('apoteker.in-process') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">hourglass_top</span> In Process
+                    <span class="material-symbols-outlined">hourglass_top</span> Diproses
                 </a>
                 <a href="{{ route('apoteker.completed') }}"
                     class="nav-item {{ request()->routeIs('apoteker.completed') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">task_alt</span> Completed
+                    <span class="material-symbols-outlined">task_alt</span> Selesai
                 </a>
                 <a href="{{ route('apoteker.reports') }}"
                     class="nav-item {{ request()->routeIs('apoteker.reports') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">bar_chart</span> Reports
+                    <span class="material-symbols-outlined">bar_chart</span> Laporan
                 </a>
             </nav>
 

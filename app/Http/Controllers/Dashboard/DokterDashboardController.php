@@ -20,7 +20,7 @@ class DokterDashboardController extends Controller
         
         // Get doctor's schedule for today
         $today = Carbon::today();
-        $hariIni = $today->locale('id')->dayName;
+        $hariIni = strtolower($today->locale('id')->dayName);
         
         $dokterData = \App\Models\Dokter::where('user_id', $user->id)->first();
         $poli_id = $dokterData ? $dokterData->poli_id : null;
@@ -137,7 +137,7 @@ class DokterDashboardController extends Controller
         $poli_id = $dokterData ? $dokterData->poli_id : null;
 
         $jadwalHariIni = JadwalDokter::where('dokter_id', $user->id)
-            ->where('hari', Carbon::today()->locale('id')->dayName)
+            ->where('hari', strtolower(Carbon::today()->locale('id')->dayName))
             ->where('is_active', true)
             ->first();
 
@@ -262,7 +262,7 @@ class DokterDashboardController extends Controller
         $poli_id = $dokterData ? $dokterData->poli_id : null;
 
         $jadwalHariIni = JadwalDokter::where('dokter_id', $user->id)
-            ->where('hari', Carbon::today()->locale('id')->dayName)
+            ->where('hari', strtolower(Carbon::today()->locale('id')->dayName))
             ->where('is_active', true)
             ->first();
             
@@ -311,7 +311,7 @@ class DokterDashboardController extends Controller
             // Data for TTS in Display (if the dashboard triggers it? usually display polls, but this is for doctor dashboard feedback)
             'speak_nomor' => $nextPatient->nomor_antrian,
             'speak_nama' => $pasienName,
-            'speak_poli' => $poli->nama_poli,
+            'speak_poli' => $nextPatient->poli?->nama_poli ?? 'Poli',
             
             'queue_count' => Antrian::where('poli_id', $poli_id)
                 ->whereDate('tanggal', $today)
@@ -329,7 +329,7 @@ class DokterDashboardController extends Controller
         $poli_id = $dokterData ? $dokterData->poli_id : null;
 
         $jadwalHariIni = JadwalDokter::where('dokter_id', $user->id)
-            ->where('hari', Carbon::today()->locale('id')->dayName)
+            ->where('hari', strtolower(Carbon::today()->locale('id')->dayName))
             ->where('is_active', true)
             ->first();
             
@@ -478,8 +478,14 @@ class DokterDashboardController extends Controller
             ->first();
 
         if ($currentServing) {
+            // Skip = pindahkan pasien ke urutan TERAKHIR antrian siap_pemeriksaan
+            $maxUrut = Antrian::where('poli_id', $poli_id)
+                ->whereDate('tanggal', Carbon::today())
+                ->max('nomor_urut');
+
             $currentServing->update([
                 'status' => 'siap_pemeriksaan',
+                'nomor_urut' => ($maxUrut ?? 0) + 1,
                 'dipanggil_at' => null
             ]);
         }
@@ -572,7 +578,7 @@ class DokterDashboardController extends Controller
         $poli_id = $dokterData ? $dokterData->poli_id : null;
 
         $jadwalHariIni = JadwalDokter::where('dokter_id', $user->id)
-            ->where('hari', Carbon::today()->locale('id')->dayName)
+            ->where('hari', strtolower(Carbon::today()->locale('id')->dayName))
             ->where('is_active', true)
             ->first();
             
@@ -668,9 +674,9 @@ class DokterDashboardController extends Controller
                     $visit->selesai_at ? $visit->selesai_at->format('H:i') : '-',
                     $visit->pasien->name ?? '-',
                     '#'.(90000 + $visit->pasien_id),
-                    $visit->laporanKunjungan->diagnosa ?? '-',
-                    $visit->laporanKunjungan->catatan ?? '-',
-                    str_replace("\n", "; ", $visit->resep->obat ?? '-')
+                    $visit->laporanKunjungan?->diagnosa ?? '-',
+                    $visit->laporanKunjungan?->catatan ?? '-',
+                    str_replace("\n", "; ", $visit->resep?->obat ?? '-')
                 ));
             }
 
@@ -816,11 +822,27 @@ class DokterDashboardController extends Controller
 
     public function downloadVisitPdf($id)
     {
-        $visit = \App\Models\Antrian::with(['pasien', 'laporanKunjungan', 'resep', 'dokter.dokter'])->findOrFail($id);
-        
+        $visit = \App\Models\Antrian::with(['pasien', 'poli', 'laporanKunjungan.dokter.dokter', 'resep'])->findOrFail($id);
+
+        $user = Auth::user();
+
         // Pastikan hanya dokter yang bersangkutan (atau admin) yang bisa akses
-        if (Auth::user()->role !== 'admin' && Auth::user()->id !== $visit->dokter_id) {
-             abort(403);
+        $allowed = $user->role === 'admin';
+        $dokterId = $visit->laporanKunjungan?->dokter_id;
+        if ($dokterId !== null && $user->id === $dokterId) {
+            $allowed = true;
+        }
+
+        // Fallback: untuk kunjungan tanpa laporan, izinkan dokter yang bertugas di poli yang sama
+        if (!$allowed && $dokterId === null) {
+            $dokter = \App\Models\Dokter::where('user_id', $user->id)->first();
+            if ($dokter && $dokter->poli_id === $visit->poli_id) {
+                $allowed = true;
+            }
+        }
+
+        if (!$allowed) {
+            abort(403);
         }
 
         return view('dokter.visit_pdf', compact('visit'));

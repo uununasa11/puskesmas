@@ -16,9 +16,11 @@ class PatientCheckinController extends Controller
         $query = \App\Models\Antrian::with(['pasien', 'poli'])
             ->whereDate('tanggal', $today)
             ->when($search, function($q) use ($search) {
-                $q->whereHas('pasien', function($sq) use ($search) {
-                    $sq->where('name', 'like', "%{$search}%");
-                })->orWhere('nomor_antrian', 'like', "%{$search}%");
+                $q->where(function($sub) use ($search) {
+                    $sub->whereHas('pasien', function($sq) use ($search) {
+                        $sq->where('name', 'like', "%{$search}%");
+                    })->orWhere('nomor_antrian', 'like', "%{$search}%");
+                });
             });
 
         $pending = (clone $query)->where('status', 'menunggu')->orderBy('created_at', 'asc')->get();
