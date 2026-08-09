@@ -158,6 +158,7 @@
                         @csrf
                         <button type="submit" class="bg-[#880e4f] text-white py-2.5 px-5 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#6a0036] shadow-lg shadow-pink-200 transition">
                             Update Status
+                        </button>
                     </form>
                 </div>
             </div>
