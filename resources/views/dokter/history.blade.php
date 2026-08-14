@@ -1,4 +1,4 @@
-@extends('layouts.dokter')
+﻿@extends('layouts.dokter')
 
 @section('title', 'Riwayat Pasien')
 
@@ -13,8 +13,8 @@
         </div>
         
         <form action="{{ route('dokter.history') }}" method="GET" class="w-full md:w-96 relative">
-            <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama pasien atau ID..." class="w-full bg-white border border-gray-200 rounded-full px-6 py-3.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#d81b60]/20 focus:border-[#d81b60] transition shadow-sm pr-12">
-            <button type="submit" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#d81b60]">
+            <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama pasien atau ID..." class="w-full bg-white border border-gray-200 rounded-full px-6 py-3.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#16a34a]/20 focus:border-[#16a34a] transition shadow-sm pr-12">
+            <button type="submit" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#16a34a]">
                 <span class="material-symbols-outlined">search</span>
             </button>
         </form>
@@ -42,7 +42,7 @@
                         </td>
                         <td class="py-5 px-4">
                             <div class="flex items-center gap-3">
-                                <div class="w-9 h-9 rounded-full bg-pink-100 text-[#d81b60] flex items-center justify-center font-black text-xs shrink-0">
+                                <div class="w-9 h-9 rounded-full bg-green-100 text-[#16a34a] flex items-center justify-center font-black text-xs shrink-0">
                                     {{ substr($item->pasien->name ?? 'U', 0, 2) }}
                                 </div>
                                 <div>
@@ -61,7 +61,7 @@
                             </span>
                         </td>
                         <td class="py-5 px-8 text-right">
-                            <button class="text-[11px] font-black text-[#d81b60] hover:underline flex items-center gap-1 ml-auto">
+                            <button class="text-[11px] font-black text-[#16a34a] hover:underline flex items-center gap-1 ml-auto">
                                 Detail <span class="material-symbols-outlined text-[16px]">expand_more</span>
                             </button>
                         </td>
@@ -115,7 +115,7 @@
                                 <h3 class="text-lg font-black text-gray-400">Data history tidak ditemukan</h3>
                                 <p class="text-sm font-bold text-gray-300">Belum ada pasien yang dilayani atau keyword pencarian tidak cocok.</p>
                                 @if($search)
-                                    <a href="{{ route('dokter.history') }}" class="mt-4 text-[#d81b60] hover:underline font-bold text-sm">Reset Pencarian</a>
+                                    <a href="{{ route('dokter.history') }}" class="mt-4 text-[#16a34a] hover:underline font-bold text-sm">Reset Pencarian</a>
                                 @endif
                             </div>
                         </td>
@@ -150,7 +150,7 @@
         border-radius: 50%; font-size: 13px; font-weight: 800; border: 1px solid #f1f1f1;
         transition: all 0.2s ease;
     }
-    .active span { background: #d81b60; color: white; border-color: #d81b60; }
-    .pagination li a:hover { border-color: #d81b60; color: #d81b60; }
+    .active span { background: #16a34a; color: white; border-color: #16a34a; }
+    .pagination li a:hover { border-color: #16a34a; color: #16a34a; }
 </style>
 @endsection

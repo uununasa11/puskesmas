@@ -6,16 +6,16 @@
     {{-- Header --}}
     <div class="flex items-start justify-between">
         <div>
-            <span class="inline-block px-3 py-1 bg-pink-50 text-[#d81b60] text-[9px] font-black uppercase tracking-widest rounded-full border border-pink-100 mb-3">LOG FARMASI</span>
+            <span class="inline-block px-3 py-1 bg-green-50 text-[#16a34a] text-[9px] font-black uppercase tracking-widest rounded-full border border-green-100 mb-3">LOG FARMASI</span>
             <h2 class="text-3xl font-black text-gray-900">Pesanan Selesai</h2>
             <p class="text-xs text-gray-400 font-medium mt-1">Kelola dan pantau resep yang siap diambil atau sudah diambil.</p>
         </div>
         {{-- Filter Tabs --}}
-        <div class="flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-gray-100 shadow-sm">
+        <div class="flex items-center gap-2 bg-green-50 p-1.5 rounded-2xl border border-green-100 shadow-sm">
             <a href="{{ route('apoteker.completed', ['filter' => 'today', 'search' => $search]) }}"
-               class="px-4 py-2 text-xs font-black rounded-xl transition {{ $filter === 'today' ? 'bg-[#d81b60] text-white shadow' : 'text-gray-500 hover:bg-gray-50' }}">Hari Ini</a>
+               class="px-4 py-2 text-xs font-black rounded-xl transition {{ $filter === 'today' ? 'bg-[#16a34a] text-white shadow' : 'text-gray-500 hover:bg-gray-50' }}">Hari Ini</a>
             <a href="{{ route('apoteker.completed', ['filter' => 'week', 'search' => $search]) }}"
-               class="px-4 py-2 text-xs font-black rounded-xl transition {{ $filter === 'week' ? 'bg-[#d81b60] text-white shadow' : 'text-gray-500 hover:bg-gray-50' }}">Mingguan</a>
+               class="px-4 py-2 text-xs font-black rounded-xl transition {{ $filter === 'week' ? 'bg-[#16a34a] text-white shadow' : 'text-gray-500 hover:bg-gray-50' }}">Mingguan</a>
             <div class="flex items-center gap-1.5 px-3 py-2 text-xs font-black text-gray-500 cursor-pointer hover:bg-gray-50 rounded-xl">
                 <span class="material-symbols-outlined text-[15px]">tune</span> Filter
             </div>
@@ -48,40 +48,40 @@
                 <p class="text-3xl font-black text-gray-900 leading-none mt-1">{{ $takenCount }}</p>
             </div>
         </div>
-        <div class="bg-pink-50 rounded-2xl p-5 border border-pink-100 flex items-center gap-4">
-            <div class="w-10 h-10 rounded-full bg-white text-[#d81b60] flex items-center justify-center shadow-sm">
+        <div class="bg-green-50 rounded-2xl p-5 border border-green-100 flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-white text-[#16a34a] flex items-center justify-center shadow-sm">
                 <span class="material-symbols-outlined text-[20px]">timer</span>
             </div>
             <div>
-                <p class="text-[10px] font-bold text-[#d81b60] uppercase tracking-widest">Rata-rata Waktu Proses</p>
+                <p class="text-[10px] font-bold text-[#16a34a] uppercase tracking-widest">Rata-rata Waktu Proses</p>
                 <p class="text-3xl font-black text-gray-900 leading-none mt-1">{{ $avgMinutes }}<span class="text-base font-bold text-gray-400 ml-1">mnt</span></p>
             </div>
         </div>
     </div>
 
     {{-- Table --}}
-    <div class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden flex-1 flex flex-col">
+    <div class="bg-white rounded-[2rem] shadow-sm border border-green-100 overflow-hidden flex-1 flex flex-col">
         <div class="overflow-x-auto flex-1">
             <table class="w-full text-left">
                 <thead>
                     <tr class="bg-gray-50/50">
-                        <th class="px-8 py-4 text-[9px] font-black text-[#d81b60] uppercase tracking-widest">ID Resep</th>
-                        <th class="px-8 py-4 text-[9px] font-black text-[#d81b60] uppercase tracking-widest">Nama Pasien</th>
-                        <th class="px-8 py-4 text-[9px] font-black text-[#d81b60] uppercase tracking-widest">Waktu Selesai</th>
-                        <th class="px-8 py-4 text-[9px] font-black text-[#d81b60] uppercase tracking-widest">Status</th>
-                        <th class="px-8 py-4 text-[9px] font-black text-[#d81b60] uppercase tracking-widest">Aksi</th>
+                        <th class="px-8 py-4 text-[9px] font-black text-[#16a34a] uppercase tracking-widest">ID Resep</th>
+                        <th class="px-8 py-4 text-[9px] font-black text-[#16a34a] uppercase tracking-widest">Nama Pasien</th>
+                        <th class="px-8 py-4 text-[9px] font-black text-[#16a34a] uppercase tracking-widest">Waktu Selesai</th>
+                        <th class="px-8 py-4 text-[9px] font-black text-[#16a34a] uppercase tracking-widest">Status</th>
+                        <th class="px-8 py-4 text-[9px] font-black text-[#16a34a] uppercase tracking-widest">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($completed as $r)
                     @php
                         $initials = strtoupper(substr($r->pasien->name ?? 'P', 0, 2));
-                        $colors   = ['pink', 'teal', 'blue', 'purple', 'emerald'];
+                        $colors   = ['green', 'teal', 'blue', 'purple', 'emerald'];
                         $c        = $colors[$loop->index % 5];
                     @endphp
                     <tr class="border-b border-gray-50 hover:bg-gray-50/50 transition">
                         <td class="px-8 py-5">
-                            <span class="text-sm font-black text-[#d81b60]">#{{ $r->nomor_resep ?? 'RX-' . str_pad($r->id, 5, '0', STR_PAD_LEFT) }}</span>
+                            <span class="text-sm font-black text-[#16a34a]">#{{ $r->nomor_resep ?? 'RX-' . str_pad($r->id, 5, '0', STR_PAD_LEFT) }}</span>
                         </td>
                         <td class="px-8 py-5">
                             <div class="flex items-center gap-3">
@@ -112,13 +112,13 @@
                                 @if($r->status === 'siap_ambil')
                                 <form action="{{ route('apoteker.resep.pickup', $r->id) }}" method="POST">
                                     @csrf
-                                    <button type="submit" class="px-3 py-1.5 bg-[#d81b60] text-white rounded-xl text-[9px] font-black hover:bg-[#880e4f] transition">
+                                    <button type="submit" class="px-3 py-1.5 bg-[#16a34a] text-white rounded-xl text-[9px] font-black hover:bg-[#15803d] transition">
                                         Konfirmasi Ambil
                                     </button>
                                 </form>
                                 @endif
                                 <a href="{{ route('apoteker.resep.etiket', $r->id) }}" target="_blank"
-                                   class="px-3 py-1.5 border border-gray-200 text-gray-500 rounded-xl text-[9px] font-black hover:bg-gray-50 transition flex items-center gap-1">
+                                   class="px-3 py-1.5 border border-green-200 text-green-600 rounded-xl text-[9px] font-black hover:bg-green-50 transition flex items-center gap-1">
                                     <span class="material-symbols-outlined text-[13px]">print</span> Etiket
                                 </a>
                             </div>
@@ -147,7 +147,7 @@
                 @endif
 
                 @foreach($completed->getUrlRange(1, $completed->lastPage()) as $page => $url)
-                <a href="{{ $url }}" class="w-8 h-8 flex items-center justify-center rounded-full text-xs font-black {{ $page == $completed->currentPage() ? 'bg-[#d81b60] text-white shadow' : 'text-gray-400 hover:bg-gray-100' }} transition">{{ $page }}</a>
+                <a href="{{ $url }}" class="w-8 h-8 flex items-center justify-center rounded-full text-xs font-black {{ $page == $completed->currentPage() ? 'bg-[#16a34a] text-white shadow' : 'text-gray-400 hover:bg-gray-100' }} transition">{{ $page }}</a>
                 @endforeach
 
                 @if($completed->hasMorePages())

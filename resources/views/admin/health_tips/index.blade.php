@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+﻿@extends('layouts.admin')
 
 @section('title', 'Kelola Tips Kesehatan')
 
@@ -10,7 +10,7 @@
             <p class="mt-2 text-sm text-gray-700">Kelola tips dan saran kesehatan yang ditampilkan di dashboard pasien.</p>
         </div>
         <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
-            <button onclick="openModal('addModal')" class="inline-flex items-center justify-center rounded-full bg-[#d81b60] px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-[#c2185b] transition">
+            <button onclick="openModal('addModal')" class="inline-flex items-center justify-center rounded-full bg-[#16a34a] px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-[#15803d] transition">
                 <span class="material-symbols-outlined mr-2">add</span> Tambah Tips Baru
             </button>
         </div>
@@ -21,7 +21,7 @@
         <div class="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden flex flex-col hover:shadow-md transition">
             <div class="p-6">
                 <div class="flex justify-between items-start mb-4">
-                    <span class="bg-[#fce4ec] text-[#d81b60] text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider">
+                    <span class="bg-[#dcfce7] text-[#16a34a] text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider">
                         {{ $tip->category }}
                     </span>
                     <div class="flex gap-2">
@@ -71,18 +71,18 @@
             @csrf
             <div>
                 <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Kategori</label>
-                <input type="text" name="category" required class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm focus:ring-2 focus:ring-pink-500/20 outline-none transition" placeholder="mis. Kesehatan Mental">
+                <input type="text" name="category" required class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm focus:ring-2 focus:ring-green-500/20 outline-none transition" placeholder="mis. Kesehatan Mental">
                 <input type="hidden" name="icon" value="lightbulb">
             </div>
             <div>
                 <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Tips Utama (Singkat)</label>
-                <input type="text" name="tip" required class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm focus:ring-2 focus:ring-pink-500/20 outline-none transition" placeholder="mis. Coba tarik napas penuh selama 5 menit">
+                <input type="text" name="tip" required class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm focus:ring-2 focus:ring-green-500/20 outline-none transition" placeholder="mis. Coba tarik napas penuh selama 5 menit">
             </div>
             <div>
                 <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Isi Lengkap / Penjelasan</label>
-                <textarea name="content" rows="4" class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm focus:ring-2 focus:ring-pink-500/20 outline-none transition resize-none"></textarea>
+                <textarea name="content" rows="4" class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm focus:ring-2 focus:ring-green-500/20 outline-none transition resize-none"></textarea>
             </div>
-            <button type="submit" class="w-full bg-[#d81b60] text-white py-4 rounded-2xl font-black shadow-lg shadow-pink-500/20 hover:bg-[#c2185b] transition">Simpan Tips Kesehatan</button>
+            <button type="submit" class="w-full bg-[#16a34a] text-white py-4 rounded-2xl font-black shadow-lg shadow-green-500/20 hover:bg-[#15803d] transition">Simpan Tips Kesehatan</button>
         </form>
     </div>
 </div>
@@ -100,15 +100,15 @@
             @csrf @method('PUT')
             <div>
                 <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Kategori</label>
-                <input type="text" name="category" id="edit_category" required class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm focus:ring-2 focus:ring-pink-500/20 transition outline-none">
+                <input type="text" name="category" id="edit_category" required class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm focus:ring-2 focus:ring-green-500/20 transition outline-none">
             </div>
             <div>
                 <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Tips Utama</label>
-                <input type="text" name="tip" id="edit_tip" required class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm focus:ring-2 focus:ring-pink-500/20 transition outline-none">
+                <input type="text" name="tip" id="edit_tip" required class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm focus:ring-2 focus:ring-green-500/20 transition outline-none">
             </div>
             <div>
                 <label class="block text-xs font-black text-gray-500 uppercase tracking-widest mb-2">Isi Lengkap</label>
-                <textarea name="content" id="edit_content" rows="4" class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm focus:ring-2 focus:ring-pink-500/20 transition outline-none resize-none"></textarea>
+                <textarea name="content" id="edit_content" rows="4" class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm focus:ring-2 focus:ring-green-500/20 transition outline-none resize-none"></textarea>
             </div>
             <button type="submit" class="w-full bg-gray-900 text-white py-4 rounded-2xl font-black hover:bg-gray-800 transition">Perbarui Tips Kesehatan</button>
         </form>

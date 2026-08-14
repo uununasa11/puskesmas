@@ -1,10 +1,10 @@
-@extends('layouts.admin')
+﻿@extends('layouts.admin')
 
 @section('title', 'Reset Antrian')
 @section('page-title', 'Reset Antrian')
 
 @section('content')
-<div class="bg-white rounded-2xl p-6 shadow-sm border border-pink-50 max-w-2xl mx-auto mt-8">
+<div class="bg-white rounded-2xl p-6 shadow-sm border border-green-50 max-w-2xl mx-auto mt-8">
     <div class="flex flex-col items-center justify-center text-center">
         <div class="w-20 h-20 bg-red-50 rounded-full flex items-center justify-center mb-6">
             <span class="material-symbols-outlined text-4xl text-red-500">history</span>

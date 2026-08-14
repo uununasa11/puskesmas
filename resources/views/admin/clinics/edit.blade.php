@@ -1,11 +1,11 @@
-@extends('layouts.admin')
+﻿@extends('layouts.admin')
 
 @section('title', 'Edit Klinik')
 @section('page-title', 'Edit Data Klinik')
 
 @section('content')
 <div class="max-w-2xl mx-auto">
-    <div class="bg-white rounded-2xl p-6 shadow-sm border border-pink-50">
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-green-50">
         <div class="mb-6">
             <a href="{{ route('admin.clinics.index') }}" class="text-gray-500 hover:text-gray-700 text-sm flex items-center gap-1">
                 <span class="material-symbols-outlined text-[16px]">arrow_back</span>
@@ -28,7 +28,7 @@
                        name="kode_poli" 
                        value="{{ old('kode_poli', $clinic->kode_poli) }}" 
                        required 
-                       class="w-full border border-gray-200 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-pink-200 focus:border-pink-400 outline-none transition uppercase @error('kode_poli') border-red-500 @enderror"
+                       class="w-full border border-gray-200 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-green-200 focus:border-green-400 outline-none transition uppercase @error('kode_poli') border-red-500 @enderror"
                        placeholder="Contoh: POLI-UMUM, POLI-GIGI">
                 <p class="text-xs text-gray-400 mt-1">Kode unik untuk identifikasi klinik (maksimal 10 karakter)</p>
                 @error('kode_poli')
@@ -44,7 +44,7 @@
                        name="nama_poli" 
                        value="{{ old('nama_poli', $clinic->nama_poli) }}" 
                        required 
-                       class="w-full border border-gray-200 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-pink-200 focus:border-pink-400 outline-none transition @error('nama_poli') border-red-500 @enderror"
+                       class="w-full border border-gray-200 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-green-200 focus:border-green-400 outline-none transition @error('nama_poli') border-red-500 @enderror"
                        placeholder="Contoh: Poli Umum, Poli Gigi, Poli KIA">
                 @error('nama_poli')
                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
@@ -57,7 +57,7 @@
                 </label>
                 <textarea name="deskripsi" 
                           rows="4" 
-                          class="w-full border border-gray-200 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-pink-200 focus:border-pink-400 outline-none transition"
+                          class="w-full border border-gray-200 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-green-200 focus:border-green-400 outline-none transition"
                           placeholder="Deskripsi lengkap tentang klinik ini...">{{ old('deskripsi', $clinic->deskripsi) }}</textarea>
                 <p class="text-xs text-gray-400 mt-1">Informasi tambahan tentang klinik (opsional)</p>
             </div>
@@ -73,7 +73,7 @@
                            required 
                            min="1" 
                            max="500"
-                           class="w-32 border border-gray-200 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-pink-200 focus:border-pink-400 outline-none transition @error('kuota_harian_default') border-red-500 @enderror">
+                           class="w-32 border border-gray-200 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-green-200 focus:border-green-400 outline-none transition @error('kuota_harian_default') border-red-500 @enderror">
                     <span class="text-sm text-gray-500">pasien per hari</span>
                 </div>
                 <p class="text-xs text-gray-400 mt-1">
@@ -93,7 +93,7 @@
                            name="is_active" 
                            value="1" 
                            {{ old('is_active', $clinic->is_active) ? 'checked' : '' }}
-                           class="w-4 h-4 text-pink-600 border-gray-300 rounded focus:ring-pink-500">
+                           class="w-4 h-4 text-green-600 border-gray-300 rounded focus:ring-green-500">
                     <span class="text-sm font-bold text-gray-700">Aktifkan Klinik</span>
                 </label>
                 <p class="text-xs text-gray-400 mt-1 ml-7">Jika nonaktif, klinik tidak akan muncul dalam pendaftaran antrian</p>
@@ -112,7 +112,7 @@
             
             <div class="flex gap-3">
                 <button type="submit" 
-                        class="flex-1 bg-[#f06292] text-white py-2 rounded-full text-sm font-bold hover:bg-[#d81b60] transition shadow-sm flex items-center justify-center gap-2">
+                        class="flex-1 bg-[#16a34a] text-white py-2 rounded-full text-sm font-bold hover:bg-[#16a34a] transition shadow-sm flex items-center justify-center gap-2">
                     <span class="material-symbols-outlined text-[16px]">update</span>
                     Update Klinik
                 </button>

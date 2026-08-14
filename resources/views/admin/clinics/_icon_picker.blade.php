@@ -1,4 +1,4 @@
-{{--
+﻿{{--
     Icon Picker for Poli/Clinic
     Usage: @include('admin.clinics._icon_picker', ['selected' => old('icon', $clinic->icon ?? 'fa-solid fa-hospital')])
 --}}
@@ -50,8 +50,8 @@ $selectedIcon = $selected ?? 'fa-solid fa-hospital';
     </label>
 
     {{-- Preview selected --}}
-    <div class="flex items-center gap-3 mb-3 p-3 bg-pink-50 border border-pink-200 rounded-xl">
-        <div class="w-12 h-12 rounded-xl bg-[#f06292] flex items-center justify-center">
+    <div class="flex items-center gap-3 mb-3 p-3 bg-green-50 border border-green-200 rounded-xl">
+        <div class="w-12 h-12 rounded-xl bg-[#16a34a] flex items-center justify-center">
             <i id="icon-preview" class="{{ $selectedIcon }} text-white text-xl"></i>
         </div>
         <div>
@@ -73,8 +73,8 @@ $selectedIcon = $selected ?? 'fa-solid fa-hospital';
                             onclick="selectPoliIcon('{{ $item['icon'] }}')"
                             title="{{ $item['label'] }}"
                             data-icon="{{ $item['icon'] }}"
-                            class="icon-option w-10 h-10 rounded-lg border-2 flex items-center justify-center transition hover:bg-pink-50
-                                {{ $selectedIcon === $item['icon'] ? 'border-[#f06292] bg-pink-50 text-[#d81b60]' : 'border-gray-200 text-gray-500' }}">
+                            class="icon-option w-10 h-10 rounded-lg border-2 flex items-center justify-center transition hover:bg-green-50
+                                {{ $selectedIcon === $item['icon'] ? 'border-[#16a34a] bg-green-50 text-[#16a34a]' : 'border-gray-200 text-gray-500' }}">
                             <i class="{{ $item['icon'] }}"></i>
                         </button>
                     @endforeach
@@ -96,9 +96,9 @@ function selectPoliIcon(iconClass) {
     // Update button states
     document.querySelectorAll('.icon-option').forEach(btn => {
         const isSelected = btn.dataset.icon === iconClass;
-        btn.classList.toggle('border-[#f06292]', isSelected);
-        btn.classList.toggle('bg-pink-50', isSelected);
-        btn.classList.toggle('text-[#d81b60]', isSelected);
+        btn.classList.toggle('border-[#16a34a]', isSelected);
+        btn.classList.toggle('bg-green-50', isSelected);
+        btn.classList.toggle('text-[#16a34a]', isSelected);
         btn.classList.toggle('border-gray-200', !isSelected);
         btn.classList.toggle('text-gray-500', !isSelected);
     });

@@ -26,7 +26,7 @@
     {{-- Header Row --}}
     <div class="flex items-center justify-between">
         <div class="flex items-center gap-4">
-            <a href="{{ route('pasien.medical-history') }}" class="w-10 h-10 rounded-full bg-pink-50 flex items-center justify-center text-[#d81b60] hover:bg-pink-100 transition">
+            <a href="{{ route('pasien.medical-history') }}" class="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center text-[#16a34a] hover:bg-green-100 transition">
                 <span class="material-symbols-outlined">arrow_back</span>
             </a>
             <div>
@@ -38,7 +38,7 @@
             <button class="flex items-center gap-2 px-6 py-2.5 bg-white border-2 border-teal-600 text-teal-700 rounded-full text-xs font-black hover:bg-teal-50 transition">
                 <span class="material-symbols-outlined text-[18px]">download</span> Unduh PDF
             </button>
-            <button class="flex items-center gap-2 px-6 py-2.5 bg-[#880e4f] text-white rounded-full text-xs font-black shadow-lg shadow-pink-100">
+            <button class="flex items-center gap-2 px-6 py-2.5 bg-[#15803d] text-white rounded-full text-xs font-black shadow-lg shadow-green-100">
                 <span class="material-symbols-outlined text-[18px]">share</span> Bagikan Rekam Medis
             </button>
         </div>
@@ -49,10 +49,10 @@
         {{-- Hero Card Left --}}
         <div class="lg:col-span-8 bg-white rounded-[2.5rem] p-10 shadow-sm border border-gray-100 relative overflow-hidden flex flex-col justify-center">
             {{-- Decorative Background --}}
-            <div class="absolute top-0 right-0 w-64 h-64 bg-pink-50/50 rounded-full -translate-y-1/2 translate-x-1/4 -z-0"></div>
+            <div class="absolute top-0 right-0 w-64 h-64 bg-green-50/50 rounded-full -translate-y-1/2 translate-x-1/4 -z-0"></div>
 
             <div class="relative z-10">
-                <div class="flex items-center gap-2 text-xs font-bold text-[#d81b60] mb-4">
+                <div class="flex items-center gap-2 text-xs font-bold text-[#16a34a] mb-4">
                     <span class="material-symbols-outlined text-[14px]">calendar_today</span>
                     {{ $record->tanggal->translatedFormat('F d, Y') }} • {{ \Carbon\Carbon::parse($record->waktu_check_in)->format('H:i A') }}
                 </div>
@@ -74,7 +74,7 @@
                         <div>
                             <p class="text-[8px] font-black text-gray-400 uppercase tracking-widest">Dokter Pemeriksa</p>
                             <p class="text-xs font-black text-gray-900">Dr. {{ $record->dokter->name ?? '-' }}</p>
-                            <p class="text-[8px] font-bold text-[#d81b60] uppercase mt-0.5">{{ $record->poli->nama_poli ?? 'Poli Umum' }}</p>
+                            <p class="text-[8px] font-bold text-[#16a34a] uppercase mt-0.5">{{ $record->poli->nama_poli ?? 'Poli Umum' }}</p>
                         </div>
                     </div>
 
@@ -110,8 +110,8 @@
                 </div>
             </div>
             {{-- Blood Pressure --}}
-            <div class="bg-pink-50 rounded-[2rem] p-6 flex flex-col items-start gap-2 border border-pink-100">
-                <span class="material-symbols-outlined text-pink-600 bg-white w-8 h-8 rounded-lg flex items-center justify-center text-[18px]">monitor_heart</span>
+            <div class="bg-green-50 rounded-[2rem] p-6 flex flex-col items-start gap-2 border border-green-100">
+                <span class="material-symbols-outlined text-green-600 bg-white w-8 h-8 rounded-lg flex items-center justify-center text-[18px]">monitor_heart</span>
                 <div class="mt-auto">
                     <p class="text-2xl font-black text-gray-900 leading-none">{{ $record->tekanan_darah ?? '--' }}</p>
                     <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mt-1">Tekanan Darah</p>
@@ -165,8 +165,8 @@
                 <h3 class="text-lg font-black text-gray-900 tracking-tight">Diagnosis & Catatan Dokter</h3>
             </div>
 
-            <div class="bg-pink-50/50 rounded-3xl p-6 mb-6 border border-pink-100 relative overflow-hidden">
-                <p class="text-[9px] font-black text-[#d81b60] uppercase tracking-widest mb-1.5">DIAGNOSIS UTAMA</p>
+            <div class="bg-green-50/50 rounded-3xl p-6 mb-6 border border-green-100 relative overflow-hidden">
+                <p class="text-[9px] font-black text-[#16a34a] uppercase tracking-widest mb-1.5">DIAGNOSIS UTAMA</p>
                 <p class="text-sm font-black text-gray-900 leading-tight">
                     {{ $record->diagnosa ?? 'Post-Viral Fatigue Syndrome' }}
                 </p>
@@ -186,7 +186,7 @@
     <div class="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden">
         <div class="px-10 py-6 border-b border-gray-50 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-pink-50 text-[#d81b60] flex items-center justify-center">
+                <div class="w-10 h-10 rounded-full bg-green-50 text-[#16a34a] flex items-center justify-center">
                     <span class="material-symbols-outlined text-[20px]">medication</span>
                 </div>
                 <h3 class="text-lg font-black text-gray-900 tracking-tight">Resep Digital</h3>
@@ -209,7 +209,7 @@
                             if(str_contains(strtolower($obat->aturan_pakai), 'malam')) { $tag = 'MALAM'; $cls='bg-indigo-100 text-indigo-700'; }
                             if(str_contains(strtolower($obat->aturan_pakai), 'sesuai kebutuhan')) { $tag = 'SESUAI KEBUTUHAN'; $cls='bg-cyan-100 text-cyan-700'; }
                         @endphp
-                        <div class="bg-white rounded-[2rem] p-6 border-2 border-gray-100 relative group hover:border-[#d81b60]/20 transition-all duration-300">
+                        <div class="bg-white rounded-[2rem] p-6 border-2 border-gray-100 relative group hover:border-[#16a34a]/20 transition-all duration-300">
                             <div class="flex items-center justify-between mb-4">
                                 <h4 class="text-base font-black text-gray-900">{{ $obat->nama_obat }}</h4>
                                 <span class="px-2 py-0.5 {{ $cls }} rounded text-[8px] font-black uppercase tracking-tighter">{{ $tag }}</span>

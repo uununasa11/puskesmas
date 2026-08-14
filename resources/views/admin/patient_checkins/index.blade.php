@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+﻿@extends('layouts.admin')
 
 @section('title', 'Check-in Pasien')
 @section('page-title', 'Check-in Pasien')
@@ -6,16 +6,16 @@
 @section('content')
 <div class="flex flex-col gap-8">
     {{-- Search & Header --}}
-    <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-pink-50 flex flex-wrap items-center justify-between gap-6">
+    <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-green-50 flex flex-wrap items-center justify-between gap-6">
         <div>
             <h2 class="text-2xl font-black text-gray-900">Kontrol Kedatangan Pasien</h2>
             <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-1">Konfirmasi kedatangan pasien di Puskesmas</p>
         </div>
         
         <form action="{{ route('admin.patient-checkins.index') }}" method="GET" class="relative group">
-            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-pink-500 transition-colors">search</span>
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-green-500 transition-colors">search</span>
             <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama atau nomor antrean..." 
-                   class="pl-12 pr-6 py-4 bg-gray-50 border-2 border-gray-100 rounded-2xl text-xs font-bold focus:ring-0 focus:border-pink-300 outline-none w-80 transition-all">
+                   class="pl-12 pr-6 py-4 bg-gray-50 border-2 border-gray-100 rounded-2xl text-xs font-bold focus:ring-0 focus:border-green-300 outline-none w-80 transition-all">
         </form>
     </div>
 
@@ -112,7 +112,7 @@
                             </td>
                             <td class="px-8 py-5 text-right">
                                 @if($p->status == 'dipanggil')
-                                    <span class="px-3 py-1 bg-pink-100 text-pink-600 rounded-lg text-[9px] font-black uppercase tracking-widest">DI PERIKSA</span>
+                                    <span class="px-3 py-1 bg-green-100 text-green-600 rounded-lg text-[9px] font-black uppercase tracking-widest">DI PERIKSA</span>
                                 @elseif($p->status == 'selesai')
                                     <span class="px-3 py-1 bg-gray-100 text-gray-400 rounded-lg text-[9px] font-black uppercase tracking-widest">SELESAI</span>
                                 @else

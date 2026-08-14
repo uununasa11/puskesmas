@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -10,7 +10,7 @@
         .header h1 { margin: 0; font-size: 20pt; text-transform: uppercase; letter-spacing: 1px; }
         .header p { margin: 2px 0; font-size: 9pt; color: #555; }
         
-        .section-title { font-size: 10pt; font-weight: bold; text-transform: uppercase; background: #f8f9fa; padding: 8px 12px; margin: 25px 0 12px; border-left: 5px solid #d81b60; color: #333; }
+        .section-title { font-size: 10pt; font-weight: bold; text-transform: uppercase; background: #f8f9fa; padding: 8px 12px; margin: 25px 0 12px; border-left: 5px solid #16a34a; color: #333; }
         
         .grid { width: 100%; margin-bottom: 5px; }
         .grid-item { display: inline-block; width: 48%; vertical-align: top; margin-bottom: 15px; }
@@ -21,7 +21,7 @@
         .vitals-grid { width: 100%; border-collapse: collapse; margin: 10px 0; }
         .vitals-grid td { border: 1px solid #e9ecef; padding: 10px 15px; width: 25%; }
         .vitals-label { font-size: 7.5pt; color: #888; text-transform: uppercase; font-weight: bold; margin-bottom: 4px; }
-        .vitals-val { font-size: 11pt; font-weight: bold; color: #d81b60; }
+        .vitals-val { font-size: 11pt; font-weight: bold; color: #16a34a; }
 
         .content-box { border: 1px solid #f1f3f5; padding: 15px; border-radius: 8px; font-size: 10.5pt; min-height: 60px; background-color: #fcfcfc; }
         .prescription-list { list-style: none; padding: 0; margin: 0; }
@@ -104,7 +104,7 @@
 
     <div style="margin-bottom: 20px;">
         <div class="label">Diagnosis Utama:</div>
-        <div class="value" style="color: #d81b60; font-size: 13pt; margin-top: 5px;">{{ $visit->laporanKunjungan->diagnosa ?? 'Pemeriksaan Umum / Tidak Ada Diagnosis Spesifik' }}</div>
+        <div class="value" style="color: #16a34a; font-size: 13pt; margin-top: 5px;">{{ $visit->laporanKunjungan->diagnosa ?? 'Pemeriksaan Umum / Tidak Ada Diagnosis Spesifik' }}</div>
     </div>
 
     <div>

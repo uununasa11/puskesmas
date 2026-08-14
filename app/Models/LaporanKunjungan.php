@@ -11,8 +11,9 @@ class LaporanKunjungan extends Model
 
     protected $fillable = [
         'antrian_id', 'tanggal', 'poli_id', 'pasien_id', 'dokter_id',
-        'waktu_check_in', 'waktu_dipanggil', 'waktu_selesai', 
+        'waktu_check_in', 'waktu_dipanggil', 'waktu_selesai',
         'lama_pelayanan', 'status_pelayanan', 'diagnosa', 'catatan',
+        'tinggi_badan', 'berat_badan', 'kadar_gula',
         'detak_jantung', 'suhu_tubuh', 'tekanan_darah', 'saturasi_oksigen'
     ];
 

@@ -1,4 +1,4 @@
-@extends('layouts.pasien')
+﻿@extends('layouts.pasien')
 
 @section('title', 'Check-in Kedatangan')
 
@@ -34,7 +34,7 @@
         @if (!$activeTicket)
             {{-- EMPTY STATE --}}
             <div
-                class="flex-1 bg-white rounded-[2.5rem] shadow-[0_4px_25px_rgba(216,27,96,0.03)] border border-pink-50 flex flex-col items-center justify-center h-full text-center p-12">
+                class="flex-1 bg-white rounded-[2.5rem] shadow-[0_4px_25px_rgba(22,163,74,0.03)] border border-green-50 flex flex-col items-center justify-center h-full text-center p-12">
                 <div class="w-32 h-32 rounded-full bg-gray-50 flex items-center justify-center mb-6">
                     <span class="material-symbols-outlined text-gray-300 text-[80px]">location_off</span>
                 </div>
@@ -42,7 +42,7 @@
                 <p class="text-gray-500 font-medium max-w-sm mb-6">Anda tidak memiliki janji temu hari ini yang
                     memerlukan check-in.</p>
                 <a href="{{ route('pasien.book-appointment') }}"
-                    class="bg-[#d81b60] text-white px-8 py-3.5 rounded-full font-bold text-sm hover:bg-[#c2185b] transition shadow-lg shadow-pink-500/30">
+                    class="bg-[#16a34a] text-white px-8 py-3.5 rounded-full font-bold text-sm hover:bg-[#15803d] transition shadow-lg shadow-green-500/30">
                     Buat Janji Temu
                 </a>
             </div>
@@ -55,9 +55,9 @@
                     <div class="flex gap-3 overflow-x-auto pb-2 custom-scrollbar shrink-0">
                         @foreach ($allTickets as $ticket)
                             <a href="?ticket_id={{ $ticket->id }}"
-                                class="flex items-center gap-3 bg-white p-3 pr-5 rounded-2xl border-2 transition whitespace-nowrap {{ $activeTicket->id == $ticket->id ? 'border-[#d81b60] shadow-md ring-1 ring-pink-50' : 'border-pink-50/50 hover:border-pink-200 opacity-80 hover:opacity-100' }}">
+                                class="flex items-center gap-3 bg-white p-3 pr-5 rounded-2xl border-2 transition whitespace-nowrap {{ $activeTicket->id == $ticket->id ? 'border-[#16a34a] shadow-md ring-1 ring-green-50' : 'border-green-50/50 hover:border-green-200 opacity-80 hover:opacity-100' }}">
                                 <div
-                                    class="w-10 h-10 rounded-xl {{ \Carbon\Carbon::parse($ticket->tanggal)->isToday() ? 'bg-[#fce4ec] text-[#d81b60]' : 'bg-gray-100 text-gray-500' }} flex flex-col items-center justify-center shrink-0 leading-none">
+                                    class="w-10 h-10 rounded-xl {{ \Carbon\Carbon::parse($ticket->tanggal)->isToday() ? 'bg-[#dcfce7] text-[#16a34a]' : 'bg-gray-100 text-gray-500' }} flex flex-col items-center justify-center shrink-0 leading-none">
                                     <span
                                         class="text-[9px] font-black tracking-widest uppercase mb-0.5">{{ \Carbon\Carbon::parse($ticket->tanggal)->format('M') }}</span>
                                     <span
@@ -79,7 +79,7 @@
                     class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 flex flex-col relative overflow-hidden shrink-0">
                     @if (\Carbon\Carbon::parse($activeTicket->tanggal)->isToday())
                         <div
-                            class="absolute top-6 right-6 bg-[#f8bbd9] text-[#d81b60] text-[10px] font-black tracking-widest px-3 py-1 rounded-full uppercase">
+                            class="absolute top-6 right-6 bg-[#dcfce7] text-[#16a34a] text-[10px] font-black tracking-widest px-3 py-1 rounded-full uppercase">
                             HARI INI
                         </div>
                     @else
@@ -91,7 +91,7 @@
 
                     <div class="flex items-start gap-4 mb-8">
                         <div
-                            class="w-14 h-14 rounded-xl bg-pink-50 border border-pink-100 text-[#d81b60] flex items-center justify-center shrink-0">
+                            class="w-14 h-14 rounded-xl bg-green-50 border border-green-100 text-[#16a34a] flex items-center justify-center shrink-0">
                             <i class="{{ $activeTicket->poli->icon ?? 'fa-solid fa-stethoscope' }} text-2xl"></i>
                         </div>
                         <div>
@@ -124,8 +124,8 @@
                                 <div class="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse"></div>
                                 <span class="text-xs font-black text-green-600">Status: Sudah Check-in</span>
                             @elseif (in_array($activeTicket->status, ['dipanggil', 'dipanggil_dokter', 'dilayani', 'siap_pemeriksaan']))
-                                <div class="w-2.5 h-2.5 bg-[#d81b60] rounded-full animate-pulse"></div>
-                                <span class="text-xs font-black text-[#d81b60]">Status: {{ $activeTicket->status == 'dilayani' ? 'Sedang Dilayani' : 'Sedang Dipanggil' }}</span>
+                                <div class="w-2.5 h-2.5 bg-[#16a34a] rounded-full animate-pulse"></div>
+                                <span class="text-xs font-black text-[#16a34a]">Status: {{ $activeTicket->status == 'dilayani' ? 'Sedang Dilayani' : 'Sedang Dipanggil' }}</span>
                             @else
                                 <div class="w-2.5 h-2.5 bg-amber-400 rounded-full animate-pulse"></div>
                                 <span class="text-xs font-black text-amber-600">Status: Menunggu Kedatangan</span>
@@ -140,7 +140,7 @@
 
                 {{-- Check-in Action Card --}}
                 <div
-                    class="bg-white rounded-[2.5rem] shadow-[0_4px_25px_rgba(216,27,96,0.03)] border border-pink-50 p-10 flex flex-col items-center justify-center text-center flex-1 relative overflow-hidden">
+                    class="bg-white rounded-[2.5rem] shadow-[0_4px_25px_rgba(22,163,74,0.03)] border border-green-50 p-10 flex flex-col items-center justify-center text-center flex-1 relative overflow-hidden">
 
                     @if ($activeTicket->status == 'check_in')
                         {{-- Checked in state --}}
@@ -157,7 +157,7 @@
                     @elseif (in_array($activeTicket->status, ['dipanggil', 'dipanggil_dokter', 'dilayani', 'siap_pemeriksaan']))
                         {{-- Called / Being served state --}}
                         <div
-                            class="w-24 h-24 rounded-full bg-[#fce4ec] text-[#d81b60] flex items-center justify-center mb-6 border-4 border-white shadow-[0_0_0_8px_rgba(216,27,96,0.05)]">
+                            class="w-24 h-24 rounded-full bg-[#dcfce7] text-[#16a34a] flex items-center justify-center mb-6 border-4 border-white shadow-[0_0_0_8px_rgba(22,163,74,0.05)]">
                             <span class="material-symbols-outlined text-[48px]">campaign</span>
                         </div>
 
@@ -172,11 +172,11 @@
                         @endif
                         <p class="text-xs font-bold text-gray-400 border border-gray-100 px-4 py-2 rounded-full">Antrian
                             Anda:
-                            <span class="text-[#d81b60]">{{ $activeTicket->nomor_antrian }}</span></p>
+                            <span class="text-[#16a34a]">{{ $activeTicket->nomor_antrian }}</span></p>
                     @else
                         {{-- Default Waiting State --}}
                         <div
-                            class="w-24 h-24 rounded-full bg-[#fae8f0] text-[#9f2b4c] flex items-center justify-center mb-6 border-4 border-white shadow-[0_0_0_8px_rgba(159,43,76,0.05)]">
+                            class="w-24 h-24 rounded-full bg-[#dcfce7] text-[#15803d] flex items-center justify-center mb-6 border-4 border-white shadow-[0_0_0_8px_rgba(22,163,74,0.05)]">
                             <span class="material-symbols-outlined text-[48px]">location_on</span>
                         </div>
 
@@ -185,7 +185,7 @@
                         @if (!\Carbon\Carbon::parse($activeTicket->tanggal)->isToday())
                             <p class="text-gray-500 font-medium mb-8 max-w-[280px]">Jadwal kunjungan Anda bukan hari ini
                                 melainkan pada <span
-                                    class="font-black text-[#d81b60]">{{ \Carbon\Carbon::parse($activeTicket->tanggal)->format('d M Y') }}</span>.
+                                    class="font-black text-[#16a34a]">{{ \Carbon\Carbon::parse($activeTicket->tanggal)->format('d M Y') }}</span>.
                                 Check-in hanya dapat dilakukan pada hari H.</p>
                             <button disabled
                                 class="w-full max-w-[320px] bg-gray-100 text-gray-400 py-4 rounded-full font-black text-[15px] flex items-center justify-center gap-2 cursor-not-allowed">
@@ -195,7 +195,7 @@
                             <div id="location-status"
                                 class="text-gray-500 font-medium mb-8 max-w-[320px] flex flex-col items-center gap-2">
                                 <span id="location-spinner"
-                                    class="material-symbols-outlined text-[22px] text-[#b45c7e] animate-spin">progress_activity</span>
+                                    class="material-symbols-outlined text-[22px] text-[#16a34a] animate-spin">progress_activity</span>
                                 <span id="location-text">Memeriksa lokasi Anda...</span>
                             </div>
                             <form action="{{ route('pasien.checkin') }}" method="POST" class="w-full max-w-[320px]">
@@ -204,7 +204,7 @@
                                 <input type="hidden" name="latitude" id="checkin-lat">
                                 <input type="hidden" name="longitude" id="checkin-lng">
                                 <button type="submit" id="checkin-btn" disabled
-                                    class="w-full bg-gradient-to-r from-[#90305a] to-[#ab3e6f] hover:from-[#7c284d] hover:to-[#90305a] text-white py-4 rounded-full font-black text-[15px] shadow-lg shadow-pink-900/20 flex items-center justify-center gap-2 transition transform hover:scale-[1.02] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:shadow-none">
+                                    class="w-full bg-gradient-to-r from-[#15803d] to-[#16a34a] hover:from-[#15803d] hover:to-[#15803d] text-white py-4 rounded-full font-black text-[15px] shadow-lg shadow-green-900/20 flex items-center justify-center gap-2 transition transform hover:scale-[1.02] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:shadow-none">
                                     <span class="material-symbols-outlined">check_circle</span>
                                     <span id="checkin-btn-text">Check-in Sekarang</span>
                                 </button>

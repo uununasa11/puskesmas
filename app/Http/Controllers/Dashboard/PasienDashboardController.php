@@ -102,89 +102,99 @@ class PasienDashboardController extends Controller
         $request->validate([
             'poli_id' => 'required|exists:polis,id',
             'tanggal' => 'required|date|after_or_equal:today',
-            'keluhan' => 'required|string|min:10|max:500',
+            'keluhan' => 'nullable|string|max:500',
+            'kategori' => 'required|in:umum,bpjs',
+        ], [
+            'poli_id.required' => 'Silakan pilih Poliklinik terlebih dahulu.',
+            'poli_id.exists' => 'Poliklinik yang dipilih tidak valid.',
+            'tanggal.required' => 'Silakan pilih tanggal kunjungan.',
+            'tanggal.after_or_equal' => 'Tanggal kunjungan tidak boleh sebelum hari ini.',
         ]);
 
         $user = Auth::user();
         $poli = Poli::findOrFail($request->poli_id);
         $tanggal = \Carbon\Carbon::parse($request->tanggal)->format('Y-m-d');
+        $keluhan = $request->keluhan ?: 'Pemeriksaan Kesehatan';
 
-        return \DB::transaction(function () use ($user, $poli, $tanggal, $request) {
+        try {
+            return \DB::transaction(function () use ($user, $poli, $tanggal, $request, $keluhan) {
 
-            // Cek global: pasien hanya boleh punya SATU tiket aktif (hari ini atau mendatang).
-            // Tiket dianggap expired bila tanggalnya sudah lewat (tanggal < hari ini).
-            $hasActiveTicket = Antrian::where('pasien_id', $user->id)
-                ->whereDate('tanggal', '>=', today())
-                ->whereNotIn('status', ['selesai', 'batal'])
-                ->exists();
+                // Cek global: pasien hanya boleh punya SATU tiket aktif (hari ini atau mendatang).
+                // Tiket dianggap expired bila tanggalnya sudah lewat (tanggal < hari ini).
+                $hasActiveTicket = Antrian::where('pasien_id', $user->id)
+                    ->whereDate('tanggal', '>=', today())
+                    ->whereNotIn('status', ['selesai', 'batal'])
+                    ->exists();
 
-            if ($hasActiveTicket) {
-                return back()->with('popup_error', 'Anda masih memiliki tiket antrian aktif. Silakan gunakan tiket tersebut terlebih dahulu atau tunggu hingga kedaluwarsa sebelum mengambil tiket baru.');
-            }
+                if ($hasActiveTicket) {
+                    return back()->with('popup_error', 'Anda masih memiliki tiket antrian aktif. Silakan gunakan tiket tersebut terlebih dahulu atau tunggu hingga kedaluwarsa sebelum mengambil tiket baru.');
+                }
 
-            // Cek apakah pasien sudah punya antrian di poli ini pada tanggal tersebut
-            $hasTicket = Antrian::where('pasien_id', $user->id)
-                ->where('poli_id', $poli->id)
-                ->whereDate('tanggal', $tanggal)
-                ->whereNotIn('status', ['selesai', 'batal'])
-                ->exists();
+                // Cek apakah pasien sudah punya antrian di poli ini pada tanggal tersebut
+                $hasTicket = Antrian::where('pasien_id', $user->id)
+                    ->where('poli_id', $poli->id)
+                    ->whereDate('tanggal', $tanggal)
+                    ->whereNotIn('status', ['selesai', 'batal'])
+                    ->exists();
 
-            if ($hasTicket) {
-                $dateText = $tanggal == today()->format('Y-m-d') ? 'hari ini' : 'pada tanggal ' . \Carbon\Carbon::parse($tanggal)->format('d M Y');
-                return back()->with('popup_error', 'Anda sudah memiliki antrian aktif di ' . $poli->nama_poli . ' ' . $dateText . '.');
-            }
+                if ($hasTicket) {
+                    $dateText = $tanggal == today()->format('Y-m-d') ? 'hari ini' : 'pada tanggal ' . \Carbon\Carbon::parse($tanggal)->format('d M Y');
+                    return back()->with('popup_error', 'Anda sudah memiliki antrian aktif di ' . $poli->nama_poli . ' ' . $dateText . '.');
+                }
 
-            // Pastikan baris kuota ada, lalu kunci baris tsb agar request bersamaan untuk poli+tanggal sama terserialisasi
-            KuotaHarianPoli::firstOrCreate(
-                ['poli_id' => $poli->id, 'tanggal' => $tanggal],
-                ['kuota' => $poli->kuota_harian_default ?? 20, 'terpakai' => 0]
-            );
+                // Pastikan baris kuota ada, lalu kunci baris tsb agar request bersamaan untuk poli+tanggal sama terserialisasi
+                KuotaHarianPoli::firstOrCreate(
+                    ['poli_id' => $poli->id, 'tanggal' => $tanggal],
+                    ['kuota' => $poli->kuota_harian_default ?? 20, 'terpakai' => 0]
+                );
 
-            $kuota = KuotaHarianPoli::where('poli_id', $poli->id)
-                ->whereDate('tanggal', $tanggal)
-                ->lockForUpdate()
-                ->first();
+                $kuota = KuotaHarianPoli::where('poli_id', $poli->id)
+                    ->whereDate('tanggal', $tanggal)
+                    ->lockForUpdate()
+                    ->first();
 
-            if ($kuota->sisaKuota() <= 0) {
-                $dateText = $tanggal == today()->format('Y-m-d') ? 'hari ini' : 'untuk tanggal ' . \Carbon\Carbon::parse($tanggal)->format('d M Y');
-                return back()->with('popup_error', 'Maaf kuota poli ' . $poli->nama_poli . ' ' . $dateText . ' sudah habis, silahkan pilih tanggal lain dan datang kembali besok.');
-            }
+                if ($kuota->sisaKuota() <= 0) {
+                    $dateText = $tanggal == today()->format('Y-m-d') ? 'hari ini' : 'untuk tanggal ' . \Carbon\Carbon::parse($tanggal)->format('d M Y');
+                    return back()->with('popup_error', 'Maaf kuota poli ' . $poli->nama_poli . ' ' . $dateText . ' sudah habis, silahkan pilih tanggal lain dan datang kembali besok.');
+                }
 
-            // Generate Prefix based on Poli name or code
-            $prefix = strtoupper(substr($poli->nama_poli, 0, 1));
-            if ($poli->kode_poli) {
-                $parts = explode('-', $poli->kode_poli);
-                // Ambil karakter pertama dari bagian kedua kode_poli (misal: POL-KANDUNGAN -> K)
-                $prefix = isset($parts[1]) ? substr($parts[1], 0, 1) : substr($poli->kode_poli, 0, 1);
-                $prefix = strtoupper($prefix);
-            }
+                // Generate Prefix based on Poli name or code
+                $prefix = strtoupper(substr($poli->nama_poli, 0, 1));
+                if ($poli->kode_poli) {
+                    $parts = explode('-', $poli->kode_poli);
+                    // Ambil karakter pertama dari bagian kedua kode_poli (misal: POL-KANDUNGAN -> K)
+                    $prefix = isset($parts[1]) ? substr($parts[1], 0, 1) : substr($poli->kode_poli, 0, 1);
+                    $prefix = strtoupper($prefix);
+                }
 
-            // Generate Nomor Antrian & Urut
-            // Cari nomor urut terakhir UNTUK PREFIX YANG SAMA di tanggal yang sama
-            // Hal ini dilakukan supaya tidak bentrok antar poli yang punya karakter depan sama (misal Kandungan & Kulit sama-sama 'K')
-            $maxUrut = Antrian::whereDate('tanggal', $tanggal)
-                ->where('nomor_antrian', 'like', $prefix . '-%')
-                ->lockForUpdate()
-                ->max('nomor_urut');
+                // Generate Nomor Antrian & Urut
+                $maxUrut = Antrian::whereDate('tanggal', $tanggal)
+                    ->where('nomor_antrian', 'like', $prefix . '.%')
+                    ->lockForUpdate()
+                    ->max('nomor_urut');
 
-            $nomorUrut = $maxUrut ? $maxUrut + 1 : 1;
-            $nomorAntrian = $prefix . '-' . $nomorUrut;
+                $nomorUrut = $maxUrut ? $maxUrut + 1 : 1;
+                $nomorAntrian = $prefix . '.' . str_pad($nomorUrut, 2, '0', STR_PAD_LEFT);
 
-            $antrian = Antrian::create([
-                'nomor_antrian' => $nomorAntrian,
-                'pasien_id' => $user->id,
-                'poli_id' => $poli->id,
-                'keluhan' => $request->keluhan,
-                'tanggal' => $tanggal,
-                'nomor_urut' => $nomorUrut,
-                'status' => 'menunggu',
-            ]);
+                $antrian = Antrian::create([
+                    'nomor_antrian' => $nomorAntrian,
+                    'pasien_id' => $user->id,
+                    'poli_id' => $poli->id,
+                    'kategori' => $request->kategori,
+                    'keluhan' => $keluhan,
+                    'tanggal' => $tanggal,
+                    'nomor_urut' => $nomorUrut,
+                    'status' => 'menunggu',
+                ]);
 
-            $kuota->increment('terpakai');
+                $kuota->increment('terpakai');
 
-            return redirect()->route('pasien.checkin.page', ['ticket_id' => $antrian->id])
-                ->with('popup_success', 'Tiket antrian berhasil diambil! Nomor Antrian anda: ' . $nomorAntrian);
-        });
+                return redirect()->route('pasien.checkin.page', ['ticket_id' => $antrian->id])
+                    ->with('popup_success', 'Tiket antrian berhasil diambil! Nomor Antrian anda: ' . $nomorAntrian);
+            });
+        } catch (\Throwable $e) {
+            return back()->with('popup_error', 'Gagal mengambil tiket antrian: ' . $e->getMessage());
+        }
     }
 
     public function liveQueue()
@@ -449,9 +459,28 @@ class PasienDashboardController extends Controller
             ];
         }
 
+        // 3. Get user's active prescription (Resep) status for today
+        $resepAktif = \App\Models\Resep::with('poli')
+            ->where('pasien_id', $user->id)
+            ->whereDate('created_at', today())
+            ->whereIn('status', ['pending', 'diproses', 'proses', 'siap_ambil'])
+            ->latest()
+            ->first();
+
+        $resepStatusData = null;
+        if ($resepAktif) {
+            $resepStatusData = [
+                'nomor_resep' => $resepAktif->nomor_resep,
+                'status' => $resepAktif->status,
+                'poli_nama' => $resepAktif->poli->nama_poli ?? 'Poliklinik',
+                'is_ready' => $resepAktif->status === 'siap_ambil',
+            ];
+        }
+
         return response()->json([
             'all_polis' => $allPolis,
-            'personal' => $personalStatus
+            'personal' => $personalStatus,
+            'resep' => $resepStatusData
         ]);
     }
 }

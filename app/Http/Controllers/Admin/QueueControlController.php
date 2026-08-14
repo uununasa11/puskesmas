@@ -17,16 +17,21 @@ class QueueControlController extends Controller
             $poli->total_queue     = (clone $antrianHariIni)->count();
             $poli->remaining_queue = (clone $antrianHariIni)->where('status', 'check_in')->count();
 
-            // Yang sedang dipanggil
+            // Yang sedang dipanggil admin (di loket registrasi)
             $poli->current_queue = (clone $antrianHariIni)->where('status', 'dipanggil')->first();
 
-            // Antrian berikutnya (check_in atau menunggu, urut terkecil)
+            // Antrian berikutnya (check_in, urut terkecil)
             $poli->next_queue = (clone $antrianHariIni)
                 ->where('status', 'check_in')
                 ->orderBy('nomor_urut', 'asc')
                 ->first();
 
-            // Semua antrian hari ini (untuk modal pilih) — mapped ke plain array
+            // Jumlah pasien siap diperiksa dokter
+            $poli->waiting_for_doctor = (clone $antrianHariIni)
+                ->where('status', 'siap_pemeriksaan')
+                ->count();
+
+            // Semua antrian hari ini (untuk modal pilih)
             $poli->all_queues = (clone $antrianHariIni)
                 ->where('status', '!=', 'menunggu')
                 ->with('pasien')
@@ -39,6 +44,7 @@ class QueueControlController extends Controller
                         'nomor_urut'    => $a->nomor_urut,
                         'pasien'        => $a->pasien ? $a->pasien->name : 'Unknown',
                         'status'        => $a->status,
+                        'kategori'      => $a->kategori ?? 'umum',
                     ];
                 })
                 ->values();
@@ -59,9 +65,10 @@ class QueueControlController extends Controller
             ->where('status', 'dipanggil')
             ->first();
 
-        // ── NEXT ── Selesaikan administrasi current, panggil antrian check_in urut terkecil berikutnya
+        // ── NEXT ── Selesaikan administrasi current, panggil berikutnya
         if ($action === 'call_next') {
             if ($currentQueue) {
+                // Kirim ke dokter (siap_pemeriksaan) - admin selesai, pasien tunggu dokter
                 $currentQueue->siapPemeriksaan();
             }
 
@@ -80,23 +87,21 @@ class QueueControlController extends Controller
                 ]);
             }
 
-            return back()->with('error', 'Tidak ada antrian yang siap dipanggil selanjutnya.');
+            return back()->with('success', 'Antrian selesai diproses. Tidak ada antrian berikutnya.');
         }
 
         // ── BACK ── Kembalikan current ke check_in, panggil antrian sebelumnya
         if ($action === 'go_back') {
             if ($currentQueue) {
-                // Kembalikan yang saat ini ke status check_in (mundur)
                 $currentQueue->update(['status' => 'check_in', 'dipanggil_at' => null]);
             }
 
-            // Ambil antrian terakhir yang diproses
             $urut = $currentQueue ? $currentQueue->nomor_urut : PHP_INT_MAX;
 
             $prevQueue = Antrian::hariIni()
                 ->where('poli_id', $poli->id)
                 ->where('nomor_urut', '<', $urut)
-                ->whereIn('status', ['check_in', 'siap_pemeriksaan']) 
+                ->whereIn('status', ['check_in', 'siap_pemeriksaan'])
                 ->orderBy('nomor_urut', 'desc')
                 ->first();
 
@@ -115,16 +120,16 @@ class QueueControlController extends Controller
             return back()->with('info', 'Tidak ada antrian sebelumnya untuk dipanggil.');
         }
 
-        // ── COMPLETE ── Selesaikan administrasi, kirim ke antrian dokter
+        // ── COMPLETE ── Selesaikan administrasi, kirim ke dokter (siap_pemeriksaan)
         if ($action === 'complete') {
             if ($currentQueue) {
                 $currentQueue->siapPemeriksaan();
-                return back()->with('success', "Antrian {$currentQueue->nomor_antrian} selesai administrasi & masuk antrian dokter.");
+                return back()->with('success', "Antrian {$currentQueue->nomor_antrian} selesai administrasi & siap diperiksa dokter.");
             }
             return back()->with('error', 'Tidak ada antrian yang sedang dipanggil.');
         }
 
-        // ── RECALL ── Pangil ulang antrian yang sedang aktif
+        // ── RECALL ── Panggil ulang antrian yang sedang aktif
         if ($action === 'recall') {
             if ($currentQueue) {
                 $currentQueue->update(['dipanggil_at' => now()]);
@@ -137,7 +142,7 @@ class QueueControlController extends Controller
             return back()->with('error', 'Tidak ada antrian yang sedang dipanggil.');
         }
 
-        // ── CALL SPECIFIC ── Panggil nomor antrian tertentu (pilihan manual)
+        // ── CALL SPECIFIC ── Panggil nomor antrian tertentu
         if ($action === 'call_specific') {
             $antrianId = $request->input('antrian_id');
             $target    = Antrian::hariIni()
@@ -148,12 +153,10 @@ class QueueControlController extends Controller
                 return back()->with('error', 'Pasien belum melakukan check-in dan tidak bisa dipanggil.');
             }
 
-            // Selesaikan yang sedang dipanggil dulu
             if ($currentQueue && $currentQueue->id !== $target->id) {
                 $currentQueue->update(['status' => 'check_in', 'dipanggil_at' => null]);
             }
 
-            // Pastikan target bisa dipanggil
             if ($target->status === 'siap_pemeriksaan') {
                 $target->update(['status' => 'check_in']);
             }

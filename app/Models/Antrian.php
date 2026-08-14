@@ -10,8 +10,8 @@ class Antrian extends Model
     use HasFactory;
 
     protected $fillable = [
-        'nomor_antrian', 'pasien_id', 'poli_id', 'keluhan', 'jadwal_dokter_id',
-        'tanggal', 'nomor_urut', 'status', 'check_in_at', 
+        'nomor_antrian', 'pasien_id', 'poli_id', 'kategori', 'keluhan', 'jadwal_dokter_id',
+        'tanggal', 'nomor_urut', 'status', 'check_in_at',
         'dipanggil_at', 'selesai_at'
     ];
 
@@ -90,6 +90,14 @@ class Antrian extends Model
     }
 
     public function panggilDokter()
+    {
+        $this->update([
+            'status' => 'dipanggil_dokter',
+            'dipanggil_at' => now()
+        ]);
+    }
+
+    public function mulaiPeriksa()
     {
         $this->update([
             'status' => 'dipanggil_dokter',

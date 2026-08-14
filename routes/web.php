@@ -135,15 +135,19 @@ Route::middleware('auth')->group(function () {
         Route::get('/my-patients', [DokterDashboardController::class, 'myPatients'])->name('my-patients');
         Route::get('/history', [DokterDashboardController::class, 'history'])->name('history');
         
-        // Queue Control Routes
-        Route::post('/call-next', [DokterDashboardController::class, 'callNext'])->name('call-next');
-        Route::post('/call-prev', [DokterDashboardController::class, 'callPrev'])->name('call-prev');
-        Route::post('/recall',    [DokterDashboardController::class, 'recall'])->name('recall');
-        Route::post('/call-specific', [DokterDashboardController::class, 'callSpecific'])->name('call-specific');
+        // Queue Control Routes (simplified - admin handles calling)
+        Route::post('/start-examining', [DokterDashboardController::class, 'startExamining'])->name('start-examining');
         Route::post('/finish-current', [DokterDashboardController::class, 'finishCurrent'])->name('finish-current');
-        Route::post('/skip-patient', [DokterDashboardController::class, 'skipPatient'])->name('skip-patient');
         Route::post('/re-examine', [DokterDashboardController::class, 'reExamine'])->name('re-examine');
         Route::get('/export-report', [DokterDashboardController::class, 'exportReport'])->name('export-report');
+        
+        // Schedule Management
+        Route::get('/schedules', [DokterDashboardController::class, 'manageSchedule'])->name('schedules');
+        Route::post('/schedules', [DokterDashboardController::class, 'storeSchedule'])->name('schedules.store');
+        Route::delete('/schedules/{id}', [DokterDashboardController::class, 'deleteSchedule'])->name('schedules.delete');
+        Route::post('/schedules/{id}/toggle', [DokterDashboardController::class, 'toggleSchedule'])->name('schedules.toggle');
+        
+        // Settings
         Route::get('/settings', [DokterDashboardController::class, 'settings'])->name('settings');
         Route::post('/settings', [DokterDashboardController::class, 'updateSettings'])->name('settings.update');
         Route::get('/visit/{id}/pdf', [DokterDashboardController::class, 'downloadVisitPdf'])->name('visit.pdf');

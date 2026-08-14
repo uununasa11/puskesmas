@@ -1,573 +1,376 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('layouts.landing')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Puskesmas Jagapura | Layanan Kesehatan Terpercaya</title>
-    <link rel="icon" type="image/png" href="{{ asset('assets/logo.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('assets/logo.png') }}">
-    <link rel="stylesheet" href="{{ asset('vendor/fontawesome/css/all.min.css') }}">
-    <!-- Tailwind + Google Fonts + Material Icons -->
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
-        rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-        rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "inverse-primary": "#fe96c2",
-                        "on-primary-container": "#6c1e46",
-                        "on-primary-fixed-variant": "#77274f",
-                        "on-error-container": "#68001f",
-                        "primary-container": "#ffa7cb",
-                        "background": "#fff8f8",
-                        "on-secondary-fixed-variant": "#3e6c6b",
-                        "surface-container-lowest": "#ffffff",
-                        "secondary-fixed-dim": "#bbece9",
-                        "on-error": "#fff7f7",
-                        "tertiary-fixed": "#6bf2e6",
-                        "surface": "#fff8f8",
-                        "primary": "#974169",
-                        "on-primary-fixed": "#510530",
-                        "on-background": "#4f2438",
-                        "on-surface-variant": "#835065",
-                        "surface-container-highest": "#ffd9e5",
-                        "outline": "#a26b81",
-                        "on-secondary": "#e0fffd",
-                        "surface-container": "#ffe8ee",
-                        "error-dim": "#770326",
-                        "surface-tint": "#974169",
-                        "on-primary": "#fff7f8",
-                        "outline-variant": "#dea1b8",
-                        "primary-dim": "#88355d",
-                        "primary-fixed": "#ffa7cb",
-                        "error-container": "#f76a80",
-                        "tertiary-fixed-dim": "#5ae3d8",
-                        "surface-bright": "#fff8f8",
-                        "tertiary-dim": "#005e58",
-                        "on-tertiary-fixed-variant": "#00635d",
-                        "secondary-container": "#c9faf8",
-                        "on-secondary-fixed": "#204f4e",
-                        "tertiary": "#006b65",
-                        "on-tertiary-container": "#005853",
-                        "secondary": "#396765",
-                        "on-secondary-container": "#346260",
-                        "surface-dim": "#ffcdde",
-                        "on-surface": "#4f2438",
-                        "inverse-surface": "#1c0711",
-                        "secondary-dim": "#2c5a59",
-                        "error": "#ac3149",
-                        "tertiary-container": "#6bf2e6",
-                        "inverse-on-surface": "#b893a0",
-                        "on-tertiary": "#e1fffb",
-                        "surface-variant": "#ffd9e5",
-                        "surface-container-low": "#fff0f3",
-                        "surface-container-high": "#ffe0ea",
-                        "on-tertiary-fixed": "#004440",
-                        "primary-fixed-dim": "#fb93bf",
-                        "secondary-fixed": "#c9faf8"
-                    },
-                    fontFamily: {
-                        "headline": ["DM Sans", "sans-serif"],
-                        "body": ["DM Sans", "sans-serif"],
-                        "label": ["DM Sans", "sans-serif"]
-                    },
-                    borderRadius: {
-                        "DEFAULT": "1rem",
-                        "lg": "2rem",
-                        "xl": "3rem",
-                        "full": "9999px"
-                    },
-                    animation: {
-                        'float': 'float 6s ease-in-out infinite',
-                        'glow-pulse': 'glowPulse 2.5s ease-in-out infinite',
-                        'slide-up-fade': 'slideUpFade 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards',
-                        'bounce-soft': 'bounceSoft 1s ease infinite',
-                        'spin-slow': 'spin 8s linear infinite',
-                        'shimmer': 'shimmer 2s infinite',
-                        'marquee': 'marquee 20s linear infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': {
-                                transform: 'translateY(0px)'
-                            },
-                            '50%': {
-                                transform: 'translateY(-12px)'
-                            }
-                        },
-                        glowPulse: {
-                            '0%, 100%': {
-                                boxShadow: '0 0 5px rgba(151,65,105,0.3)'
-                            },
-                            '50%': {
-                                boxShadow: '0 0 22px rgba(151,65,105,0.7)'
-                            }
-                        },
-                        slideUpFade: {
-                            '0%': {
-                                opacity: '0',
-                                transform: 'translateY(20px)'
-                            },
-                            '100%': {
-                                opacity: '1',
-                                transform: 'translateY(0)'
-                            }
-                        },
-                        bounceSoft: {
-                            '0%,100%': {
-                                transform: 'translateY(0)'
-                            },
-                            '50%': {
-                                transform: 'translateY(-6px)'
-                            }
-                        },
-                        shimmer: {
-                            '0%': {
-                                backgroundPosition: '-200% 0'
-                            },
-                            '100%': {
-                                backgroundPosition: '200% 0'
-                            }
-                        },
-                        marquee: {
-                            '0%': {
-                                transform: 'translateX(0%)'
-                            },
-                            '100%': {
-                                transform: 'translateX(-100%)'
-                            }
-                        }
-                    }
-                }
-            },
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'DM Sans', sans-serif;
-            scroll-behavior: smooth;
-            overflow-x: hidden;
-        }
+@section('title', 'Puskesmas Jagapura | Layanan Kesehatan Terpercaya & Modern')
 
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-            vertical-align: middle;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .hover-lift {
-            transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.3s ease;
-        }
-
-        .hover-lift:hover {
-            transform: translateY(-6px) scale(1.02);
-            box-shadow: 0 25px 35px -12px rgba(151, 65, 105, 0.25);
-        }
-
-        .glass-nav {
-            background: rgba(255, 248, 248, 0.75);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(224, 64, 160, 0.15);
-        }
-
-        .bento-card {
-            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        .bento-card:hover {
-            transform: translateY(-8px) scale(1.01);
-            background: linear-gradient(135deg, #ffffff, #fff5f9);
-        }
-
-        .shimmer-text {
-            background: linear-gradient(120deg, #974169, #f5a3c1, #974169);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            animation: shimmer 3s linear infinite;
-        }
-
-        .rotate-hover {
-            transition: transform 0.4s ease;
-        }
-
-        .rotate-hover:hover {
-            transform: rotate(3deg) scale(1.02);
-        }
-
-        .pulse-ring {
-            animation: glowPulse 2s infinite;
-        }
-
-        .floating-badge {
-            animation: float 4s ease-in-out infinite;
-        }
-
-        .scroll-reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-
-        .scroll-reveal.revealed {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @keyframes gradientBG {
-            0% {
-                background-position: 0% 50%;
-            }
-
-            50% {
-                background-position: 100% 50%;
-            }
-
-            100% {
-                background-position: 0% 50%;
-            }
-        }
-
-        .animated-bg-cta {
-            background: linear-gradient(95deg, #e040a0, #974169, #7c52aa, #e040a0);
-            background-size: 300% 300%;
-            animation: gradientBG 8s ease infinite;
-        }
-    </style>
-</head>
-
-<body
-    class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
-    <!-- Glassmorphic Navbar + micro-interactions -->
-    <header class="fixed top-0 w-full z-50 glass-nav transition-all duration-300">
-        <nav class="flex justify-between items-center px-6 md:px-10 h-20 max-w-7xl mx-auto font-['DM_Sans'] font-bold">
-            <div class="text-2xl font-black tracking-tight cursor-pointer group flex items-center gap-1">
-                <span
-                    class="group-hover:scale-110 transition-transform duration-200 h-12 w-12 mr-4 inline-flex items-center justify-center"><img
-                        src="{{ asset('assets/logo.png') }}" alt="Logo"
-                        class="h-12 w-12 object-contain rounded-full"></span>
-                <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Puskesmas
-                    Jagapura</span>
-            </div>
-            <div class="hidden md:flex items-center gap-8 text-base">
-                <a class="text-on-surface/80 hover:text-primary transition-all duration-300 relative after:absolute after:bottom-[-6px] after:left-0 after:w-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
-                    href="#layanan">Layanan</a>
-                <a class="text-on-surface/80 hover:text-primary transition-all duration-300 relative after:absolute after:bottom-[-6px] after:left-0 after:w-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
-                    href="{{ route('spesialis') }}">Spesialis</a>
-                <a class="text-on-surface/80 hover:text-primary transition-all duration-300 relative after:absolute after:bottom-[-6px] after:left-0 after:w-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
-                    href="{{ route('tentang') }}">Tentang</a>
-                <a class="text-on-surface/80 hover:text-primary transition-all duration-300 relative after:absolute after:bottom-[-6px] after:left-0 after:w-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
-                    href="{{ route('kontak') }}">Kontak</a>
-            </div>
-            <a href="{{ route('login') }}"
-                class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-bold shadow-md hover:shadow-xl transition-all duration-300 active:scale-95 flex items-center gap-2 group decoration-transparent">
-                <span>Daftar Sekarang</span>
-                <span
-                    class="material-symbols-outlined text-lg group-hover:translate-x-1 transition">arrow_forward</span>
-            </a>
-        </nav>
-    </header>
-
-    <main class="pt-20">
-        <!-- HERO: animated + interactive elements -->
-        <section class="relative px-6 py-20 md:py-28 overflow-hidden">
-            <div class="absolute top-20 left-10 w-72 h-72 bg-primary/20 rounded-full blur-[80px] -z-5 animate-pulse">
-            </div>
-            <div class="absolute bottom-20 right-10 w-80 h-80 bg-tertiary/20 rounded-full blur-[90px] -z-5 animate-pulse"
-                style="animation-delay: 1s;"></div>
-            <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-                <div class="z-10 text-center md:text-left scroll-reveal">
-                    <span
-                        class="inline-flex items-center gap-2 px-5 py-2 bg-secondary-container text-on-secondary-container rounded-full text-sm font-bold mb-6 tracking-wide backdrop-blur-sm border border-white/40 shadow-sm floating-badge">
-                        Solusi Antrian Online untuk Pelayanan Lebih Efisien
-                    </span>
-                    <h1 class="text-5xl md:text-7xl font-black leading-tight mb-6">
-                        Pelayanan
-                        Kesehatan
-                        Mudah & Cepat
-                    </h1>
-                    Puskesmas Jagapura menggabungkan keahlian medis kelas dunia dengan pengalaman yang berpusat pada
-                    manusia. Kami percaya penyembuhan dimulai dengan senyuman.
-                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                        <a href="{{ route('login') }}"
-                            class="bg-primary text-on-primary px-8 py-4 rounded-full text-lg font-bold shadow-[0_12px_24px_-8px_rgba(151,65,105,0.4)] hover:shadow-[0_20px_30px_-10px_rgba(151,65,105,0.5)] transition-all duration-300 hover:-translate-y-1 flex items-center gap-2 group decoration-transparent w-fit">
-                            <span>Ambil Antrian
-                                Sekarang</span>
-                        </a>
-                        <a href="{{ route('tentang') }}"
-                            class="bg-white/70 backdrop-blur-sm border-2 border-primary/30 text-primary px-8 py-4 rounded-full text-lg font-bold hover:bg-primary/5 transition-all duration-300 hover:-translate-y-1 flex items-center gap-2 decoration-transparent">
-                            Lihat Informasi
-                            Puskesmas
-                        </a>
-                    </div>
-                </div>
-                <div class="relative scroll-reveal" style="transition-delay: 0.1s;">
-                    <div
-                        class="absolute -top-16 -left-16 w-72 h-72 bg-primary/15 rounded-full blur-3xl animate-spin-slow">
-                    </div>
-                    <div
-                        class="relative rounded-2xl overflow-hidden shadow-2xl rotate-1 hover:rotate-0 transition-all duration-700 ease-out">
-                        <img alt="Modern Medical Facility"
-                            class="w-full h-[500px] object-cover hover:scale-105 transition duration-700"
-                            src="{{ asset('assets/images/hero-clinic.jpg') }}" />
-                    </div>
-                    <div
-                        class="absolute -bottom-6 -left-6 bg-white/90 backdrop-blur-md p-5 rounded-2xl shadow-xl hover-lift flex items-center gap-4 border border-white/40">
-                        <div
-                            class="w-12 h-12 rounded-full bg-gradient-to-br from-secondary-container to-secondary flex items-center justify-center text-on-secondary-container animate-pulse">
-                            <span class="material-symbols-outlined"
-                                style="font-variation-settings: 'FILL' 1;">star</span>
-                        </div>
-                        <div>
-                            <p class="font-black text-on-surface text-xl">Rating Pelayanan 4.9/5</p>
-                            <p class="text-sm font-medium text-slate-500">dari pasien</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- BENTO GRID: animated hover & modern -->
-        <section class="px-6 py-24 bg-surface-container-low">
-            <div class="max-w-7xl mx-auto">
-                <div class="mb-16 text-center scroll-reveal">
-                    <h2 class="text-4xl md:text-5xl font-black mb-4 italic inline-flex items-center gap-2">Layanan
-                        Unggulan Kami <span class="material-symbols-outlined text-primary text-4xl">auto_awesome</span>
-                    </h2>
-                    <p class="text-on-surface-variant max-w-2xl mx-auto text-lg">Layanan kesehatan lengkap untuk setiap
-                        kebutuhan Anda, didukung oleh dokter ahli dan fasilitas modern.</p>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-                    <!-- General Medicine -->
-                    <div
-                        class="md:col-span-2 bg-white p-6 rounded-2xl shadow-md hover:shadow-2xl transition-all duration-500 bento-card group border border-pink-100 scroll-reveal">
-                        <div
-                            class="w-14 h-14 rounded-2xl bg-primary-container flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                            <span
-                                class="material-symbols-outlined text-on-primary-container text-3xl">stethoscope</span>
-                        </div>
-                        <h3 class="text-2xl font-bold text-on-surface mb-2">Pengobatan Umum</h3>
-                        <p class="text-on-surface-variant mb-5">Penanganan penyakit umum dengan pendekatan holistik.
-                            Dokter berpengalaman untuk diagnosis cepat dan pengobatan tepat sesuai standar medis
-                            terbaru.
-                        </p>
-                        <img alt="General Medicine Consultation"
-                            class="rounded-xl h-48 w-full object-cover transition-all duration-500 group-hover:scale-[1.02]"
-                            src="{{ asset('assets/images/konsultasi.jpg') }}" />
-                    </div>
-                    <!-- Pediatrics -->
-                    <div
-                        class="bg-secondary-container p-6 rounded-2xl shadow-md hover:shadow-2xl transition-all duration-500 bento-card scroll-reveal">
-                        <div
-                            class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center mb-5 group-hover:rotate-3 transition">
-                            <span class="material-symbols-outlined text-[#7c52aa] text-3xl">child_care</span>
-                        </div>
-                        <h3 class="text-2xl font-bold text-on-secondary-container mb-2">Kesehatan Anak</h3>
-                        <p class="text-on-secondary-container/80 mb-5">Menjaga tumbuh kembang anak optimal dengan
-                            penanganan medis khusus anak. Pemeriksaan rutin, imunisasi, dan konsultasi tumbuh kembang
-                            yang menyenangkan bagi si kecil.</p>
-                        <img alt="Pediatrics Care" class="rounded-xl h-32 w-full object-cover mt-auto transition-all"
-                            src="{{ asset('assets/images/anak.jpg') }}" />
-                    </div>
-                    <!-- Dental Care -->
-                    <div
-                        class="bg-tertiary-container p-6 rounded-2xl shadow-md hover:shadow-2xl transition-all duration-500 bento-card scroll-reveal">
-                        <div class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center mb-5">
-                            <span class="material-symbols-outlined text-[#0096cc] text-3xl">dentistry</span>
-                        </div>
-                        <h3 class="text-2xl font-bold text-on-tertiary-container mb-2">Poli Gigi</h3>
-                        <p class="text-on-tertiary-container/80 mb-5">Perawatan gigi modern yang membuat Anda tersenyum.
-                            Tindakan profesional tanpa rasa sakit, cepat, dan hasil estetis.</p>
-                        <img alt="Modern Dental Clinic" class="rounded-xl h-32 w-full object-cover"
-                            src="{{ asset('assets/images/gigi.jpg') }}" />
-                    </div>
-                    <!-- Cardiology Expanded -->
-                    <div
-                        class="md:col-span-4 bg-white p-8 rounded-2xl shadow-lg border border-pink-100 hover:shadow-2xl transition-all duration-500 flex flex-col md:flex-row items-center gap-8 scroll-reveal">
-                        <div class="flex-1">
-                            <div
-                                class="w-14 h-14 rounded-2xl bg-primary-container flex items-center justify-center mb-5 animate-pulse">
-                                <span class="material-symbols-outlined text-on-primary-container text-3xl"
-                                    style="font-variation-settings: 'FILL' 1;">favorite</span>
-                            </div>
-                            <h3 class="text-2xl font-bold text-on-surface mb-2">Layanan Kesehatan Unggulan</h3>
-                            <p class="text-on-surface-variant text-lg mb-6">Didukung fasilitas dan tenaga medis untuk
-                                pelayanan kesehatan
-                                yang optimal.</p>
-                            <div class="grid grid-cols-2 gap-4 w-full">
-                                <div
-                                    class="bg-surface-container p-4 rounded-xl text-center hover:scale-105 transition-all">
-                                    <p class="text-3xl font-black text-primary">24/7</p>
-                                    <p class="text-sm font-bold text-on-surface-variant">Pelayanan Darurat</p>
-                                </div>
-                                <div
-                                    class="bg-surface-container p-4 rounded-xl text-center hover:scale-105 transition-all">
-                                    <p class="text-3xl font-black text-secondary">15+</p>
-                                    <p class="text-sm font-bold text-on-surface-variant">Tenaga Medis Profesional
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="flex-1 w-full">
-                            <img alt="Cardiology Diagnostic"
-                                class="rounded-xl h-64 w-full object-cover rotate-hover transition-all"
-                                src="{{ asset('assets/images/jantung.jpg') }}" />
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Why Sanctuary Section + interactive counters -->
-        <section class="px-6 py-24 overflow-hidden">
-            <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-16 items-center">
-                <div class="flex-1 relative scroll-reveal">
-                    <div
-                        class="absolute inset-0 bg-gradient-to-tr from-primary/10 to-secondary/10 rounded-full blur-2xl animate-spin-slow">
-                    </div>
-                    <img alt="Lingkungan Ramah Pasien"
-                        class="relative rounded-2xl shadow-2xl z-10 w-full object-cover aspect-square hover:scale-[1.02] transition duration-700"
-                        src="{{ asset('assets/images/team.jpg') }}" />
-                </div>
-                <div class="flex-1 scroll-reveal">
-                    <h2 class="text-4xl font-black mb-12">Mengapa Memilih <span
-                            class="text-secondary italic relative inline-block after:content-[''] after:absolute after:w-full after:h-2 after:bg-secondary/30 after:bottom-0 after:left-0 after:rounded-full">Jagapura?</span>
-                    </h2>
-                    <div class="space-y-8">
-                        <div
-                            class="flex gap-6 items-start group hover:translate-x-2 transition-transform duration-300">
-                            <div
-                                class="shrink-0 w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary shadow-md group-hover:bg-primary group-hover:text-white transition-all">
-                                <span class="material-symbols-outlined text-2xl">app_registration</span>
-                            </div>
-                            <div>
-                                <h4 class="text-xl font-bold mb-2">Pendaftaran Online</h4>
-                                <p class="text-on-surface-variant">ambil antrian tanpa harus datang langsung ke lokasi
-                                </p>
-                            </div>
-                        </div>
-                        <div
-                            class="flex gap-6 items-start group hover:translate-x-2 transition-transform duration-300">
-                            <div
-                                class="shrink-0 w-16 h-16 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all">
-                                <span class="material-symbols-outlined text-2xl">update</span>
-                            </div>
-                            <div>
-                                <h4 class="text-xl font-bold mb-2">Pantau Antrian Secara Real-Time</h4>
-                                <p class="text-on-surface-variant">Lihat nomor antrian yang sedang berjalan dan
-                                    estimasi waktu
-                                    layanan.</p>
-                            </div>
-                        </div>
-                        <div
-                            class="flex gap-6 items-start group hover:translate-x-2 transition-transform duration-300">
-                            <div
-                                class="shrink-0 w-16 h-16 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary group-hover:bg-tertiary group-hover:text-white transition-all">
-                                <span class="material-symbols-outlined text-2xl">integration_instructions</span>
-                            </div>
-                            <div>
-                                <h4 class="text-xl font-bold mb-2">Pelayanan Terintegrasi</h4>
-                                <p class="text-on-surface-variant">Rekam medis pasien terintegrasi dengan BPJS
-                                    sehingga memudahkan
-                                    petugas medis dalam memberikan pelayanan</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA Section with gradient + animated -->
-        <section class="px-6 py-20">
-            <div
-                class="max-w-7xl mx-auto animated-bg-cta rounded-3xl p-12 md:p-20 relative overflow-hidden text-center text-white shadow-2xl transition-all hover:shadow-primary/30">
-                <div
-                    class="absolute top-0 right-0 w-64 h-64 bg-white/15 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl animate-pulse">
-                </div>
-                <div
-                    class="absolute bottom-0 left-0 w-64 h-64 bg-black/10 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl">
-                </div>
-                <h2 class="text-4xl md:text-5xl font-black mb-6 relative z-10 flex flex-wrap justify-center gap-3">
-                    Siap Mendapatkan Pelayanan Tanpa Antri Lama?</h2>
-                <p class="text-xl text-white/90 mb-10 max-w-2xl mx-auto relative z-10">Ambil nomor antrian sekarang dan
-                    nikmati pelayanan yang lebih cepat
-                    dan teratur.</p>
-                <div class="relative z-10">
-                    <a href="{{ route('login') }}"
-                        class="bg-white text-primary px-12 py-5 rounded-full text-xl font-bold shadow-2xl hover:shadow-white/30 transition-all duration-300 hover:scale-105 flex items-center gap-3 w-fit mx-auto decoration-transparent">
-                        <span>Ambil Antrian Sekarang</span>
+@section('content')
+<!-- Hero Section -->
+<section class="bg-white pt-16 pb-section-padding px-margin-mobile md:px-margin-desktop relative overflow-hidden">
+    <div class="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-gutter items-center">
+        <!-- Hero Text -->
+        <div class="flex flex-col gap-stack-lg z-10 md:pl-4 scroll-reveal">
+            
+            <h1 class="text-[40px] md:text-[56px] leading-[48px] md:leading-[64px] font-extrabold text-on-background tracking-tight">
+                Pelayanan Kesehatan<br/>
+                <span class="text-primary">Terpercaya & Lebih Cepat</span>
+            </h1>
+            
+            <p class="text-body-lg font-body-lg text-on-surface-variant max-w-lg leading-relaxed">
+                Solusi pendaftaran antrian online dan rekam medis terintegrasi. Dapatkan akses layanan kesehatan tanpa antri lama dengan kenyamanan maksimal.
+            </p>
+            
+            <div class="flex flex-wrap gap-stack-md pt-2">
+                @auth
+                    <a href="{{ route('dashboard') }}" class="bg-primary text-on-primary px-8 py-4 rounded-full font-bold text-sm hover:bg-dark-teal transition-all duration-200 soft-shadow flex items-center gap-2">
+                        <span>Buka Dashboard</span>
+                        <span class="material-symbols-outlined">arrow_forward</span>
                     </a>
-                </div>
-            </div>
-        </section>
-    </main>
+                @else
+                    <a href="{{ route('login') }}" class="bg-primary text-on-primary px-8 py-4 rounded-full font-bold text-sm hover:bg-dark-teal transition-all duration-200 soft-shadow flex items-center gap-2">
+                        <span>Ambil Antrian Sekarang</span>
+                        <span class="material-symbols-outlined">confirmation_number</span>
+                    </a>
+                @endauth
 
-    <!-- Footer with micro-interactions -->
-    <footer
-        class="w-full bg-white rounded-t-[48px] mt-12 border-t border-slate-100 shadow-[0_-20px_40px_-12px_rgba(124,82,170,0.08)]">
-        <div
-            class="max-w-7xl mx-auto p-10 flex flex-col md:flex-row justify-between items-center gap-8 font-['DM_Sans'] text-sm text-slate-500">
-            <div class="flex flex-col items-center md:items-start gap-2">
-                <div
-                    class="text-xl font-black bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent flex items-center gap-1">
-                    Puskesmas Jagapura <span class="material-symbols-outlined text-primary">favorite</span></div>
-                <p class="max-w-xs text-center md:text-left">© 2024 Puskesmas Jagapura. Melayani dengan Sepenuh Hati
-                </p>
+                <a href="{{ route('spesialis') }}" class="bg-surface-container-lowest text-on-background border border-outline-variant/50 px-8 py-4 rounded-full font-bold text-sm hover:bg-surface-container-low transition-all duration-200 soft-shadow flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">stethoscope</span>
+                    <span>Poliklinik & Dokter</span>
+                </a>
             </div>
-            <div class="flex gap-8 flex-wrap justify-center">
-                <a class="hover:text-primary transition-all hover:-translate-y-0.5 duration-200"
-                    href="#">Kebijakan Privasi</a>
-                <a class="hover:text-primary transition-all hover:-translate-y-0.5" href="#">Ketentuan
-                    Layanan</a>
-                <a class="text-primary font-semibold hover:underline decoration-wavy" href="#">Portal
-                    Pasien</a>
-                <a class="hover:text-primary transition-all hover:-translate-y-0.5" href="#">Karier</a>
-            </div>
-            <div class="flex gap-4">
-                <div
-                    class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-500 hover:bg-primary-container hover:text-on-primary-container transition-all cursor-pointer shadow-sm hover:shadow-md">
-                    <span class="material-symbols-outlined text-base">share</span>
+
+            <!-- Social Proof Avatar Stack -->
+            <div class="flex items-center gap-stack-sm mt-stack-md pt-2">
+                <div class="flex -space-x-3">
+                    <img class="w-11 h-11 rounded-full border-2 border-surface object-cover z-30 shadow-sm" src="{{ asset('assets/images/anak.jpg') }}" alt="Pasien Puskesmas" />
+                    <img class="w-11 h-11 rounded-full border-2 border-surface object-cover z-20 shadow-sm" src="{{ asset('assets/images/konsultasi.jpg') }}" alt="Pasien Puskesmas" />
+                    <img class="w-11 h-11 rounded-full border-2 border-surface object-cover z-10 shadow-sm" src="{{ asset('assets/images/team.jpg') }}" alt="Pasien Puskesmas" />
+                    <div class="w-11 h-11 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold border-2 border-surface z-0 text-sm shadow-sm">
+                        +
+                    </div>
                 </div>
-                <div
-                    class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-500 hover:bg-secondary-container hover:text-on-secondary-container transition-all">
-                    <span class="material-symbols-outlined text-base">public</span>
+                <div class="ml-2">
+                    <span class="text-sm font-bold text-on-background block">95K+ Pasien Terlayani</span>
+                    <span class="text-xs text-on-surface-variant">Kecamatan Jagapura & Sekitarnya</span>
                 </div>
             </div>
         </div>
-    </footer>
 
-    <!-- scroll reveal script -->
-    <script>
-        const revealElements = document.querySelectorAll('.scroll-reveal');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('revealed');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.1,
-            rootMargin: "0px 0px -40px 0px"
-        });
-        revealElements.forEach(el => observer.observe(el));
-        // additional floating effect for buttons
-        document.querySelectorAll('button').forEach(btn => {
-            // alert(
-            //     "Terima kasih telah menjelajahi Puskesmas Jagapura! \n(Demo Booking — layanan modern segera hadir)");
-        });
-    </script>
-</body>
+        <!-- Hero Image + Floating Cards -->
+        <div class="relative mt-stack-lg md:mt-0 z-10 flex justify-end scroll-reveal">
+            <div class="relative w-full max-w-[500px]">
+                <img class="w-full h-[450px] md:h-[500px] object-cover rounded-3xl shadow-2xl relative z-10 border-4 border-surface" src="{{ asset('assets/images/hero-clinic.jpg') }}" alt="Dokter dan Fasilitas Puskesmas Jagapura" />
 
-</html>
+                <!-- Floating Card 1: Specialist Doctors -->
+                <div class="absolute top-8 -left-6 glassmorphism p-4 rounded-2xl soft-shadow hidden sm:flex items-center gap-3 z-20">
+                    <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">
+                        <span class="material-symbols-outlined">medical_services</span>
+                    </div>
+                    <div>
+                        <p class="text-[11px] text-on-surface-variant font-bold">Tim Medis Terpercaya</p>
+                        <p class="text-sm text-primary font-extrabold">Dokter & Perawat Ahli</p>
+                    </div>
+                </div>
+
+                <!-- Floating Card 2: Live Status Badge -->
+                <div class="absolute bottom-10 -right-6 glassmorphism px-5 py-3.5 rounded-2xl soft-shadow hidden sm:flex items-center gap-3 z-20">
+                    <div class="bg-primary p-2.5 rounded-full text-on-primary flex items-center justify-center shadow-sm">
+                        <span class="material-symbols-outlined text-lg">check_circle</span>
+                    </div>
+                    <div>
+                        <p class="text-xs text-on-surface-variant font-medium">Antrian Online</p>
+                        <p class="text-sm text-on-background font-bold">Sistem Berjalan Aktif</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Booking & Services Section -->
+<section class="bg-primary py-section-padding px-margin-mobile md:px-margin-desktop relative z-20">
+    <div class="max-w-[1300px] mx-auto">
+        <div class="text-center mb-stack-lg text-on-primary scroll-reveal">
+            <h2 class="text-3xl md:text-[40px] font-extrabold mb-4 tracking-tight">Kemudahan Akses Layanan Kesehatan</h2>
+            <p class="text-body-md font-body-md opacity-90 max-w-2xl mx-auto leading-relaxed">
+                Pilih poli atau layanan sesuai kebutuhan Anda dengan registrasi antrian online yang praktis dan teratur.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+            <!-- Card 1 -->
+            <div class="bg-surface-container-lowest rounded-2xl p-8 text-center soft-shadow bento-card scroll-reveal">
+                <div class="w-16 h-16 mx-auto bg-[#e6f7f6] rounded-full flex items-center justify-center text-primary mb-6">
+                    <span class="material-symbols-outlined text-[34px]">stethoscope</span>
+                </div>
+                <h3 class="text-lg font-bold text-on-background mb-2">Poli Umum</h3>
+                <p class="text-sm text-on-surface-variant leading-relaxed mb-4">Penanganan penyakit umum, konsultasi keluhan kesehatan, dan surat keterangan medis.</p>
+                <a href="{{ route('spesialis') }}" class="text-xs font-bold text-primary hover:text-dark-teal inline-flex items-center gap-1">
+                    Selengkapnya <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-surface-container-lowest rounded-2xl p-8 text-center soft-shadow bento-card scroll-reveal">
+                <div class="w-16 h-16 mx-auto bg-primary rounded-full flex items-center justify-center text-on-primary mb-6 shadow-md">
+                    <span class="material-symbols-outlined text-[34px]">emergency</span>
+                </div>
+                <h3 class="text-lg font-bold text-primary mb-2">UGD 24 Jam</h3>
+                <p class="text-sm text-on-surface-variant leading-relaxed mb-4">Pelayanan tindakan medis darurat siap siaga 24 jam dengan fasilitas penanganan cepat.</p>
+                <a href="{{ route('kontak') }}" class="text-xs font-bold text-primary hover:text-dark-teal inline-flex items-center gap-1">
+                    Kontak Darurat <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-surface-container-lowest rounded-2xl p-8 text-center soft-shadow bento-card scroll-reveal">
+                <div class="w-16 h-16 mx-auto bg-[#e6f7f6] rounded-full flex items-center justify-center text-primary mb-6">
+                    <span class="material-symbols-outlined text-[34px]">child_care</span>
+                </div>
+                <h3 class="text-lg font-bold text-on-background mb-2">KIA & Imunisasi</h3>
+                <p class="text-sm text-on-surface-variant leading-relaxed mb-4">Pemeriksaan kehamilan, vaksinasi balita, KB, dan konsultasi tumbuh kembang anak.</p>
+                <a href="{{ route('spesialis') }}" class="text-xs font-bold text-primary hover:text-dark-teal inline-flex items-center gap-1">
+                    Selengkapnya <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bg-surface-container-lowest rounded-2xl p-8 text-center soft-shadow bento-card scroll-reveal">
+                <div class="w-16 h-16 mx-auto bg-[#e6f7f6] rounded-full flex items-center justify-center text-primary mb-6">
+                    <span class="material-symbols-outlined text-[34px]">dentistry</span>
+                </div>
+                <h3 class="text-lg font-bold text-on-background mb-2">Poli Gigi</h3>
+                <p class="text-sm text-on-surface-variant leading-relaxed mb-4">Pemeriksaan kesehatan gigi, perawatan karang gigi, penambalan, dan pencabutan gigi.</p>
+                <a href="{{ route('spesialis') }}" class="text-xs font-bold text-primary hover:text-dark-teal inline-flex items-center gap-1">
+                    Selengkapnya <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Facilities & Services Interactive Section -->
+<section class="py-section-padding px-margin-mobile md:px-margin-desktop bg-surface">
+    <div class="max-w-[1300px] mx-auto">
+        <div class="text-center mb-12 scroll-reveal">
+            <span class="text-xs font-bold text-primary tracking-widest uppercase mb-2 block">Pilihan Layanan</span>
+            <h2 class="text-3xl md:text-[40px] font-extrabold text-on-background">
+                <span class="text-primary">Fasilitas</span> dan Pelayanan
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 items-start">
+            <!-- Sidebar Navigation -->
+            <div class="md:col-span-1 flex flex-col gap-2.5 scroll-reveal">
+                <button onclick="switchTab(0)" id="tab-btn-0" class="tab-btn bg-primary text-on-primary px-6 py-4 text-left rounded-xl font-bold text-sm shadow-md transition-all">
+                    Poli Umum
+                </button>
+                <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn text-on-surface-variant hover:bg-surface-container-low px-6 py-4 text-left rounded-xl font-semibold text-sm transition-all">
+                    Poli Gigi & Mulut
+                </button>
+                <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn text-on-surface-variant hover:bg-surface-container-low px-6 py-4 text-left rounded-xl font-semibold text-sm transition-all">
+                    Kesehatan Ibu & Anak (KIA)
+                </button>
+                <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn text-on-surface-variant hover:bg-surface-container-low px-6 py-4 text-left rounded-xl font-semibold text-sm transition-all">
+                    Laboratorium Medis
+                </button>
+                <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn text-on-surface-variant hover:bg-surface-container-low px-6 py-4 text-left rounded-xl font-semibold text-sm transition-all">
+                    Layanan Farmasi
+                </button>
+            </div>
+
+            <!-- Display Area -->
+            <div class="md:col-span-3 bg-surface-container-lowest rounded-3xl p-6 md:p-8 soft-shadow border border-gray-100 scroll-reveal">
+                <!-- Content 0: Poli Umum -->
+                <div id="tab-content-0" class="tab-content flex flex-col md:flex-row gap-8 items-center">
+                    <img class="w-full md:w-1/2 h-72 object-cover rounded-2xl shadow-sm" src="{{ asset('assets/images/konsultasi.jpg') }}" alt="Poli Umum Puskesmas Jagapura" />
+                    <div class="flex flex-col gap-4 md:w-1/2">
+                        <span class="text-xs font-bold text-primary uppercase">Pelayanan Medik Dasar</span>
+                        <h3 class="text-2xl font-bold text-on-background">Poli Pengobatan Umum</h3>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            Pemeriksaan dan diagnosis penyakit umum oleh dokter berpengalaman. Menyediakan konsultasi pola hidup sehat, pengobatan penyakit akut dan kronis, serta rujukan BPJS Kesehatan jika diperlukan.
+                        </p>
+                        <a href="{{ route('login') }}" class="bg-primary text-on-primary px-7 py-3 rounded-full w-max font-bold text-sm hover:bg-dark-teal transition-colors mt-2 soft-shadow flex items-center gap-2">
+                            <span>Ambil Antrian Poli Umum</span>
+                            <span class="material-symbols-outlined text-base">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Content 1: Poli Gigi -->
+                <div id="tab-content-1" class="tab-content hidden flex flex-col md:flex-row gap-8 items-center">
+                    <img class="w-full md:w-1/2 h-72 object-cover rounded-2xl shadow-sm" src="{{ asset('assets/images/gigi.jpg') }}" alt="Poli Gigi Puskesmas Jagapura" />
+                    <div class="flex flex-col gap-4 md:w-1/2">
+                        <span class="text-xs font-bold text-primary uppercase">Kesehatan Gigi & Mulut</span>
+                        <h3 class="text-2xl font-bold text-on-background">Poli Gigi & Mulut</h3>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            Layanan kesehatan gigi komprehensif mencakup pencabutan gigi, penambalan, pembersihan karang gigi (scaling), dan pencegahan masalah kesehatan mulut bagi anak maupun dewasa.
+                        </p>
+                        <a href="{{ route('login') }}" class="bg-primary text-on-primary px-7 py-3 rounded-full w-max font-bold text-sm hover:bg-dark-teal transition-colors mt-2 soft-shadow flex items-center gap-2">
+                            <span>Ambil Antrian Poli Gigi</span>
+                            <span class="material-symbols-outlined text-base">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Content 2: KIA -->
+                <div id="tab-content-2" class="tab-content hidden flex flex-col md:flex-row gap-8 items-center">
+                    <img class="w-full md:w-1/2 h-72 object-cover rounded-2xl shadow-sm" src="{{ asset('assets/images/anak.jpg') }}" alt="KIA Puskesmas Jagapura" />
+                    <div class="flex flex-col gap-4 md:w-1/2">
+                        <span class="text-xs font-bold text-primary uppercase">Ibu & Anak</span>
+                        <h3 class="text-2xl font-bold text-on-background">Kesehatan Ibu & Anak (KIA)</h3>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            Pemeriksaan kehamilan berkala (ANC), imunisasi rutin balita, penimbangan & pemantauan gizi, pelayanan Keluarga Berencana (KB), serta konsultasi tumbuh kembang anak.
+                        </p>
+                        <a href="{{ route('login') }}" class="bg-primary text-on-primary px-7 py-3 rounded-full w-max font-bold text-sm hover:bg-dark-teal transition-colors mt-2 soft-shadow flex items-center gap-2">
+                            <span>Ambil Antrian KIA</span>
+                            <span class="material-symbols-outlined text-base">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Content 3: Laboratorium -->
+                <div id="tab-content-3" class="tab-content hidden flex flex-col md:flex-row gap-8 items-center">
+                    <img class="w-full md:w-1/2 h-72 object-cover rounded-2xl shadow-sm" src="{{ asset('assets/images/jantung.jpg') }}" alt="Laboratorium Puskesmas Jagapura" />
+                    <div class="flex flex-col gap-4 md:w-1/2">
+                        <span class="text-xs font-bold text-primary uppercase">Pemeriksaan Penunjang</span>
+                        <h3 class="text-2xl font-bold text-on-background">Laboratorium Medis</h3>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            Pengujian spesimen medis secara cepat dan akurat, termasuk cek kadar gula darah, kolesterol, asam urat, hemoglobin, tes urin, dan pemeriksaan laboratorium rutin lainnya.
+                        </p>
+                        <a href="{{ route('spesialis') }}" class="bg-primary text-on-primary px-7 py-3 rounded-full w-max font-bold text-sm hover:bg-dark-teal transition-colors mt-2 soft-shadow flex items-center gap-2">
+                            <span>Informasi Lab</span>
+                            <span class="material-symbols-outlined text-base">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Content 4: Farmasi -->
+                <div id="tab-content-4" class="tab-content hidden flex flex-col md:flex-row gap-8 items-center">
+                    <img class="w-full md:w-1/2 h-72 object-cover rounded-2xl shadow-sm" src="{{ asset('assets/images/medical-facility.jpg') }}" alt="Farmasi Puskesmas Jagapura" />
+                    <div class="flex flex-col gap-4 md:w-1/2">
+                        <span class="text-xs font-bold text-primary uppercase">Obat & Konsultasi</span>
+                        <h3 class="text-2xl font-bold text-on-background">Pelayanan Farmasi</h3>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">
+                            Penyiapan dan penyerahan resep obat oleh apoteker berlisensi. Pasien mendapatkan informasi lengkap mengenai aturan minum obat, dosis, dan petunjuk penyimpanannya.
+                        </p>
+                        <a href="{{ route('tentang') }}" class="bg-primary text-on-primary px-7 py-3 rounded-full w-max font-bold text-sm hover:bg-dark-teal transition-colors mt-2 soft-shadow flex items-center gap-2">
+                            <span>Pelajari Lebih Lanjut</span>
+                            <span class="material-symbols-outlined text-base">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Puskesmas Jagapura / Advantages Section -->
+<section class="py-section-padding px-margin-mobile md:px-margin-desktop bg-surface-container-low">
+    <div class="max-w-[1300px] mx-auto flex flex-col md:flex-row gap-12 items-center">
+        <div class="flex-1 scroll-reveal">
+            <img class="rounded-3xl shadow-2xl w-full h-[420px] object-cover border-4 border-surface" src="{{ asset('assets/images/team.jpg') }}" alt="Tim Medis Puskesmas Jagapura" />
+        </div>
+
+        <div class="flex-1 scroll-reveal">
+            <span class="text-xs font-bold text-primary tracking-widest uppercase mb-2 block">Alasan Memilih Kami</span>
+            <h2 class="text-3xl md:text-[40px] font-extrabold leading-tight text-on-background mb-8">
+                Mengapa Memilih <span class="text-primary">Puskesmas Jagapura?</span>
+            </h2>
+
+            <div class="space-y-6">
+                <!-- Advantage 1 -->
+                <div class="flex gap-5 items-start p-4 rounded-2xl bg-surface hover:shadow-md transition-all border border-gray-100">
+                    <div class="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-2xl">app_registration</span>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-on-background mb-1">Pendaftaran Antrian Online</h4>
+                        <p class="text-sm text-on-surface-variant">Ambil nomor tiket antrian langsung melalui HP dari mana saja tanpa perlu datang subuh ke lokasi.</p>
+                    </div>
+                </div>
+
+                <!-- Advantage 2 -->
+                <div class="flex gap-5 items-start p-4 rounded-2xl bg-surface hover:shadow-md transition-all border border-gray-100">
+                    <div class="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-2xl">update</span>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-on-background mb-1">Pantau Antrian Real-Time</h4>
+                        <p class="text-sm text-on-surface-variant">Ketahui estimasi waktu panggil dan nomor antrian yang sedang diperiksa secara live.</p>
+                    </div>
+                </div>
+
+                <!-- Advantage 3 -->
+                <div class="flex gap-5 items-start p-4 rounded-2xl bg-surface hover:shadow-md transition-all border border-gray-100">
+                    <div class="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-2xl">integration_instructions</span>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-on-background mb-1">Integrasi BPJS & Rekam Medis</h4>
+                        <p class="text-sm text-on-surface-variant">Proses pendaftaran terhubung secara cepat dengan status BPJS dan rekam medis pasien.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Consultation & Queue CTA Banner -->
+<section class="py-stack-lg px-margin-mobile md:px-margin-desktop bg-surface pb-24">
+    <div class="max-w-[1300px] mx-auto bg-primary rounded-[2.5rem] p-8 md:p-14 flex flex-col md:flex-row items-center justify-between relative overflow-hidden soft-shadow text-on-primary">
+        <!-- Decorative background crosses -->
+        <span class="material-symbols-outlined absolute text-white/10 text-[160px] -top-10 -left-10 select-none">add</span>
+        <span class="material-symbols-outlined absolute text-white/10 text-[120px] -bottom-10 right-1/3 select-none">add</span>
+
+        <div class="z-10 mb-8 md:mb-0 md:w-3/5 md:pr-6 scroll-reveal">
+            <span class="inline-block px-4 py-1.5 bg-white/20 text-white rounded-full text-xs font-bold mb-4 tracking-wide uppercase">Layanan Antrian Digital</span>
+            <h2 class="text-3xl md:text-[42px] leading-tight font-extrabold mb-6">
+                Kemudahan Antrian Online &<br/>Informasi Dokter 24/7
+            </h2>
+            <p class="text-body-md font-body-md opacity-90 mb-8 max-w-xl leading-relaxed">
+                Nikmati waktu Anda lebih efisien. Ambil tiket antrian online sekarang dan pantau nomor antrian secara fleksibel.
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <a href="{{ route('login') }}" class="bg-surface-container-lowest text-on-background px-8 py-3.5 rounded-full font-bold text-sm hover:bg-gray-100 transition-colors shadow-md flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">confirmation_number</span>
+                    <span>Ambil Antrian Sekarang</span>
+                </a>
+                <a href="{{ route('kontak') }}" class="bg-primary-dark/30 border border-white/40 text-white px-8 py-3.5 rounded-full font-bold text-sm hover:bg-white/20 transition-colors flex items-center gap-2">
+                    <span class="material-symbols-outlined">call</span>
+                    <span>Hubungi Puskesmas</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="z-10 md:w-2/5 flex justify-end relative h-64 md:h-80 w-full scroll-reveal">
+            <img class="h-full w-full object-cover object-top rounded-2xl shadow-lg border-2 border-white/20" src="{{ asset('assets/images/team.jpg') }}" alt="Tenaga Kesehatan Puskesmas Jagapura" />
+        </div>
+    </div>
+</section>
+@endsection
+
+@push('scripts')
+<script>
+    function switchTab(index) {
+        // Hide all tab contents
+        document.querySelectorAll('.tab-content').forEach(el => {
+            el.classList.add('hidden');
+        });
+        // Reset all tab button styles
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.className = 'tab-btn text-on-surface-variant hover:bg-surface-container-low px-6 py-4 text-left rounded-xl font-semibold text-sm transition-all';
+        });
+
+        // Show selected tab content
+        const targetContent = document.getElementById(`tab-content-${index}`);
+        if (targetContent) {
+            targetContent.classList.remove('hidden');
+        }
+
+        // Active tab button style
+        const activeBtn = document.getElementById(`tab-btn-${index}`);
+        if (activeBtn) {
+            activeBtn.className = 'tab-btn bg-primary text-on-primary px-6 py-4 text-left rounded-xl font-bold text-sm shadow-md transition-all';
+        }
+    }
+</script>
+@endpush

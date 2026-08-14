@@ -10,8 +10,8 @@
     </div>
 
     @if($histories->isEmpty())
-    <div class="bg-white rounded-[2rem] p-16 text-center border border-dashed border-pink-100 shadow-sm">
-        <span class="material-symbols-outlined text-6xl text-pink-100 block mb-4">history_edu</span>
+    <div class="bg-white rounded-[2rem] p-16 text-center border border-dashed border-green-100 shadow-sm">
+        <span class="material-symbols-outlined text-6xl text-green-100 block mb-4">history_edu</span>
         <h3 class="text-base font-black text-gray-700 mb-1">Belum ada riwayat medis</h3>
         <p class="text-xs text-gray-400 font-medium">Riwayat pemeriksaan akan tampil di sini setelah kamu selesai diperiksa dokter.</p>
     </div>
@@ -26,13 +26,13 @@
             ]);
         @endphp
         <a href="{{ route('pasien.medical-history.detail', $h->id) }}"
-           class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-100 hover:border-pink-200 hover:shadow-md transition-all duration-300 block group">
+           class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-100 hover:border-green-200 hover:shadow-md transition-all duration-300 block group">
             <div class="flex items-start justify-between gap-4 flex-wrap">
                 {{-- Date & Clinic --}}
                 <div class="flex items-center gap-5">
-                    <div class="w-14 h-14 rounded-2xl bg-pink-50 flex flex-col items-center justify-center shrink-0 group-hover:bg-pink-100 transition-colors">
-                        <p class="text-lg font-black text-[#d81b60] leading-none">{{ $h->tanggal->format('d') }}</p>
-                        <p class="text-[9px] font-black text-[#d81b60] uppercase tracking-widest">{{ $h->tanggal->format('M Y') }}</p>
+                    <div class="w-14 h-14 rounded-2xl bg-green-50 flex flex-col items-center justify-center shrink-0 group-hover:bg-green-100 transition-colors">
+                        <p class="text-lg font-black text-[#16a34a] leading-none">{{ $h->tanggal->format('d') }}</p>
+                        <p class="text-[9px] font-black text-[#16a34a] uppercase tracking-widest">{{ $h->tanggal->format('M Y') }}</p>
                     </div>
                     <div>
                         <h3 class="text-base font-black text-gray-900">{{ $h->diagnosa ?? 'Pemeriksaan Umum' }}</h3>
@@ -88,7 +88,7 @@
                     <span class="px-3 py-1.5 bg-green-50 text-green-600 rounded-full text-[9px] font-black uppercase tracking-widest border border-green-100">
                         Selesai
                     </span>
-                    <span class="material-symbols-outlined text-gray-200 group-hover:text-pink-400 transition text-[22px]">chevron_right</span>
+                    <span class="material-symbols-outlined text-gray-200 group-hover:text-green-400 transition text-[22px]">chevron_right</span>
                 </div>
             </div>
         </a>
@@ -99,15 +99,15 @@
     @if($histories->hasPages())
     <div class="flex justify-center gap-2">
         @if(!$histories->onFirstPage())
-        <a href="{{ $histories->previousPageUrl() }}" class="w-9 h-9 flex items-center justify-center rounded-full bg-white border border-gray-100 text-gray-500 hover:bg-pink-50 hover:text-[#d81b60] transition">
+        <a href="{{ $histories->previousPageUrl() }}" class="w-9 h-9 flex items-center justify-center rounded-full bg-white border border-gray-100 text-gray-500 hover:bg-green-50 hover:text-[#16a34a] transition">
             <span class="material-symbols-outlined text-[18px]">chevron_left</span>
         </a>
         @endif
         @foreach($histories->getUrlRange(1, $histories->lastPage()) as $page => $url)
-        <a href="{{ $url }}" class="w-9 h-9 flex items-center justify-center rounded-full text-xs font-black {{ $page == $histories->currentPage() ? 'bg-[#d81b60] text-white shadow-lg shadow-pink-200' : 'bg-white border border-gray-100 text-gray-500 hover:bg-pink-50' }} transition">{{ $page }}</a>
+        <a href="{{ $url }}" class="w-9 h-9 flex items-center justify-center rounded-full text-xs font-black {{ $page == $histories->currentPage() ? 'bg-[#16a34a] text-white shadow-lg shadow-green-200' : 'bg-white border border-gray-100 text-gray-500 hover:bg-green-50' }} transition">{{ $page }}</a>
         @endforeach
         @if($histories->hasMorePages())
-        <a href="{{ $histories->nextPageUrl() }}" class="w-9 h-9 flex items-center justify-center rounded-full bg-white border border-gray-100 text-gray-500 hover:bg-pink-50 hover:text-[#d81b60] transition">
+        <a href="{{ $histories->nextPageUrl() }}" class="w-9 h-9 flex items-center justify-center rounded-full bg-white border border-gray-100 text-gray-500 hover:bg-green-50 hover:text-[#16a34a] transition">
             <span class="material-symbols-outlined text-[18px]">chevron_right</span>
         </a>
         @endif

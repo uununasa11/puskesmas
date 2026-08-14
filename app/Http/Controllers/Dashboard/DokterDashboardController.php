@@ -18,7 +18,6 @@ class DokterDashboardController extends Controller
     {
         $user = Auth::user();
         
-        // Get doctor's schedule for today
         $today = Carbon::today();
         $hariIni = strtolower($today->locale('id')->dayName);
         
@@ -39,14 +38,13 @@ class DokterDashboardController extends Controller
                 'todaysPatients' => collect(),
                 'upcomingToday' => collect(),
                 'poli' => null,
-                'jadwal' => null,
-                'queueCount' => 0  // ← Added this
+                'jadwalHariIni' => null,
+                'queueCount' => 0
             ]);
         }
 
         $poli = \App\Models\Poli::find($poli_id);
 
-        // Statistics - Only patients ready for or finished with the doctor
         $doctorStatuses = ['siap_pemeriksaan', 'dipanggil_dokter', 'selesai'];
 
         $totalPatientsToday = Antrian::where('poli_id', $poli_id)
@@ -61,27 +59,29 @@ class DokterDashboardController extends Controller
             
         $avgConsultation = $this->calculateAvgConsultation($poli_id, $today);
 
-        // Now Serving (Doctor specific call)
+        // Now Serving = first patient waiting for doctor (siap_pemeriksaan)
+        // Doctor clicks "Mulai Periksa" to start examining
         $nowServing = Antrian::with('pasien')
             ->where('poli_id', $poli_id)
             ->whereDate('tanggal', $today)
-            ->where('status', 'dipanggil_dokter')
+            ->where('status', 'siap_pemeriksaan')
+            ->orderBy('nomor_urut', 'asc')
             ->first();
 
-        // Today's Patients (Only those who passed Admin)
+        // Today's Patients
         $todaysPatients = Antrian::with('pasien')
             ->where('poli_id', $poli_id)
             ->whereDate('tanggal', $today)
             ->whereIn('status', $doctorStatuses)
             ->orderByRaw("CASE 
-                WHEN status = 'dipanggil_dokter' THEN 1
-                WHEN status = 'siap_pemeriksaan' THEN 2
+                WHEN status = 'siap_pemeriksaan' THEN 1
+                WHEN status = 'dipanggil_dokter' THEN 2
                 WHEN status = 'selesai' THEN 3
                 ELSE 4 END")
             ->orderBy('nomor_urut', 'asc')
             ->get();
 
-        // Upcoming (waiting for doctor - siap_pemeriksaan)
+        // Upcoming (waiting for doctor)
         $upcomingToday = Antrian::with('pasien')
             ->where('poli_id', $poli_id)
             ->whereDate('tanggal', $today)
@@ -90,10 +90,30 @@ class DokterDashboardController extends Controller
             ->take(2)
             ->get();
 
-        // Queue count for doctor (siap_pemeriksaan)
+        // Queue count for doctor
         $queueCount = Antrian::where('poli_id', $poli_id)
             ->whereDate('tanggal', $today)
             ->where('status', 'siap_pemeriksaan')
+            ->count();
+
+        // Statistics by category (BPJS vs Umum)
+        $bpjsCount = Antrian::where('poli_id', $poli_id)
+            ->whereDate('tanggal', $today)
+            ->whereIn('status', $doctorStatuses)
+            ->where('kategori', 'bpjs')
+            ->count();
+        
+        $umumCount = Antrian::where('poli_id', $poli_id)
+            ->whereDate('tanggal', $today)
+            ->whereIn('status', $doctorStatuses)
+            ->where('kategori', 'umum')
+            ->count();
+
+        // Pending prescriptions count
+        $pendingPrescriptions = Antrian::where('poli_id', $poli_id)
+            ->whereDate('tanggal', $today)
+            ->where('status', 'selesai')
+            ->whereDoesntHave('resep')
             ->count();
 
         return view('dokter.dashboard', compact(
@@ -105,7 +125,10 @@ class DokterDashboardController extends Controller
             'upcomingToday',
             'poli',
             'jadwalHariIni',
-            'queueCount'
+            'queueCount',
+            'bpjsCount',
+            'umumCount',
+            'pendingPrescriptions'
         ));
     }
 
@@ -162,14 +185,16 @@ class DokterDashboardController extends Controller
                 ->where('status', 'selesai')
                 ->count();
                 
+            // Current patient = being examined (dipanggil_dokter) OR waiting for doctor (siap_pemeriksaan)
             $currentPatient = Antrian::with(['pasien', 'laporanKunjungan'])
                 ->where('poli_id', $poli_id)
                 ->whereDate('tanggal', Carbon::today())
-                ->where('status', 'dipanggil_dokter')
+                ->whereIn('status', ['dipanggil_dokter', 'siap_pemeriksaan'])
+                ->orderByRaw("CASE WHEN status = 'dipanggil_dokter' THEN 1 ELSE 2 END")
+                ->orderBy('nomor_urut', 'asc')
                 ->first();
                 
             if ($currentPatient) {
-                // Get all previous medical histories for this patient, excluding current one if saved
                 $riwayatMedis = LaporanKunjungan::with('antrian.resep')
                     ->where('pasien_id', $currentPatient->pasien_id)
                     ->whereDate('tanggal', '<', Carbon::today())
@@ -178,7 +203,6 @@ class DokterDashboardController extends Controller
                     
                 if ($riwayatMedis->isNotEmpty()) {
                     $lastLaporan = $riwayatMedis->first();
-                    // Attempt to extract TB and BB from catatan
                     if ($lastLaporan->catatan && preg_match('/TB: (\d+)/', $lastLaporan->catatan, $matches)) {
                         $lastTinggi = $matches[1];
                     }
@@ -194,9 +218,8 @@ class DokterDashboardController extends Controller
         $visits = collect();
 
         if ($poli_id) {
-            // Generate calendar days
             for ($i = 0; $i < 7; $i++) {
-                $loopDate = Carbon::today()->subDays($i); // Or anchor to selectedDate
+                $loopDate = Carbon::today()->subDays($i);
                 $patientsCount = Antrian::where('poli_id', $poli_id)
                     ->whereDate('tanggal', $loopDate)
                     ->where('status', 'selesai')
@@ -219,7 +242,6 @@ class DokterDashboardController extends Controller
                 
             $avgDailyVisits = round($totalPatientsMonth / max(1, today()->day), 1);
             
-            // Calculate most prescribed algorithmically
             $allReseps = \App\Models\Resep::whereHas('antrian', function($q) use ($poli_id) {
                     $q->where('poli_id', $poli_id)
                       ->whereMonth('tanggal', today()->month)
@@ -253,11 +275,10 @@ class DokterDashboardController extends Controller
         ));
     }
 
-    // Call Next Patient
-    public function callNext(Request $request)
+    // Mulai Periksa - set status ke dipanggil_dokter
+    public function startExamining(Request $request)
     {
         $user = Auth::user();
-        
         $dokterData = \App\Models\Dokter::where('user_id', $user->id)->first();
         $poli_id = $dokterData ? $dokterData->poli_id : null;
 
@@ -269,18 +290,8 @@ class DokterDashboardController extends Controller
         if (!$poli_id) {
             return response()->json(['error' => 'Anda tidak terdaftar di poli manapun'], 403);
         }
+        
         $today = Carbon::today();
-        
-        // Get current serving patient at DOCTOR
-        $currentServing = Antrian::where('poli_id', $poli_id)
-            ->whereDate('tanggal', $today)
-            ->where('status', 'dipanggil_dokter')
-            ->first();
-        
-        // If there's a current patient, they MUST be finished first before calling next
-        if ($currentServing) {
-            return response()->json(['error' => 'Selesaikan atau lewati pasien saat ini terlebih dahulu'], 400);
-        }
         
         // Get next patient (siap_pemeriksaan)
         $nextPatient = Antrian::where('poli_id', $poli_id)
@@ -290,10 +301,10 @@ class DokterDashboardController extends Controller
             ->first();
         
         if (!$nextPatient) {
-            return response()->json(['error' => 'Tidak ada antrian yang siap pemeriksaan'], 404);
+            return response()->json(['error' => 'Tidak ada antrian yang siap diperiksa'], 404);
         }
         
-        // Call the patient for Doctor
+        // Set to dipanggil_dokter (doctor is examining)
         $nextPatient->panggilDokter();
         $nextPatient->update(['jadwal_dokter_id' => $jadwalHariIni ? $jadwalHariIni->id : null]);
         
@@ -301,14 +312,13 @@ class DokterDashboardController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => "Memanggil antrian {$nextPatient->nomor_antrian} - {$pasienName}",
+            'message' => "Mulai memeriksa antrian {$nextPatient->nomor_antrian} - {$pasienName}",
             'patient' => [
                 'id' => $nextPatient->id,
                 'nomor_antrian' => $nextPatient->nomor_antrian,
                 'nama_pasien' => $pasienName,
                 'status' => $nextPatient->status
             ],
-            // Data for TTS in Display (if the dashboard triggers it? usually display polls, but this is for doctor dashboard feedback)
             'speak_nomor' => $nextPatient->nomor_antrian,
             'speak_nama' => $pasienName,
             'speak_poli' => $nextPatient->poli?->nama_poli ?? 'Poli',
@@ -320,7 +330,7 @@ class DokterDashboardController extends Controller
         ]);
     }
     
-    // Finish current patient (with form submission support)
+    // Finish current patient
     public function finishCurrent(Request $request)
     {
         $user = Auth::user();
@@ -328,19 +338,17 @@ class DokterDashboardController extends Controller
         $dokterData = \App\Models\Dokter::where('user_id', $user->id)->first();
         $poli_id = $dokterData ? $dokterData->poli_id : null;
 
-        $jadwalHariIni = JadwalDokter::where('dokter_id', $user->id)
-            ->where('hari', strtolower(Carbon::today()->locale('id')->dayName))
-            ->where('is_active', true)
-            ->first();
-            
         if (!$poli_id) {
             $msg = 'Anda tidak terdaftar di poli manapun';
             return $request->wantsJson() ? response()->json(['error' => $msg], 403) : back()->with('error', $msg);
         }
         
+        // Find current patient being examined (dipanggil_dokter) or waiting (siap_pemeriksaan)
         $currentServing = Antrian::where('poli_id', $poli_id)
             ->whereDate('tanggal', Carbon::today())
-            ->where('status', 'dipanggil_dokter')
+            ->whereIn('status', ['dipanggil_dokter', 'siap_pemeriksaan'])
+            ->orderByRaw("CASE WHEN status = 'dipanggil_dokter' THEN 1 ELSE 2 END")
+            ->orderBy('nomor_urut', 'asc')
             ->first();
         
         if (!$currentServing) {
@@ -351,15 +359,6 @@ class DokterDashboardController extends Controller
         // Save Medical Record (LaporanKunjungan) if data is provided
         if ($request->has('diagnosa') || $request->has('catatan') || $request->has('tinggi_badan') || $request->has('obat')) {
             $catatan = $request->catatan;
-            
-            // Append TB/BB/gula darah to catatan (non-dedicated columns)
-            $vitalsInfo = [];
-            if ($request->tinggi_badan) $vitalsInfo[] = "TB: " . $request->tinggi_badan . " cm";
-            if ($request->berat_badan)  $vitalsInfo[] = "BB: " . $request->berat_badan . " kg";
-            if ($request->kadar_gula)   $vitalsInfo[] = "Gula Darah: " . $request->kadar_gula;
-            if (count($vitalsInfo) > 0) {
-                $catatan = "Tanda Vital: " . implode(", ", $vitalsInfo) . "\n\n" . $catatan;
-            }
 
             LaporanKunjungan::updateOrCreate(
                 ['antrian_id' => $currentServing->id],
@@ -375,6 +374,9 @@ class DokterDashboardController extends Controller
                     'status_pelayanan' => 'selesai',
                     'diagnosa'         => $request->diagnosa ?? 'Selesai',
                     'catatan'          => $catatan,
+                    'tinggi_badan'     => $request->tinggi_badan ?: null,
+                    'berat_badan'      => $request->berat_badan ?: null,
+                    'kadar_gula'       => $request->kadar_gula ?: null,
                     'detak_jantung'    => $request->detak_jantung ?: null,
                     'suhu_tubuh'       => $request->suhu_tubuh ?: null,
                     'tekanan_darah'    => $request->tekanan_darah ?: null,
@@ -384,7 +386,6 @@ class DokterDashboardController extends Controller
 
             // Save Prescription if drugs are given
             if ($request->has('obat') && count($request->obat) > 0) {
-                // Formatting prescription as text for simplicity
                 $obatList = [];
                 for ($i = 0; $i < count($request->obat); $i++) {
                     if (!empty($request->obat[$i])) {
@@ -413,7 +414,6 @@ class DokterDashboardController extends Controller
                         $resep->update($resepData);
                     }
 
-                    // Sync detailed medicines for pharmacist list
                     $resep->detailResep()->delete();
                     for ($i = 0; $i < count($request->obat); $i++) {
                         if (!empty($request->obat[$i])) {
@@ -429,7 +429,6 @@ class DokterDashboardController extends Controller
                 }
             }
         } else {
-            // Generate basic laporan if form was submitted empty or from dashboard ajax
              LaporanKunjungan::updateOrCreate(
                 ['antrian_id' => $currentServing->id],
                 [
@@ -446,10 +445,7 @@ class DokterDashboardController extends Controller
             );
         }
         
-        $currentServing->update([
-            'status' => 'selesai',
-            'selesai_at' => now()
-        ]);
+        $currentServing->selesai();
         
         $msg = "Pasien dengan antrian {$currentServing->nomor_antrian} telah selesai dilayani";
         
@@ -461,171 +457,6 @@ class DokterDashboardController extends Controller
         }
         
         return back()->with('success', $msg);
-    }
-    // Skip current patient
-    public function skipPatient(Request $request)
-    {
-        $user = Auth::user();
-        $dokterData = \App\Models\Dokter::where('user_id', $user->id)->first();
-        $poli_id = $dokterData ? $dokterData->poli_id : null;
-
-        if (!$poli_id) return response()->json(['error' => 'Poli tidak ditemukan'], 403);
-
-        // Find current and return to siap_pemeriksaan (undo doctor call)
-        $currentServing = Antrian::where('poli_id', $poli_id)
-            ->whereDate('tanggal', Carbon::today())
-            ->where('status', 'dipanggil_dokter')
-            ->first();
-
-        if ($currentServing) {
-            // Skip = pindahkan pasien ke urutan TERAKHIR antrian siap_pemeriksaan
-            $maxUrut = Antrian::where('poli_id', $poli_id)
-                ->whereDate('tanggal', Carbon::today())
-                ->max('nomor_urut');
-
-            $currentServing->update([
-                'status' => 'siap_pemeriksaan',
-                'nomor_urut' => ($maxUrut ?? 0) + 1,
-                'dipanggil_at' => null
-            ]);
-        }
-
-        // To skip, we just finish this call and the NEXT callNext() will handle picking a new one
-        return response()->json([
-            'success' => true,
-            'message' => "Antrian dilewati / dikembalikan ke daftar tunggu"
-        ]);
-    }
-
-    // Recall current patient
-    public function recall(Request $request)
-    {
-        $user = Auth::user();
-        $dokterData = \App\Models\Dokter::where('user_id', $user->id)->first();
-        $poli_id = $dokterData ? $dokterData->poli_id : null;
-
-        if (!$poli_id) return response()->json(['error' => 'Poli tidak ditemukan'], 403);
-
-        $nowServing = Antrian::with('pasien')
-            ->where('poli_id', $poli_id)
-            ->whereDate('tanggal', Carbon::today())
-            ->where('status', 'dipanggil_dokter')
-            ->first();
-
-        if (!$nowServing) {
-            return response()->json(['error' => 'Tidak ada pasien yang sedang dipanggil'], 404);
-        }
-
-        $nowServing->update(['dipanggil_at' => now()]);
-
-        return response()->json([
-            'success' => true,
-            'speak_nomor' => $nowServing->nomor_antrian,
-            'speak_nama' => $nowServing->pasien->name ?? 'Pasien'
-        ]);
-    }
-
-    // Call Previous Patient (Mundur)
-    public function callPrev(Request $request)
-    {
-        $user = Auth::user();
-        $dokterData = \App\Models\Dokter::where('user_id', $user->id)->first();
-        $poli_id = $dokterData ? $dokterData->poli_id : null;
-
-        if (!$poli_id) return response()->json(['error' => 'Poli tidak ditemukan'], 403);
-
-        $currentServing = Antrian::where('poli_id', $poli_id)
-            ->whereDate('tanggal', Carbon::today())
-            ->where('status', 'dipanggil_dokter')
-            ->first();
-
-        $referenceUrut = $currentServing ? $currentServing->nomor_urut : 1000;
-
-        // Return current to siap_pemeriksaan if any
-        if ($currentServing) {
-            $currentServing->update(['status' => 'siap_pemeriksaan', 'dipanggil_at' => null]);
-        }
-
-        // Find the patient with smaller nomor_urut that is either 'selesai' (to recall them) or 'siap_pemeriksaan'
-        $prevPatient = Antrian::with('pasien')
-            ->where('poli_id', $poli_id)
-            ->whereDate('tanggal', Carbon::today())
-            ->where('nomor_urut', '<', $referenceUrut)
-            ->whereIn('status', ['siap_pemeriksaan', 'selesai'])
-            ->orderBy('nomor_urut', 'desc')
-            ->first();
-
-        if (!$prevPatient) {
-            return response()->json(['error' => 'Tidak ada antrian sebelumnya'], 404);
-        }
-
-        $prevPatient->update(['status' => 'dipanggil_dokter', 'dipanggil_at' => now()]);
-
-        return response()->json([
-            'success' => true,
-            'message' => "Mundur ke antrian {$prevPatient->nomor_antrian}",
-            'speak_nomor' => $prevPatient->nomor_antrian,
-            'speak_nama' => $prevPatient->pasien->name ?? 'Pasien'
-        ]);
-    }
-
-    public function callSpecific(Request $request)
-    {
-        $user = Auth::user();
-        $antrianId = $request->id; // Using 'id' from JS request
-        
-        $dokterData = \App\Models\Dokter::where('user_id', $user->id)->first();
-        $poli_id = $dokterData ? $dokterData->poli_id : null;
-
-        $jadwalHariIni = JadwalDokter::where('dokter_id', $user->id)
-            ->where('hari', strtolower(Carbon::today()->locale('id')->dayName))
-            ->where('is_active', true)
-            ->first();
-            
-        if (!$poli_id) {
-            return response()->json(['error' => 'Anda tidak terdaftar di poli manapun'], 403);
-        }
-        
-        $patient = Antrian::where('poli_id', $poli_id)
-            ->whereDate('tanggal', Carbon::today())
-            ->findOrFail($antrianId);
-            
-        if ($patient->status == 'dipanggil_dokter') {
-            return response()->json(['error' => 'Pasien sudah sedang dilayani'], 400);
-        }
-
-        // Only allow calling if patient is ready for doctor (siap_pemeriksaan)
-        if ($patient->status != 'siap_pemeriksaan') {
-             // Forcing call from other status? Usually not allowed, but lets check
-             return response()->json(['error' => 'Pasien ini belum selesai urusan administrasi.'], 400);
-        }
-
-        // Handle current patient if any (return to siap_pemeriksaan or they must finish)
-        $currentServing = Antrian::where('poli_id', $poli_id)
-            ->whereDate('tanggal', Carbon::today())
-            ->where('status', 'dipanggil_dokter')
-            ->first();
-
-        if ($currentServing) {
-            return response()->json(['error' => 'Selesaikan atau lewati pasien saat ini terlebih dahulu'], 400);
-        }
-
-        // Call the patient
-        $patient->panggilDokter();
-        $patient->update(['jadwal_dokter_id' => $jadwalHariIni ? $jadwalHariIni->id : null]);
-
-        return response()->json([
-            'success' => true,
-            'message' => "Memanggil antrian {$patient->nomor_antrian}",
-            'patient' => [
-                'id' => $patient->id,
-                'nomor_antrian' => $patient->nomor_antrian,
-                'status' => $patient->status
-            ],
-            'speak_nomor' => $patient->nomor_antrian,
-            'speak_nama' => $patient->pasien->name ?? 'Pasien',
-            'speak_poli' => $patient->poli->nama_poli
-        ]);
     }
 
     public function exportReport(Request $request)
@@ -703,16 +534,13 @@ class DokterDashboardController extends Controller
             ->where('status', 'selesai')
             ->when($search, function($query) use ($search) {
                 $query->where(function($q) use ($search) {
-                    // Cari berdasarkan Nama Pasien atau ID
                     $q->whereHas('pasien', function($pq) use ($search) {
                         $pq->where('name', 'like', "%$search%")
                            ->orWhere('id', 'like', "%".str_replace('PID: #', '', $search)."%");
                     })
-                    // Cari berdasarkan Nama Dokter yang memeriksa
                     ->orWhereHas('laporanKunjungan.dokter', function($dq) use ($search) {
                         $dq->where('name', 'like', "%$search%");
                     })
-                    // Cari berdasarkan Diagnosis/Penyakit
                     ->orWhereHas('laporanKunjungan', function($lq) use ($search) {
                         $lq->where('diagnosa', 'like', "%$search%");
                     });
@@ -754,9 +582,7 @@ class DokterDashboardController extends Controller
             'email' => $request->email,
         ];
 
-        // Handle Photo Upload
         if ($request->hasFile('photo')) {
-            // Delete old photo if exists
             if ($user->photo) {
                 Storage::disk('public')->delete($user->photo);
             }
@@ -796,7 +622,7 @@ class DokterDashboardController extends Controller
             ->first();
 
         if ($currentServing) {
-            return response()->json(['error' => 'Selesaikan pasien aktif dulu cuy!'], 400);
+            return response()->json(['error' => 'Selesaikan pasien yang sedang aktif terlebih dahulu.'], 400);
         }
 
         $antrian = Antrian::where('poli_id', $poli_id)
@@ -807,9 +633,8 @@ class DokterDashboardController extends Controller
             return response()->json(['error' => 'Pasien belum selesai.'], 400);
         }
 
-        // Set back to dipanggil_dokter
         $antrian->update([
-            'status' => 'dipanggil_dokter',
+            'status' => 'siap_pemeriksaan',
             'selesai_at' => null
         ]);
 
@@ -826,14 +651,12 @@ class DokterDashboardController extends Controller
 
         $user = Auth::user();
 
-        // Pastikan hanya dokter yang bersangkutan (atau admin) yang bisa akses
         $allowed = $user->role === 'admin';
         $dokterId = $visit->laporanKunjungan?->dokter_id;
         if ($dokterId !== null && $user->id === $dokterId) {
             $allowed = true;
         }
 
-        // Fallback: untuk kunjungan tanpa laporan, izinkan dokter yang bertugas di poli yang sama
         if (!$allowed && $dokterId === null) {
             $dokter = \App\Models\Dokter::where('user_id', $user->id)->first();
             if ($dokter && $dokter->poli_id === $visit->poli_id) {
@@ -846,5 +669,86 @@ class DokterDashboardController extends Controller
         }
 
         return view('dokter.visit_pdf', compact('visit'));
+    }
+
+    // ── Schedule Management ──
+    public function manageSchedule()
+    {
+        $user = Auth::user();
+        $dokter = \App\Models\Dokter::with('poli')->where('user_id', $user->id)->first();
+        
+        $schedules = \App\Models\JadwalDokter::with('poli')
+            ->where('dokter_id', $user->id)
+            ->orderByRaw("CASE hari 
+                WHEN 'senin' THEN 1 
+                WHEN 'selasa' THEN 2 
+                WHEN 'rabu' THEN 3 
+                WHEN 'kamis' THEN 4 
+                WHEN 'jumat' THEN 5 
+                WHEN 'sabtu' THEN 6 
+                WHEN 'minggu' THEN 7 
+                END")
+            ->orderBy('jam_mulai')
+            ->get();
+
+        $polis = \App\Models\Poli::where('is_active', true)->get();
+
+        return view('dokter.schedule', compact('user', 'dokter', 'schedules', 'polis'));
+    }
+
+    public function storeSchedule(Request $request)
+    {
+        $user = Auth::user();
+        
+        $request->validate([
+            'poli_id' => 'required|exists:polis,id',
+            'hari' => 'required|string|in:senin,selasa,rabu,kamis,jumat,sabtu,minggu',
+            'jam_mulai' => 'required',
+            'jam_selesai' => 'required|after:jam_mulai',
+            'kuota' => 'nullable|integer|min:1|max:100',
+        ]);
+
+        // Check if schedule already exists for same day and poli
+        $exists = \App\Models\JadwalDokter::where('dokter_id', $user->id)
+            ->where('poli_id', $request->poli_id)
+            ->where('hari', $request->hari)
+            ->where('is_active', true)
+            ->exists();
+
+        if ($exists) {
+            return back()->with('error', 'Jadwal untuk hari ini di poli yang sama sudah ada.');
+        }
+
+        \App\Models\JadwalDokter::create([
+            'dokter_id' => $user->id,
+            'poli_id' => $request->poli_id,
+            'hari' => $request->hari,
+            'jam_mulai' => $request->jam_mulai,
+            'jam_selesai' => $request->jam_selesai,
+            'kuota' => $request->kuota ?? 20,
+            'is_active' => true,
+        ]);
+
+        return back()->with('success', 'Jadwal praktik berhasil ditambahkan.');
+    }
+
+    public function deleteSchedule($id)
+    {
+        $user = Auth::user();
+        
+        $schedule = \App\Models\JadwalDokter::where('dokter_id', $user->id)->findOrFail($id);
+        $schedule->delete();
+
+        return back()->with('success', 'Jadwal praktik berhasil dihapus.');
+    }
+
+    public function toggleSchedule($id)
+    {
+        $user = Auth::user();
+        
+        $schedule = \App\Models\JadwalDokter::where('dokter_id', $user->id)->findOrFail($id);
+        $schedule->update(['is_active' => !$schedule->is_active]);
+
+        return back()->with('success', 'Status jadwal berhasil diubah.');
     }
 }

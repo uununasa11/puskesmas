@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+﻿@extends('layouts.admin')
 
 @section('title', 'Pengaturan Lokasi')
 
@@ -52,7 +52,7 @@
             </div>
 
             <button type="submit"
-                class="bg-[#d81b60] text-white px-8 py-3.5 rounded-full font-bold text-sm hover:bg-[#c2185b] transition shadow-lg shadow-pink-500/30">
+                class="bg-[#16a34a] text-white px-8 py-3.5 rounded-full font-bold text-sm hover:bg-[#15803d] transition shadow-lg shadow-green-500/30">
                 Simpan Pengaturan
             </button>
         </form>
@@ -89,7 +89,7 @@
             if (layer instanceof L.Circle) map.removeLayer(layer);
         });
         const r = parseInt(radiusInput.value) || 200;
-        L.circle([lat, lng], { radius: r, color: '#d81b60', fillOpacity: 0.1 }).addTo(map);
+        L.circle([lat, lng], { radius: r, color: '#16a34a', fillOpacity: 0.1 }).addTo(map);
     }
 
     function setPosition(newLat, newLng) {

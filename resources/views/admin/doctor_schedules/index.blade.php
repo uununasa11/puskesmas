@@ -1,16 +1,16 @@
-@extends('layouts.admin')
+﻿@extends('layouts.admin')
 
 @section('title', 'Jadwal Dokter')
 @section('page-title', 'Jadwal Dokter')
 
 @section('content')
-<div class="bg-white rounded-2xl p-6 shadow-sm border border-pink-50">
+<div class="bg-white rounded-2xl p-6 shadow-sm border border-green-50">
     <div class="flex items-center justify-between mb-6">
         <div>
             <h2 class="text-xl font-black text-gray-900">Kelola Jadwal</h2>
             <p class="text-xs font-medium text-gray-500">Ubah, tambah, atau hapus jam kerja dokter</p>
         </div>
-        <button class="bg-[#f06292] text-white px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1 hover:bg-[#d81b60] transition shadow-sm">
+        <button class="bg-[#16a34a] text-white px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1 hover:bg-[#16a34a] transition shadow-sm">
             <span class="material-symbols-outlined text-sm">add_circle</span> Tambah Jadwal
         </button>
     </div>

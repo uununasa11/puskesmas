@@ -1,11 +1,11 @@
-@extends('layouts.admin')
+﻿@extends('layouts.admin')
 
 @section('title', 'Detail Dokter')
 @section('page-title', 'Detail Dokter')
 
 @section('content')
 <div class="max-w-2xl mx-auto">
-    <div class="bg-white rounded-2xl p-6 shadow-sm border border-pink-50">
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-green-50">
         <div class="mb-6">
             <a href="{{ route('admin.doctors.index') }}" class="text-gray-500 hover:text-gray-700 text-sm flex items-center gap-1">
                 <span class="material-symbols-outlined text-[16px]">arrow_back</span>
@@ -14,7 +14,7 @@
         </div>
         
         <div class="text-center mb-6">
-            <div class="w-24 h-24 rounded-full bg-pink-100 flex items-center justify-center text-[#d81b60] font-black text-2xl mx-auto mb-3 border-2 border-white shadow-sm overflow-hidden">
+            <div class="w-24 h-24 rounded-full bg-green-100 flex items-center justify-center text-[#16a34a] font-black text-2xl mx-auto mb-3 border-2 border-white shadow-sm overflow-hidden">
                 @if($doctor->photo)
                     <img src="{{ asset('storage/' . $doctor->photo) }}" class="w-full h-full object-cover">
                 @else
@@ -60,7 +60,7 @@
                 <div class="flex">
                     <div class="w-32 text-xs font-bold text-gray-500">Role</div>
                     <div class="flex-1">
-                        <span class="inline-block px-2 py-1 bg-pink-100 text-[#d81b60] rounded-lg text-xs font-bold">
+                        <span class="inline-block px-2 py-1 bg-green-100 text-[#16a34a] rounded-lg text-xs font-bold">
                             Dokter
                         </span>
                     </div>

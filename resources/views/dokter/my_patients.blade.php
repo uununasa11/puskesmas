@@ -8,13 +8,13 @@
     {{-- Stats Row --}}
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {{-- Total Patients Month --}}
-        <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-50 flex items-center gap-5 border-2 hover:border-[#fce4ec] transition">
-            <div class="w-14 h-14 rounded-[1.2rem] bg-[#fce4ec] text-[#d81b60] flex items-center justify-center shrink-0 shadow-inner">
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-50 flex items-center gap-5 border-2 hover:border-[#dcfce7] transition">
+            <div class="w-14 h-14 rounded-[1.2rem] bg-[#dcfce7] text-[#16a34a] flex items-center justify-center shrink-0 shadow-inner">
                  <span class="material-symbols-outlined text-3xl">groups</span>
             </div>
             <div>
                 <p class="text-[12px] font-bold text-gray-500 mb-0.5">Total Pasien (Bulan Ini)</p>
-                <div class="text-3xl font-black text-[#d81b60] leading-none">{{ number_format($totalPatientsMonth) }}</div>
+                <div class="text-3xl font-black text-[#16a34a] leading-none">{{ number_format($totalPatientsMonth) }}</div>
             </div>
         </div>
 
@@ -43,20 +43,38 @@
 
     {{-- Active Consultation Dashboard --}}
     @if($currentPatient)
-    <div class="bg-gradient-to-r from-pink-50 to-white rounded-[2rem] border border-[#fce4ec] p-8 shadow-sm mb-6">
+    <div class="bg-gradient-to-r from-green-50 to-white rounded-[2rem] border border-[#dcfce7] p-8 shadow-sm mb-6">
         <div class="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-8">
             <div>
-                <h2 class="text-2xl font-black text-[#1b4353]">Anda sedang memeriksa...</h2>
-                <p class="text-sm font-bold text-gray-500 mt-1">Sesi dimulai: {{ $currentPatient->dipanggil_at ? $currentPatient->dipanggil_at->format('H:i') : 'Sekarang' }}</p>
+                <h2 class="text-2xl font-black text-[#1b4353]">
+                    @if($currentPatient->status === 'siap_pemeriksaan')
+                        Pasien Menunggu Diperiksa
+                    @else
+                        Anda sedang memeriksa...
+                    @endif
+                </h2>
+                <p class="text-sm font-bold text-gray-500 mt-1">
+                    @if($currentPatient->status === 'siap_pemeriksaan')
+                        Klik "Mulai Periksa" untuk memulai pemeriksaan
+                    @else
+                        Sesi dimulai: {{ $currentPatient->dipanggil_at ? $currentPatient->dipanggil_at->format('H:i') : 'Sekarang' }}
+                    @endif
+                </p>
             </div>
             <div class="flex gap-3">
-                <button class="px-6 py-3 rounded-full font-bold text-sm bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300 transition">Simpan Draft</button>
-                <form action="{{ route('dokter.finish-current') }}" method="POST" class="m-0" id="finishConsultationForm">
-                    @csrf
-                    <button type="submit" class="px-6 py-3 rounded-full font-bold text-sm bg-[#d81b60] text-white hover:bg-[#c2185b] shadow-md transition flex items-center gap-2">
-                        <span class="material-symbols-outlined text-sm">done_all</span> Selesaikan Sesi
+                @if($currentPatient->status === 'siap_pemeriksaan')
+                    <button onclick="startExamining()" class="px-6 py-3 rounded-full font-bold text-sm bg-[#16a34a] text-white hover:bg-[#15803d] shadow-md transition flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">medical_services</span> Mulai Periksa
                     </button>
-                </form>
+                @else
+                    <button class="px-6 py-3 rounded-full font-bold text-sm bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300 transition">Simpan Draft</button>
+                    <form action="{{ route('dokter.finish-current') }}" method="POST" class="m-0" id="finishConsultationForm">
+                        @csrf
+                        <button type="submit" class="px-6 py-3 rounded-full font-bold text-sm bg-[#16a34a] text-white hover:bg-[#15803d] shadow-md transition flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">done_all</span> Selesaikan Sesi
+                        </button>
+                    </form>
+                @endif
             </div>
         </div>
 
@@ -65,20 +83,26 @@
             <div class="lg:col-span-4 flex flex-col gap-6">
                 {{-- Profile Card --}}
                 <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 flex flex-col items-center text-center relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-pink-50 rounded-bl-full -z-0"></div>
-                    <div class="w-24 h-24 rounded-full bg-gray-200 border-4 border-white shadow-md relative z-10 mb-4 overflow-hidden flex items-center justify-center text-[#d81b60] font-black text-3xl">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-green-50 rounded-bl-full -z-0"></div>
+                    <div class="w-24 h-24 rounded-full bg-gray-200 border-4 border-white shadow-md relative z-10 mb-4 overflow-hidden flex items-center justify-center text-[#16a34a] font-black text-3xl">
                         {{ substr($currentPatient->pasien->name ?? 'A', 0, 1) }}
                         <div class="absolute bottom-1 right-1 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></div>
                     </div>
                     <h3 class="text-xl font-black text-gray-900 z-10">{{ $currentPatient->pasien->name ?? 'Nama Pasien' }}</h3>
                     <p class="text-[11px] font-bold text-gray-400 mt-1 uppercase tracking-widest z-10">
                         ID: #{{ 90000 + ($currentPatient->pasien_id ?? 1) }} &bull; 
-                        {{ \Carbon\Carbon::parse($currentPatient->pasien->birth_date ?? '1990-01-01')->age }} Tahun
+                        {{ $currentPatient->pasien->birth_date ? \Carbon\Carbon::parse($currentPatient->pasien->birth_date)->age . ' Tahun' : '-' }}
                     </p>
                     
                     <div class="flex gap-2 mt-4 z-10">
-                        <span class="px-3 py-1 bg-pink-100 text-[#d81b60] rounded-full text-[10px] font-black uppercase tracking-wider">BPJS Aktif</span>
-                        <span class="px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-[10px] font-black uppercase tracking-wider">Gol. Darah: O</span>
+                        @if(($currentPatient->kategori ?? 'umum') === 'bpjs')
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-[10px] font-black uppercase tracking-wider">BPJS Aktif</span>
+                        @else
+                            <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-[10px] font-black uppercase tracking-wider">Pasien Umum</span>
+                        @endif
+                        @if($currentPatient->pasien->golongan_darah)
+                            <span class="px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-[10px] font-black uppercase tracking-wider">Gol. Darah: {{ $currentPatient->pasien->golongan_darah }}</span>
+                        @endif
                     </div>
 
                     <div class="w-full mt-6 bg-gray-50 rounded-xl p-4 text-left border border-gray-100 h-full">
@@ -91,12 +115,12 @@
                 <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 h-full flex flex-col">
                     <div class="flex justify-between items-center mb-4">
                         <h4 class="text-sm font-black text-gray-900">Riwayat Medis</h4>
-                        <a href="#" class="text-[11px] font-bold text-[#d81b60] hover:underline">Lihat Semua</a>
+                        <a href="{{ route('dokter.history') }}" class="text-[11px] font-bold text-[#16a34a] hover:underline">Lihat Semua</a>
                     </div>
                     <div class="flex-1 overflow-y-auto pr-2 custom-scrollbar space-y-4">
                         @forelse($riwayatMedis as $rm)
                         <div class="relative pl-4 border-l-2 border-gray-100">
-                            <span class="absolute -left-[5px] top-1 w-2 h-2 rounded-full bg-[#d81b60]"></span>
+                            <span class="absolute -left-[5px] top-1 w-2 h-2 rounded-full bg-[#16a34a]"></span>
                             <p class="text-[10px] font-black tracking-wider text-gray-400 uppercase">{{ $rm->tanggal->format('d M Y') }}</p>
                             <p class="text-xs font-bold text-gray-800 mt-0.5">{{ $rm->diagnosa ?? 'Pemeriksaan Umum' }}</p>
                             <p class="text-[11px] text-gray-500 mt-0.5" title="{{ $rm->catatan }}">{{ Str::limit($rm->catatan, 50) }}</p>
@@ -116,7 +140,7 @@
             {{-- Right Area: Medical Inputs --}}
             <div class="lg:col-span-8 flex flex-col gap-6">
                 {{-- Vitals Input --}}
-                <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 relative overflow-hidden group hover:border-pink-200 transition">
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 relative overflow-hidden group hover:border-green-200 transition">
                     <div class="flex items-center gap-3 mb-4">
                         <div class="w-8 h-8 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center shrink-0">
                              <span class="material-symbols-outlined text-[18px]">monitor_heart</span>
@@ -124,18 +148,18 @@
                         <h4 class="text-sm font-black text-gray-900">Tanda Vital & Pemeriksaan Fisik</h4>
                     </div>
                     
-                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                         <div>
-                            <label class="text-[10px] font-black tracking-widest text-[#00897b] uppercase mb-1.5 block">Tinggi (cm)</label>
-                            <input type="number" form="finishConsultationForm" name="tinggi_badan" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#d81b60]/20 focus:border-[#d81b60]" placeholder="170" value="{{ $lastTinggi ?? '' }}">
+                            <label class="text-[10px] font-black tracking-widest text-[#16a34a] uppercase mb-1.5 block">Tinggi (cm)</label>
+                            <input type="number" form="finishConsultationForm" name="tinggi_badan" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-200 focus:border-green-400" placeholder="170" value="{{ $lastTinggi ?? '' }}">
                         </div>
                         <div>
-                            <label class="text-[10px] font-black tracking-widest text-[#00897b] uppercase mb-1.5 block">Berat (kg)</label>
-                            <input type="number" form="finishConsultationForm" name="berat_badan" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#d81b60]/20 focus:border-[#d81b60]" placeholder="65" value="{{ $lastBerat ?? '' }}">
+                            <label class="text-[10px] font-black tracking-widest text-[#16a34a] uppercase mb-1.5 block">Berat (kg)</label>
+                            <input type="number" form="finishConsultationForm" name="berat_badan" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-200 focus:border-green-400" placeholder="65" value="{{ $lastBerat ?? '' }}">
                         </div>
                         <div>
-                            <label class="text-[10px] font-black tracking-widest text-[#00897b] uppercase mb-1.5 block">Tensi (mmHg)</label>
-                            <input type="text" form="finishConsultationForm" name="tekanan_darah" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#d81b60]/20 focus:border-[#d81b60]" placeholder="120/80">
+                            <label class="text-[10px] font-black tracking-widest text-[#16a34a] uppercase mb-1.5 block">Tensi (mmHg)</label>
+                            <input type="text" form="finishConsultationForm" name="tekanan_darah" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-200 focus:border-green-400" placeholder="120/80">
                         </div>
                         <div>
                             <label class="text-[10px] font-black tracking-widest text-[#e53935] uppercase mb-1.5 block">Detak Jantung</label>
@@ -152,8 +176,15 @@
                             </div>
                         </div>
                         <div>
-                            <label class="text-[10px] font-black tracking-widest text-[#00897b] uppercase mb-1.5 block">Gula Darah</label>
-                            <input type="number" form="finishConsultationForm" name="kadar_gula" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#d81b60]/20 focus:border-[#d81b60]" placeholder="90">
+                            <label class="text-[10px] font-black tracking-widest text-[#16a34a] uppercase mb-1.5 block">Gula Darah</label>
+                            <input type="number" form="finishConsultationForm" name="kadar_gula" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-200 focus:border-green-400" placeholder="90">
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-black tracking-widest text-purple-600 uppercase mb-1.5 block">Saturasi Oksigen</label>
+                            <div class="relative">
+                                <input type="number" step="0.1" min="0" max="100" form="finishConsultationForm" name="saturasi_oksigen" class="w-full bg-purple-50 border border-purple-100 rounded-xl px-4 py-2.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-purple-400" placeholder="98">
+                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[9px] font-black text-purple-400">%</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -161,17 +192,17 @@
                 {{-- Consultation Notes & Digital Prescription Wrapper --}}
                 <div class="grid grid-cols-1 gap-6 flex-1">
                     {{-- Consultation Notes --}}
-                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 flex flex-col hover:border-pink-200 transition">
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 flex flex-col hover:border-green-200 transition">
                         <div class="flex items-center gap-3 mb-4">
-                            <div class="w-8 h-8 rounded-full bg-[#fce4ec] text-[#d81b60] flex items-center justify-center shrink-0">
+                            <div class="w-8 h-8 rounded-full bg-green-100 text-[#16a34a] flex items-center justify-center shrink-0">
                                  <span class="material-symbols-outlined text-[18px]">edit_note</span>
                             </div>
                             <h4 class="text-sm font-black text-gray-900">Catatan Pemeriksaan</h4>
                         </div>
                         
                         <div class="mb-4">
-                            <label class="text-[10px] font-black tracking-widest text-[#00897b] uppercase mb-1.5 block">Diagnosis Utama</label>
-                            <input type="text" form="finishConsultationForm" name="diagnosa" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#d81b60]/20 focus:border-[#d81b60] transition" placeholder="Mulai ketik diagnosis utama (wajib)...">
+                            <label class="text-[10px] font-black tracking-widest text-[#16a34a] uppercase mb-1.5 block">Diagnosis Utama</label>
+                            <input type="text" form="finishConsultationForm" name="diagnosa" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-200 focus:border-green-400 transition" placeholder="Mulai ketik diagnosis utama (wajib)...">
                         </div>
 
                         <div class="flex-1 flex flex-col">
@@ -182,7 +213,7 @@
                                     <span class="material-symbols-outlined text-[14px] cursor-pointer hover:text-gray-800">format_list_bulleted</span>
                                 </div>
                             </div>
-                            <textarea form="finishConsultationForm" name="catatan" class="w-full h-24 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm font-medium text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#d81b60]/20 focus:border-[#d81b60] resize-none transition" placeholder="Dokumentasikan gejala, tindakan, keluhan tambahan pasien..."></textarea>
+                            <textarea form="finishConsultationForm" name="catatan" class="w-full h-24 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm font-medium text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#16a34a]/20 focus:border-[#16a34a] resize-none transition" placeholder="Dokumentasikan gejala, tindakan, keluhan tambahan pasien..."></textarea>
                         </div>
                     </div>
 
@@ -244,13 +275,13 @@
     <div class="flex flex-col lg:flex-row gap-6 mt-2 h-[750px]">
         
         {{-- Left Column: Calendar List --}}
-        <div class="w-full lg:w-[320px] shrink-0 flex flex-col bg-white rounded-[2.5rem] shadow-sm border border-pink-50/50 p-6">
+        <div class="w-full lg:w-[320px] shrink-0 flex flex-col bg-white rounded-[2.5rem] shadow-sm border border-green-50/50 p-6">
             
             <div class="flex justify-between items-center mb-6 px-2">
                 <h3 class="text-[15px] font-black text-gray-900">{{ today()->format('F Y') }}</h3>
                 <div class="flex gap-2">
-                    <button class="text-gray-400 hover:text-[#d81b60]"><span class="material-symbols-outlined text-lg">chevron_left</span></button>
-                    <button class="text-gray-400 hover:text-[#d81b60]"><span class="material-symbols-outlined text-lg">chevron_right</span></button>
+                    <button class="text-gray-400 hover:text-[#16a34a]"><span class="material-symbols-outlined text-lg">chevron_left</span></button>
+                    <button class="text-gray-400 hover:text-[#16a34a]"><span class="material-symbols-outlined text-lg">chevron_right</span></button>
                 </div>
             </div>
 
@@ -266,7 +297,7 @@
                     <a href="{{ route('dokter.my-patients', ['date' => $date->format('Y-m-d')]) }}" class="block">
                         @if($isSelected)
                         {{-- Active Item --}}
-                        <div class="bg-gradient-to-br from-[#ac4471] to-[#802a50] rounded-2xl p-5 text-white shadow-lg shadow-[#ac4471]/30 cursor-pointer flex justify-between items-center relative overflow-hidden transition transform hover:scale-[1.02]">
+                        <div class="bg-gradient-to-br from-[#16a34a] to-[#15803d] rounded-2xl p-5 text-white shadow-lg shadow-[#16a34a]/30 cursor-pointer flex justify-between items-center relative overflow-hidden transition transform hover:scale-[1.02]">
                             <div class="z-10 relative">
                                 <p class="text-[10px] font-bold tracking-widest uppercase mb-1 opacity-80">
                                     {{ $date->isToday() ? 'HARI INI' : ($date->isYesterday() ? 'KEMARIN' : $date->format('l')) }}
@@ -281,7 +312,7 @@
                         </div>
                         @else
                         {{-- Inactive Days --}}
-                        <div class="bg-pink-50/30 rounded-2xl p-5 text-gray-600 hover:bg-pink-50 cursor-pointer flex justify-between items-center border border-transparent hover:border-pink-100 transition">
+                        <div class="bg-green-50/30 rounded-2xl p-5 text-gray-600 hover:bg-green-50 cursor-pointer flex justify-between items-center border border-transparent hover:border-green-100 transition">
                             <div>
                                 <p class="text-[10px] font-bold tracking-widest uppercase mb-1 text-gray-400">
                                     {{ $date->isToday() ? 'HARI INI' : ($date->isYesterday() ? 'KEMARIN' : $date->format('l')) }}
@@ -289,7 +320,7 @@
                                 <p class="text-lg font-black text-gray-800">{{ $date->format('M d') }}</p>
                             </div>
                             <div class="text-right">
-                                <p class="text-2xl font-black text-[#d81b60]">{{ $count }}</p>
+                                <p class="text-2xl font-black text-[#16a34a]">{{ $count }}</p>
                                 <p class="text-[9px] uppercase tracking-widest font-bold text-gray-400">PASIEN</p>
                             </div>
                         </div>
@@ -300,7 +331,7 @@
 
             <div class="relative mt-4">
                 <input type="date" id="fullCalendarInput" class="absolute inset-0 opacity-0 cursor-pointer pointer-events-none" onchange="window.location.href='{{ route('dokter.my-patients') }}?date=' + this.value">
-                <button type="button" onclick="document.getElementById('fullCalendarInput').showPicker ? document.getElementById('fullCalendarInput').showPicker() : document.getElementById('fullCalendarInput').focus()" class="w-full bg-white border-2 border-dashed border-pink-200 text-[#d81b60] py-3.5 rounded-full font-black text-[13px] hover:bg-pink-50 transition flex items-center justify-center gap-2">
+                <button type="button" onclick="document.getElementById('fullCalendarInput').showPicker ? document.getElementById('fullCalendarInput').showPicker() : document.getElementById('fullCalendarInput').focus()" class="w-full bg-white border-2 border-dashed border-green-200 text-[#16a34a] py-3.5 rounded-full font-black text-[13px] hover:bg-green-50 transition flex items-center justify-center gap-2">
                     <span class="material-symbols-outlined text-[18px]">calendar_month</span> Lihat Kalender Lengkap
                 </button>
             </div>
@@ -339,7 +370,7 @@
                         <tr class="group border-b border-gray-50 hover:bg-gray-50/50 transition cursor-pointer" onclick="document.getElementById('detail-{{ $visit->id }}').classList.toggle('hidden')">
                             <td class="py-5 px-8">
                                 <div class="flex items-center gap-4">
-                                    <div class="w-10 h-10 rounded-full bg-pink-100 text-[#d81b60] flex items-center justify-center font-black text-sm shrink-0">
+                                    <div class="w-10 h-10 rounded-full bg-green-100 text-[#16a34a] flex items-center justify-center font-black text-sm shrink-0">
                                         {{ substr($visit->pasien->name ?? 'U', 0, 2) }}
                                     </div>
                                     <div>
@@ -364,7 +395,7 @@
                                         {{ explode(" - ", explode("\n", $visit->resep->obat)[0])[0] ?? 'Obat' }}
                                     </span>
                                     @endif
-                                    <button class="text-[10px] bg-white border border-gray-200 text-gray-500 rounded-full px-3 py-1.5 font-bold hover:bg-gray-50 hover:text-[#d81b60] hover:border-pink-200 transition flex items-center gap-1 shadow-sm mt-1">
+                                    <button class="text-[10px] bg-white border border-gray-200 text-gray-500 rounded-full px-3 py-1.5 font-bold hover:bg-gray-50 hover:text-[#16a34a] hover:border-green-200 transition flex items-center gap-1 shadow-sm mt-1">
                                         Lihat Detail <span class="material-symbols-outlined text-[14px]">expand_more</span>
                                     </button>
                                 </div>
@@ -376,8 +407,8 @@
                                     <div class="space-y-4">
                                         <div>
                                             <div class="flex items-center gap-2 mb-2">
-                                                <span class="material-symbols-outlined text-[#d81b60] text-[16px]">medical_information</span>
-                                                <h5 class="text-[10px] font-black tracking-widest text-[#d81b60] uppercase">Keluhan Utama</h5>
+                                                <span class="material-symbols-outlined text-[#16a34a] text-[16px]">medical_information</span>
+                                                <h5 class="text-[10px] font-black tracking-widest text-[#16a34a] uppercase">Keluhan Utama</h5>
                                             </div>
                                             <p class="text-[13px] font-medium text-gray-600 italic leading-relaxed">"{{ $visit->keluhan ?: 'Pasien tidak menulis keluhan spesifik saat pendaftaran.' }}"</p>
                                         </div>
@@ -434,21 +465,21 @@
                     @if ($visits->onFirstPage())
                         <button disabled class="w-8 h-8 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-300"><span class="material-symbols-outlined text-[16px]">chevron_left</span></button>
                     @else
-                        <a href="{{ $visits->previousPageUrl() }}" class="w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:border-[#d81b60] hover:text-[#d81b60] transition"><span class="material-symbols-outlined text-[16px]">chevron_left</span></a>
+                        <a href="{{ $visits->previousPageUrl() }}" class="w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:border-[#16a34a] hover:text-[#16a34a] transition"><span class="material-symbols-outlined text-[16px]">chevron_left</span></a>
                     @endif
 
                     {{-- Pagination Elements --}}
                     @foreach ($visits->getUrlRange(max(1, $visits->currentPage() - 1), min($visits->lastPage(), $visits->currentPage() + 1)) as $page => $url)
                         @if ($page == $visits->currentPage())
-                            <button class="w-8 h-8 rounded-full bg-[#d81b60] border border-[#d81b60] text-white flex items-center justify-center transition">{{ $page }}</button>
+                            <button class="w-8 h-8 rounded-full bg-[#16a34a] border border-[#16a34a] text-white flex items-center justify-center transition">{{ $page }}</button>
                         @else
-                            <a href="{{ $url }}" class="w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:border-[#d81b60] hover:text-[#d81b60] transition text-gray-600">{{ $page }}</a>
+                            <a href="{{ $url }}" class="w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:border-[#16a34a] hover:text-[#16a34a] transition text-gray-600">{{ $page }}</a>
                         @endif
                     @endforeach
 
                     {{-- Next Page Link --}}
                     @if ($visits->hasMorePages())
-                        <a href="{{ $visits->nextPageUrl() }}" class="w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:border-[#d81b60] hover:text-[#d81b60] transition"><span class="material-symbols-outlined text-[16px]">chevron_right</span></a>
+                        <a href="{{ $visits->nextPageUrl() }}" class="w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:border-[#16a34a] hover:text-[#16a34a] transition"><span class="material-symbols-outlined text-[16px]">chevron_right</span></a>
                     @else
                         <button disabled class="w-8 h-8 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-300"><span class="material-symbols-outlined text-[16px]">chevron_right</span></button>
                     @endif
@@ -461,6 +492,43 @@
 
 @push('scripts')
 <script>
+    function startExamining() {
+        Swal.fire({
+            title: 'Konfirmasi Pemeriksaan',
+            text: 'Mulai memeriksa pasien ini sekarang?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#16a34a',
+            cancelButtonColor: '#64748b',
+            confirmButtonText: 'Ya, Mulai Periksa',
+            cancelButtonText: 'Batal',
+            customClass: { popup: 'rounded-3xl', confirmButton: 'rounded-full px-6 py-2.5 font-bold', cancelButton: 'rounded-full px-6 py-2.5 font-bold' }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                document.querySelectorAll('button').forEach(b => b.disabled = true);
+                fetch('{{ route("dokter.start-examining") }}', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        location.reload();
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Gagal',
+                            text: data.error || 'Gagal memulai pemeriksaan',
+                            confirmButtonColor: '#16a34a',
+                            customClass: { popup: 'rounded-3xl', confirmButton: 'rounded-full px-6 py-2.5 font-bold' }
+                        }).then(() => location.reload());
+                    }
+                })
+                .catch(() => location.reload());
+            }
+        });
+    }
+
     document.addEventListener('DOMContentLoaded', function() {
         const btnAddMedicine = document.getElementById('btnAddMedicine');
         const prescriptionList = document.getElementById('prescriptionList');

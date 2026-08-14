@@ -4,81 +4,55 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>@yield('title', 'Auth') | puskesmas jagapura</title>
+    <title>@yield('title', 'Auth') | Puskesmas Jagapura</title>
     <link rel="icon" type="image/png" href="{{ asset('assets/logo.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('assets/logo.png') }}">
     <link rel="stylesheet" href="{{ asset('vendor/fontawesome/css/all.min.css') }}">
+    
+    <!-- Tailwind CSS + Google Fonts (Plus Jakarta Sans) + Material Symbols -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-        rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
     <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
                 extend: {
                     colors: {
-                        "error": "#e53e3e",
-                        "outline": "#907898",
-                        "outline-variant": "#dcc8e0",
-                        "inverse-primary": "#f0a0cc",
-                        "on-secondary-fixed-variant": "#4a3068",
-                        "on-primary": "#ffffff",
-                        "secondary-fixed": "#eedcff",
-                        "surface-container-highest": "#ece2ec",
-                        "on-tertiary-container": "#00334d",
-                        "on-surface": "#2e1a28",
-                        "on-secondary": "#ffffff",
-                        "surface": "#fef7ff",
-                        "primary": "#e040a0",
-                        "on-error-container": "#9b1c1c",
-                        "on-tertiary-fixed-variant": "#005580",
-                        "tertiary": "#0096cc",
-                        "tertiary-container": "#40c0ee",
-                        "background": "#fef7ff",
-                        "primary-fixed": "#ffd6ee",
-                        "surface-dim": "#e0d6e0",
-                        "on-primary-fixed-variant": "#a02070",
-                        "on-background": "#2e1a28",
-                        "surface-container-high": "#f2e8f2",
-                        "on-error": "#ffffff",
-                        "primary-fixed-dim": "#f0a0cc",
-                        "on-secondary-container": "#2e2040",
-                        "inverse-surface": "#2e1a28",
-                        "error-container": "#ffe8e8",
-                        "secondary-container": "#eedcff",
-                        "on-surface-variant": "#604868",
-                        "secondary-fixed-dim": "#c8a8e8",
-                        "on-tertiary": "#ffffff",
-                        "surface-tint": "#e040a0",
+                        "primary": "#16a34a",
+                        "dark-teal": "#15803d",
+                        "secondary": "#496368",
+                        "background": "#f9f9ff",
+                        "surface": "#ffffff",
+                        "surface-container": "#e7eefe",
+                        "surface-container-low": "#f0f3ff",
                         "surface-container-lowest": "#ffffff",
-                        "inverse-on-surface": "#fef7ff",
-                        "tertiary-fixed-dim": "#80d0f0",
-                        "surface-variant": "#f2e8f2",
-                        "on-tertiary-fixed": "#001a33",
-                        "on-primary-container": "#2e1a28",
-                        "on-primary-fixed": "#3d0028",
-                        "tertiary-fixed": "#c8eaff",
-                        "surface-container": "#f8eef8",
-                        "on-secondary-fixed": "#1a1030",
-                        "secondary": "#7c52aa",
-                        "surface-bright": "#fef7ff",
-                        "surface-container-low": "#fbf2fb",
-                        "primary-container": "#f080c0"
+                        "on-background": "#151c27",
+                        "on-surface": "#151c27",
+                        "on-surface-variant": "#3c4948",
+                        "on-primary": "#ffffff",
+                        "outline": "#6c7a78",
+                        "outline-variant": "#bbc9c7",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6"
                     },
                     fontFamily: {
-                        "headline": ["DM Sans"],
-                        "body": ["DM Sans"],
-                        "label": ["DM Sans"]
+                        "body": ["Plus Jakarta Sans", "sans-serif"],
+                        "headline": ["Plus Jakarta Sans", "sans-serif"],
+                        "label": ["Plus Jakarta Sans", "sans-serif"]
                     },
                     borderRadius: {
-                        "DEFAULT": "1rem",
-                        "lg": "2rem",
-                        "xl": "3rem",
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
                         "full": "9999px"
-                    },
-                },
-            },
+                    }
+                }
+            }
         }
     </script>
     <style>
@@ -91,63 +65,56 @@
         }
 
         body {
-            font-family: 'DM Sans', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f9f9ff;
+            color: #151c27;
+        }
+
+        .soft-shadow {
+            box-shadow: 0px 8px 30px rgba(22, 163, 74, 0.12);
         }
     </style>
     @stack('styles')
 </head>
 
-<body class="bg-background text-on-background min-h-screen flex items-center justify-center p-0 m-0 overflow-x-hidden">
+<body class="bg-background text-on-background min-h-screen flex items-center justify-center p-0 m-0 overflow-x-hidden antialiased font-body">
     <main class="flex min-h-screen w-full flex-col lg:flex-row">
-        <!-- Left Section: Branding & Message -->
-        <section
-            class="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-primary to-secondary relative items-center justify-center p-12 overflow-hidden">
-            <!-- Decorative Elements -->
-            <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
-            <div class="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-tertiary/20 rounded-full blur-3xl"></div>
-
-            <div class="relative z-10 text-center flex flex-col items-center">
-                <!-- Product Identity from JSON -->
-                <a href="{{ url('/') }}"
-                    class="mb-8 p-6 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 shadow-2xl hover:scale-105 transition-transform duration-300 block decoration-transparent">
-                    <img src="{{ asset('assets/logo.png') }}" alt="Logo Puskesmas Jagapura"
-                        class="w-24 h-24 object-contain rounded-full bg-white shadow-lg mx-auto mb-4">
-                    <h1 class="text-4xl lg:text-6xl font-black text-white tracking-tighter mb-2">puskesmas jagapura</h1>
-                    <p class="text-white/80 text-xl font-medium tracking-wide">Portal Pasien</p>
+        <!-- Left Section: Solid Branding Sidebar -->
+        <section class="hidden lg:flex lg:w-1/2 bg-primary relative items-center justify-center p-12 overflow-hidden text-on-primary">
+            <div class="relative z-10 text-center flex flex-col items-center max-w-lg">
+                <!-- Logo & Brand Header -->
+                <a href="{{ url('/') }}" class="mb-8 p-6 bg-white/10 rounded-3xl border border-white/20 shadow-lg hover:scale-105 transition-transform duration-300 block decoration-transparent">
+                    <img src="{{ asset('assets/logo.png') }}" alt="Logo Puskesmas Jagapura" class="w-20 h-20 object-contain rounded-full bg-white p-1 shadow-md mx-auto mb-3">
+                    <h1 class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-1">Puskesmas Jagapura</h1>
+                    <p class="text-white/90 text-sm font-semibold tracking-wider uppercase">Portal Layanan Kesehatan Digital</p>
                 </a>
 
-                <div
-                    class="relative w-full max-w-md aspect-square mb-8 rounded-xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.2)]">
-                    <img alt="Modern Medical Facility" class="object-cover w-full h-full"
-                        src="{{ asset('assets/images/medical-facility.jpg') }}" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                <div class="relative w-full max-w-sm aspect-video mb-8 rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20">
+                    <img alt="Modern Medical Facility" class="object-cover w-full h-full" src="{{ asset('assets/images/medical-facility.jpg') }}" />
                 </div>
 
-                <h2 class="text-3xl lg:text-4xl font-black text-white mb-4">Kesehatan Anda, Prioritas Kami.</h2>
-                <p class="text-white/90 text-lg max-w-md font-medium">
-                    Selamat Datang di puskesmas jagapura. Kami menyediakan layanan kesehatan terbaik dengan sentuhan
-                    personal dan teknologi terkini.
+                <h2 class="text-2xl lg:text-3xl font-extrabold text-white mb-3">Kesehatan Anda, Prioritas Kami</h2>
+                <p class="text-white/90 text-sm leading-relaxed font-medium">
+                    Selamat datang di Puskesmas Jagapura. Dapatkan kemudahan pendaftaran antrian online dan layanan kesehatan terpercaya dengan cepat dan efisien.
                 </p>
             </div>
         </section>
 
         <!-- Right Section: Login/Register Forms -->
-        <section class="flex-1 flex items-center justify-center bg-surface p-6 md:p-12 relative">
+        <section class="flex-1 flex items-center justify-center bg-background p-6 md:p-12 relative">
             <div class="w-full max-w-md">
-                <!-- Brand Mobile Header -->
+                <!-- Mobile Logo Header -->
                 <div class="lg:hidden text-center mb-8">
-                    <img src="{{ asset('assets/logo.png') }}" alt="Logo Puskesmas Jagapura"
-                        class="w-20 h-20 object-contain mx-auto mb-3">
-                    <h1 class="text-3xl font-black text-primary tracking-tight">puskesmas jagapura</h1>
-                    <p class="text-secondary font-bold">Kesehatan Anda, Prioritas Kami.</p>
+                    <img src="{{ asset('assets/logo.png') }}" alt="Logo Puskesmas Jagapura" class="w-16 h-16 object-contain mx-auto mb-2 rounded-full">
+                    <h1 class="text-2xl font-extrabold text-primary tracking-tight">Puskesmas Jagapura</h1>
+                    <p class="text-xs font-semibold text-secondary">Pelayanan Sepenuh Hati</p>
                 </div>
 
                 @yield('header')
 
                 @if ($errors->any())
-                    <div
-                        class="mb-5 px-4 py-3 bg-error/10 border border-error/20 rounded-xl text-sm text-error flex items-start gap-2">
-                        <span class="material-symbols-outlined text-base mt-0.5">error</span>
+                    <div class="mb-5 px-4 py-3 bg-red-50 border border-red-200 rounded-2xl text-xs text-red-700 font-medium flex items-start gap-2">
+                        <span class="material-symbols-outlined text-base mt-0.5 text-red-600">error</span>
                         <ul class="list-none space-y-0.5 m-0 p-0 text-left">
                             @foreach ($errors->all() as $error)
                                 <li>{{ $error }}</li>
@@ -157,52 +124,90 @@
                 @endif
 
                 @if (session('status'))
-                    <div
-                        class="mb-5 px-4 py-3 bg-tertiary-fixed/40 border border-tertiary-fixed rounded-xl text-sm text-on-tertiary-container flex items-center gap-2">
-                        <span class="material-symbols-outlined text-base">check_circle</span>
+                    <div class="mb-5 px-4 py-3 bg-teal-50 border border-teal-200 rounded-2xl text-xs text-teal-800 font-medium flex items-center gap-2">
+                        <span class="material-symbols-outlined text-base text-primary">check_circle</span>
                         {{ session('status') }}
                     </div>
                 @endif
 
                 @if (session('success'))
-                    <div
-                        class="mb-5 px-4 py-3 bg-tertiary-fixed/40 border border-tertiary-fixed rounded-xl text-sm text-on-tertiary-container flex items-center gap-2">
-                        <span class="material-symbols-outlined text-base">check_circle</span>
+                    <div class="mb-5 px-4 py-3 bg-teal-50 border border-teal-200 rounded-2xl text-xs text-teal-800 font-medium flex items-center gap-2">
+                        <span class="material-symbols-outlined text-base text-primary">check_circle</span>
                         {{ session('success') }}
                     </div>
                 @endif
 
-                <!-- Tabbed Form Container -->
-                <div class="bg-white rounded-xl shadow-[0_8px_30px_rgba(224,64,160,0.1)] overflow-hidden">
-
+                <!-- Solid Form Card Container -->
+                <div class="bg-surface rounded-3xl soft-shadow border border-gray-100 overflow-hidden">
                     @hasSection('tabs')
                         @yield('tabs')
                     @endif
 
-                    <!-- Form Content -->
-                    <div class="p-8">
+                    <div class="p-6 sm:p-8">
                         @yield('content')
                     </div>
                 </div>
 
                 <!-- Footer Links -->
-                <div class="mt-8 flex flex-col items-center gap-4 text-center">
+                <div class="mt-8 flex flex-col items-center gap-3 text-center">
                     @yield('footer_text')
 
-                    <div class="flex gap-4 text-xs font-bold text-secondary">
-                        <a class="hover:text-primary transition-colors" href="#">Kebijakan Privasi</a>
-                        <span class="text-outline-variant">•</span>
-                        <a class="hover:text-primary transition-colors" href="#">Ketentuan Layanan</a>
-                        <span class="text-outline-variant">•</span>
-                        <a class="hover:text-primary transition-colors" href="#">Hubungi Dukungan</a>
+                    <div class="flex gap-4 text-xs font-semibold text-secondary pt-2">
+                        <a class="hover:text-primary transition-colors" href="{{ route('home') }}">Beranda</a>
+                        <span class="text-gray-300">•</span>
+                        <a class="hover:text-primary transition-colors" href="{{ route('spesialis') }}">Poliklinik</a>
+                        <span class="text-gray-300">•</span>
+                        <a class="hover:text-primary transition-colors" href="{{ route('kontak') }}">Hubungi Kami</a>
                     </div>
-                    <p class="text-xs text-outline-variant font-medium mt-2">© {{ date('Y') }} puskesmas jagapura.
-                        Hak cipta dilindungi.</p>
+                    <p class="text-[11px] text-gray-400 font-medium mt-1">© {{ date('Y') }} Puskesmas Jagapura. All rights reserved.</p>
                 </div>
             </div>
         </section>
-    </main>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            @if(session('popup_success') || session('success'))
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Berhasil!',
+                    text: "{{ session('popup_success') ?? session('success') }}",
+                    confirmButtonColor: '#16a34a',
+                    customClass: { popup: 'rounded-3xl', confirmButton: 'rounded-full px-6 py-2.5 font-bold' }
+                });
+            @endif
 
+            @if(session('popup_error') || session('error'))
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Perhatian',
+                    text: "{{ session('popup_error') ?? session('error') }}",
+                    confirmButtonColor: '#16a34a',
+                    customClass: { popup: 'rounded-3xl', confirmButton: 'rounded-full px-6 py-2.5 font-bold' }
+                });
+            @endif
+
+            @if(session('status'))
+                Swal.fire({
+                    icon: 'info',
+                    title: 'Informasi',
+                    text: "{{ session('status') }}",
+                    confirmButtonColor: '#16a34a',
+                    customClass: { popup: 'rounded-3xl', confirmButton: 'rounded-full px-6 py-2.5 font-bold' }
+                });
+            @endif
+
+            @if(isset($errors) && $errors->any())
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Gagal Validasi',
+                    html: '<ul style="text-align: left; margin: 0; padding-left: 1rem;">@foreach($errors->all() as $err)<li>{{ $err }}</li>@endforeach</ul>',
+                    confirmButtonColor: '#16a34a',
+                    customClass: { popup: 'rounded-3xl', confirmButton: 'rounded-full px-6 py-2.5 font-bold' }
+                });
+            @endif
+        });
+    </script>
     @stack('scripts')
 </body>
 

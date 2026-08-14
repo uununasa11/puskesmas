@@ -5,7 +5,7 @@
 
 @section('content')
 <div class="max-w-4xl mx-auto">
-    <div class="bg-white rounded-2xl p-6 shadow-sm border border-pink-50">
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-green-50">
         <div class="mb-6">
             <a href="{{ route('admin.clinics.index') }}" class="text-gray-500 hover:text-gray-700 text-sm flex items-center gap-1">
                 <span class="material-symbols-outlined text-[16px]">arrow_back</span>
@@ -99,7 +99,7 @@
                                         {{ $sisa }}
                                     </span>
                                     <div class="w-16 bg-gray-200 rounded-full h-1.5">
-                                        <div class="bg-pink-500 rounded-full h-1.5" style="width: {{ $persentase }}%"></div>
+                                        <div class="bg-green-500 rounded-full h-1.5" style="width: {{ $persentase }}%"></div>
                                     </div>
                                 </div>
                              </td>
@@ -174,7 +174,7 @@
                        required 
                        min="1" 
                        max="500"
-                       class="w-full border border-gray-200 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-pink-200 focus:border-pink-400 outline-none transition">
+                       class="w-full border border-gray-200 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-green-200 focus:border-green-400 outline-none transition">
             </div>
             
             <input type="hidden" name="tanggal" id="editTanggalInput">

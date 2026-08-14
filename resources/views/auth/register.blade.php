@@ -1,74 +1,69 @@
 @extends('layouts.guest')
 
-@section('title', 'Daftar Akun')
+@section('title', 'Daftar Akun Pasien')
 
 @section('header')
-<div class="mb-8 text-center lg:text-left shadow-none">
-    <h2 class="text-2xl lg:text-3xl font-black text-on-surface tracking-tight mb-2">Buat Akun Baru</h2>
-    <p class="text-on-surface-variant font-medium">Daftarkan diri sebagai pasien dan mulai layanan kesehatan.</p>
+<div class="mb-6 text-center lg:text-left">
+    <h2 class="text-2xl lg:text-3xl font-extrabold text-on-background tracking-tight mb-1">Buat Akun Baru</h2>
+    <p class="text-sm text-on-surface-variant font-medium">Daftarkan diri Anda sebagai pasien untuk pendaftaran antrian online.</p>
 </div>
 @endsection
 
 @section('tabs')
-{{-- Tab Switcher --}}
-<div class="flex border-b border-surface-container-highest">
-    <div class="flex-1 py-4 text-center text-sm font-bold text-primary border-b-4 border-primary bg-primary/5 cursor-default">
-        Daftar
+<div class="flex border-b border-gray-100 bg-surface-container-low">
+    <div class="flex-1 py-3.5 text-center text-sm font-extrabold text-primary border-b-2 border-primary bg-surface cursor-default">
+        Pendaftaran Baru
     </div>
-    <a href="{{ route('login') }}" class="flex-1 py-4 text-center text-sm font-bold text-secondary hover:text-primary transition-colors decoration-transparent">
-        Masuk
+    <a href="{{ route('login') }}" class="flex-1 py-3.5 text-center text-sm font-bold text-secondary hover:text-primary transition-colors decoration-transparent">
+        Masuk Akun
     </a>
 </div>
 @endsection
 
 @section('content')
-<form method="POST" action="{{ route('register') }}" class="space-y-5">
+<form method="POST" action="{{ route('register') }}" class="space-y-4">
     @csrf
 
-    {{-- Nama Lengkap --}}
     <div>
-        <label class="block text-sm font-bold text-on-surface mb-2" for="name">Nama Lengkap</label>
+        <label class="block text-xs font-bold text-on-background mb-1.5" for="name">Nama Lengkap</label>
         <div class="relative">
-            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant">person</span>
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary text-lg">person</span>
             <input
-                class="w-full pl-12 pr-4 py-3 bg-surface-container-low border-transparent rounded-full focus:ring-2 focus:ring-primary focus:bg-white transition-all outline-none text-on-surface"
+                class="w-full pl-11 pr-4 py-3 bg-surface-container-low border border-gray-200 rounded-2xl focus:ring-2 focus:ring-primary focus:border-primary focus:bg-white transition-all outline-none text-sm text-on-background font-medium"
                 id="name"
                 name="name"
                 type="text"
                 value="{{ old('name') }}"
                 required
                 autofocus
-                autocomplete="name"
-                placeholder="Nama lengkap Anda"
+                placeholder="Nama lengkap sesuai KTP"
             />
         </div>
     </div>
 
-    {{-- NIK --}}
     <div>
-        <label class="block text-sm font-bold text-on-surface mb-2" for="nik">NIK</label>
+        <label class="block text-xs font-bold text-on-background mb-1.5" for="nik">NIK (16 Digit)</label>
         <div class="relative">
-            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant">badge</span>
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary text-lg">badge</span>
             <input
-                class="w-full pl-12 pr-4 py-3 bg-surface-container-low border-transparent rounded-full focus:ring-2 focus:ring-primary focus:bg-white transition-all outline-none text-on-surface"
+                class="w-full pl-11 pr-4 py-3 bg-surface-container-low border border-gray-200 rounded-2xl focus:ring-2 focus:ring-primary focus:border-primary focus:bg-white transition-all outline-none text-sm text-on-background font-medium"
                 id="nik"
                 name="nik"
                 type="text"
                 value="{{ old('nik') }}"
                 required
                 maxlength="16"
-                placeholder="16 digit NIK KTP"
+                placeholder="16 digit Nomor Induk Kependudukan"
             />
         </div>
     </div>
 
-    {{-- Tanggal Lahir --}}
     <div>
-        <label class="block text-sm font-bold text-on-surface mb-2" for="tanggal_lahir">Tanggal Lahir</label>
+        <label class="block text-xs font-bold text-on-background mb-1.5" for="tanggal_lahir">Tanggal Lahir</label>
         <div class="relative">
-            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant">cake</span>
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary text-lg">cake</span>
             <input
-                class="w-full pl-12 pr-4 py-3 bg-surface-container-low border-transparent rounded-full focus:ring-2 focus:ring-primary focus:bg-white transition-all outline-none text-on-surface"
+                class="w-full pl-11 pr-4 py-3 bg-surface-container-low border border-gray-200 rounded-2xl focus:ring-2 focus:ring-primary focus:border-primary focus:bg-white transition-all outline-none text-sm text-on-background font-medium"
                 id="tanggal_lahir"
                 name="tanggal_lahir"
                 type="date"
@@ -78,74 +73,69 @@
         </div>
     </div>
 
-    {{-- Email --}}
     <div>
-        <label class="block text-sm font-bold text-on-surface mb-2" for="email">Alamat Email</label>
+        <label class="block text-xs font-bold text-on-background mb-1.5" for="email">Alamat Email</label>
         <div class="relative">
-            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant">mail</span>
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary text-lg">mail</span>
             <input
-                class="w-full pl-12 pr-4 py-3 bg-surface-container-low border-transparent rounded-full focus:ring-2 focus:ring-primary focus:bg-white transition-all outline-none text-on-surface"
+                class="w-full pl-11 pr-4 py-3 bg-surface-container-low border border-gray-200 rounded-2xl focus:ring-2 focus:ring-primary focus:border-primary focus:bg-white transition-all outline-none text-sm text-on-background font-medium"
                 id="email"
                 name="email"
                 type="email"
                 value="{{ old('email') }}"
                 required
-                autocomplete="email"
                 placeholder="nama@email.com"
             />
         </div>
     </div>
 
-    {{-- Password --}}
     <div>
-        <label class="block text-sm font-bold text-on-surface mb-2" for="password">Password</label>
+        <label class="block text-xs font-bold text-on-background mb-1.5" for="password">Password</label>
         <div class="relative">
-            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant">lock</span>
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary text-lg">lock</span>
             <input
-                class="w-full pl-12 pr-12 py-3 bg-surface-container-low border-transparent rounded-full focus:ring-2 focus:ring-primary focus:bg-white transition-all outline-none text-on-surface"
+                class="w-full pl-11 pr-11 py-3 bg-surface-container-low border border-gray-200 rounded-2xl focus:ring-2 focus:ring-primary focus:border-primary focus:bg-white transition-all outline-none text-sm text-on-background font-medium"
                 id="password"
                 name="password"
                 type="password"
                 required
-                autocomplete="new-password"
-                placeholder="Min. 8 karakter"
+                placeholder="Minimal 8 karakter"
             />
-            <button type="button" onclick="togglePassword('password', this)" class="absolute right-4 top-1/2 -translate-y-1/2 text-outline-variant hover:text-primary transition">
+            <button type="button" onclick="togglePassword('password', this)" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-primary transition">
                 <span class="material-symbols-outlined text-lg">visibility</span>
             </button>
         </div>
     </div>
 
-    {{-- Konfirmasi Password --}}
     <div>
-        <label class="block text-sm font-bold text-on-surface mb-2" for="password_confirmation">Konfirmasi Password</label>
+        <label class="block text-xs font-bold text-on-background mb-1.5" for="password_confirmation">Konfirmasi Password</label>
         <div class="relative">
-            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant">lock</span>
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary text-lg">lock</span>
             <input
-                class="w-full pl-12 pr-12 py-3 bg-surface-container-low border-transparent rounded-full focus:ring-2 focus:ring-primary focus:bg-white transition-all outline-none text-on-surface"
+                class="w-full pl-11 pr-11 py-3 bg-surface-container-low border border-gray-200 rounded-2xl focus:ring-2 focus:ring-primary focus:border-primary focus:bg-white transition-all outline-none text-sm text-on-background font-medium"
                 id="password_confirmation"
                 name="password_confirmation"
                 type="password"
                 required
-                autocomplete="new-password"
                 placeholder="Ulangi password Anda"
             />
-            <button type="button" onclick="togglePassword('password_confirmation', this)" class="absolute right-4 top-1/2 -translate-y-1/2 text-outline-variant hover:text-primary transition">
+            <button type="button" onclick="togglePassword('password_confirmation', this)" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-primary transition">
                 <span class="material-symbols-outlined text-lg">visibility</span>
             </button>
         </div>
     </div>
 
     <div class="pt-2">
-        <button class="w-full py-4 bg-primary text-white font-black text-lg rounded-full shadow-[0_8px_16px_rgba(224,64,160,0.3)] hover:scale-[1.03] transition-transform active:scale-95 flex items-center justify-center gap-2" type="submit">
-            Daftar Sekarang
+        <button class="w-full py-3.5 bg-primary text-on-primary font-bold text-sm rounded-full hover:bg-dark-teal transition-all soft-shadow flex items-center justify-center gap-2" type="submit">
+            <span>Daftar Akun Sekarang</span>
+            <span class="material-symbols-outlined text-base">arrow_forward</span>
         </button>
     </div>
 </form>
 @endsection
 
 @section('footer_text')
-<p class="text-sm font-medium text-on-surface-variant">
+<p class="text-xs font-medium text-on-surface-variant">
     Sudah punya akun? <a class="text-primary font-bold hover:underline" href="{{ route('login') }}">Masuk di sini</a>
 </p>
 @endsection

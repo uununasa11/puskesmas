@@ -21,15 +21,15 @@
             @php
                 $isSelected = $selectedResep && $selectedResep->id === $r->id;
                 $progress = $r->progressPersen();
-                $stage = $progress < 50 ? ['label' => 'Menyiapkan Obat', 'color' => 'text-pink-600 bg-pink-50'] 
+                $stage = $progress < 50 ? ['label' => 'Menyiapkan Obat', 'color' => 'text-green-600 bg-green-50'] 
                        : ($progress < 100 ? ['label' => 'Pengecekan Akhir', 'color' => 'text-teal-600 bg-teal-50'] 
                        : ['label' => 'Siap Selesai', 'color' => 'text-green-600 bg-green-50']);
             @endphp
             <a href="{{ route('apoteker.in-process', ['selected' => $r->id]) }}"
-               class="p-5 bg-white rounded-2xl border {{ $isSelected ? 'border-pink-300 shadow-lg shadow-pink-100' : 'border-gray-100' }} hover:border-pink-200 transition block">
+               class="p-5 bg-white rounded-2xl border {{ $isSelected ? 'border-green-300 shadow-lg shadow-green-100' : 'border-green-100' }} hover:border-green-200 transition block">
                 <div class="flex items-start justify-between mb-3">
                     <div class="flex items-center gap-3">
-                        <span class="bg-[#880e4f] text-white text-[9px] font-black px-2 py-1 rounded-lg">{{ $r->nomor_resep ?? 'REC-' . str_pad($r->id, 5, '0', STR_PAD_LEFT) }}</span>
+                        <span class="bg-[#15803d] text-white text-[9px] font-black px-2 py-1 rounded-lg">{{ $r->nomor_resep ?? 'REC-' . str_pad($r->id, 5, '0', STR_PAD_LEFT) }}</span>
                         <span class="text-[10px] text-gray-400 font-medium flex items-center gap-1">
                             <span class="material-symbols-outlined text-[13px]">schedule</span>
                             Start: {{ $r->diproses_at?->format('H:i A') ?? '-' }}
@@ -43,16 +43,16 @@
                 {{-- Progress bar --}}
                 <div class="flex items-center justify-between mb-1">
                     <span class="text-[9px] font-bold text-gray-400">Progres</span>
-                    <span id="list-progress-label-{{ $r->id }}" class="text-[9px] font-black text-[#d81b60]">{{ $progress }}%</span>
+                    <span id="list-progress-label-{{ $r->id }}" class="text-[9px] font-black text-[#16a34a]">{{ $progress }}%</span>
                 </div>
-                <div class="h-2 w-full bg-pink-50 rounded-full overflow-hidden">
-                    <div id="list-progress-bar-{{ $r->id }}" class="h-full bg-gradient-to-r from-[#d81b60] to-[#f06292] rounded-full transition-all duration-700" style="width: {{ $progress }}%"></div>
+                <div class="h-2 w-full bg-green-50 rounded-full overflow-hidden">
+                    <div id="list-progress-bar-{{ $r->id }}" class="h-full bg-gradient-to-r from-[#16a34a] to-[#22c55e] rounded-full transition-all duration-700" style="width: {{ $progress }}%"></div>
                 </div>
 
                 <div class="flex justify-end mt-3">
                     <form action="{{ route('apoteker.resep.finish', $r->id) }}" method="POST">
                         @csrf
-                        <button type="submit" class="bg-[#d81b60] text-white text-[10px] font-black px-4 py-2 rounded-xl hover:bg-[#880e4f] transition">
+                        <button type="submit" class="bg-[#16a34a] text-white text-[10px] font-black px-4 py-2 rounded-xl hover:bg-[#15803d] transition">
                             Selesai
                         </button>
                     </form>
@@ -75,9 +75,9 @@
             $checkedCount = $selectedResep->detailResep->where('is_checked', true)->count();
             $totalCount   = $selectedResep->detailResep->count();
         @endphp
-        <div class="bg-[#880e4f] rounded-t-[2rem] p-6 text-white">
+        <div class="bg-[#15803d] rounded-t-[2rem] p-6 text-white">
             <div class="flex items-center justify-between mb-3">
-                <p class="text-[10px] font-black uppercase tracking-widest text-pink-200">DETAIL PENYIAPAN</p>
+                <p class="text-[10px] font-black uppercase tracking-widest text-green-200">DETAIL PENYIAPAN</p>
                 <div class="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center">
                     <span class="material-symbols-outlined text-[20px]">medication</span>
                 </div>
@@ -91,9 +91,9 @@
             </div>
         </div>
 
-        <div class="bg-white rounded-b-[2rem] border border-t-0 border-gray-100 flex flex-col overflow-hidden">
+        <div class="bg-white rounded-b-[2rem] border border-t-0 border-green-100 flex flex-col overflow-hidden">
             {{-- Medicine List --}}
-            <div class="p-6 border-b border-gray-50">
+            <div class="p-6 border-b border-green-50">
                 <div class="flex items-center gap-2 mb-4">
                     <span class="material-symbols-outlined text-[18px] text-gray-400">list</span>
                     <p class="text-[10px] font-black text-gray-900 uppercase tracking-widest">Daftar Obat & Racikan</p>
@@ -144,19 +144,19 @@
                     <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Progress Penyiapan</p>
                     <div class="flex items-center gap-3">
                         <div class="w-32 h-2 bg-gray-100 rounded-full overflow-hidden">
-                            <div id="progress-bar-{{ $selectedResep->id }}" class="h-full bg-[#d81b60] rounded-full transition-all duration-700" style="width: {{ $progress }}%"></div>
+                            <div id="progress-bar-{{ $selectedResep->id }}" class="h-full bg-[#16a34a] rounded-full transition-all duration-700" style="width: {{ $progress }}%"></div>
                         </div>
-                        <span id="progress-label-{{ $selectedResep->id }}" class="text-xs font-black text-[#d81b60]">{{ $progress }}% Selesai</span>
+                        <span id="progress-label-{{ $selectedResep->id }}" class="text-xs font-black text-[#16a34a]">{{ $progress }}% Selesai</span>
                     </div>
                 </div>
                 <div class="flex gap-3">
                     <a href="{{ route('apoteker.resep.etiket', $selectedResep->id) }}" target="_blank"
-                       class="border-2 border-gray-200 text-gray-600 py-2.5 px-5 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:border-gray-300 flex items-center gap-2 transition">
+                       class="border-2 border-green-200 text-green-700 py-2.5 px-5 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:border-green-300 flex items-center gap-2 transition">
                         <span class="material-symbols-outlined text-[16px]">print</span> Cetak Etiket
                     </a>
                     <form action="{{ route('apoteker.resep.finish', $selectedResep->id) }}" method="POST">
                         @csrf
-                        <button type="submit" class="bg-[#880e4f] text-white py-2.5 px-5 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#6a0036] shadow-lg shadow-pink-200 transition">
+                        <button type="submit" class="bg-[#15803d] text-white py-2.5 px-5 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#14532d] shadow-lg shadow-green-200 transition">
                             Update Status
                         </button>
                     </form>
@@ -164,8 +164,8 @@
             </div>
         </div>
         @else
-        <div class="h-full flex flex-col items-center justify-center text-center bg-white rounded-[2rem] border border-dashed border-pink-100">
-            <span class="material-symbols-outlined text-6xl text-pink-100 mb-4">hourglass_top</span>
+        <div class="h-full flex flex-col items-center justify-center text-center bg-white rounded-[2rem] border border-dashed border-green-100">
+            <span class="material-symbols-outlined text-6xl text-green-100 mb-4">hourglass_top</span>
             <p class="text-sm font-black text-gray-400">Pilih resep untuk memproses</p>
         </div>
         @endif
@@ -211,7 +211,7 @@ async function toggleItem(resepId, itemId, btn) {
         if (listBar) listBar.style.width = data.progress + '%';
         if (listLabel) listLabel.textContent = data.progress + '%';
     } catch(e) {
-        alert('Gagal update item: ' + e.message);
+        Swal.fire({ icon: 'error', title: 'Gagal Update', text: 'Gagal update item: ' + e.message, confirmButtonColor: '#16a34a', customClass: { popup: 'rounded-3xl', confirmButton: 'rounded-full px-6 py-2.5 font-bold' } });
     }
 }
 </script>

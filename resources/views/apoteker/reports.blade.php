@@ -11,10 +11,10 @@
         </div>
         <div class="flex items-center gap-3">
             {{-- Period Toggle --}}
-            <div class="flex items-center gap-1 bg-white p-1.5 rounded-2xl border border-gray-100 shadow-sm">
+            <div class="flex items-center gap-1 bg-green-50 p-1.5 rounded-2xl border border-green-100 shadow-sm">
                 @foreach(['daily' => 'Harian', 'monthly' => 'Bulanan', 'yearly' => 'Tahunan'] as $key => $label)
                 <a href="{{ route('apoteker.reports', ['period' => $key]) }}"
-                   class="px-4 py-2 text-[10px] font-black rounded-xl transition {{ $period === $key ? 'bg-[#d81b60] text-white shadow' : 'text-gray-500 hover:bg-gray-50' }}">
+                   class="px-4 py-2 text-[10px] font-black rounded-xl transition {{ $period === $key ? 'bg-[#16a34a] text-white shadow' : 'text-gray-500 hover:bg-gray-50' }}">
                     {{ $label }}
                 </a>
                 @endforeach
@@ -28,16 +28,16 @@
 
     {{-- KPI Cards --}}
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-[1.75rem] p-6 shadow-sm border border-gray-50 relative overflow-hidden">
-            <div class="w-10 h-10 rounded-2xl bg-pink-50 text-[#d81b60] flex items-center justify-center mb-4">
+        <div class="bg-white rounded-[1.75rem] p-6 shadow-sm border border-green-50 relative overflow-hidden">
+            <div class="w-10 h-10 rounded-2xl bg-green-50 text-[#16a34a] flex items-center justify-center mb-4">
                 <span class="material-symbols-outlined text-[20px]">receipt_long</span>
             </div>
             <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">Total Resep</p>
             <p class="text-3xl font-black text-gray-900">{{ $totalResep }}</p>
-            <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-pink-300 to-[#d81b60]"></div>
+            <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-green-300 to-[#16a34a]"></div>
         </div>
 
-        <div class="bg-white rounded-[1.75rem] p-6 shadow-sm border border-gray-50 relative overflow-hidden">
+        <div class="bg-white rounded-[1.75rem] p-6 shadow-sm border border-green-50 relative overflow-hidden">
             <div class="w-10 h-10 rounded-2xl bg-teal-50 text-[#2d7a6e] flex items-center justify-center mb-4">
                 <span class="material-symbols-outlined text-[20px]">task_alt</span>
             </div>
@@ -46,7 +46,7 @@
             <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-200 to-[#2d7a6e]"></div>
         </div>
 
-        <div class="bg-white rounded-[1.75rem] p-6 shadow-sm border border-gray-50 relative overflow-hidden">
+        <div class="bg-white rounded-[1.75rem] p-6 shadow-sm border border-green-50 relative overflow-hidden">
             <div class="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
                 <span class="material-symbols-outlined text-[20px]">timer</span>
             </div>
@@ -55,7 +55,7 @@
             <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-200 to-blue-600"></div>
         </div>
 
-        <div class="bg-white rounded-[1.75rem] p-6 shadow-sm border border-gray-50 relative overflow-hidden">
+        <div class="bg-white rounded-[1.75rem] p-6 shadow-sm border border-green-50 relative overflow-hidden">
             <div class="w-10 h-10 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mb-4">
                 <span class="material-symbols-outlined text-[20px]">percent</span>
             </div>
@@ -68,14 +68,14 @@
     {{-- Chart + Obat Terbanyak --}}
     <div class="grid grid-cols-5 gap-5">
         {{-- Bar Chart 7 Hari --}}
-        <div class="col-span-3 bg-white rounded-[2rem] p-6 shadow-sm border border-gray-50">
+        <div class="col-span-3 bg-white rounded-[2rem] p-6 shadow-sm border border-green-50">
             <div class="flex items-center justify-between mb-6">
                 <div>
                     <h3 class="text-base font-black text-gray-900">Volume Resep 7 Hari</h3>
                     <p class="text-[10px] text-gray-400 font-medium mt-0.5">Jumlah resep masuk vs selesai per hari</p>
                 </div>
                 <div class="flex items-center gap-4 text-[10px] font-bold text-gray-400">
-                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#d81b60]"></span> Masuk</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#16a34a]"></span> Masuk</span>
                     <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-teal-400"></span> Selesai</span>
                 </div>
             </div>
@@ -91,7 +91,7 @@
                     <p class="text-[9px] font-black text-gray-400">{{ $day['value'] ?: '' }}</p>
                     <div class="w-full flex flex-col justify-end gap-0.5 flex-1">
                         {{-- Selesai bar (on top of incoming) --}}
-                        <div class="w-full rounded-t-lg {{ $day['isToday'] ? 'bg-[#d81b60]' : 'bg-pink-100' }} transition-all duration-700 relative"
+                        <div class="w-full rounded-t-lg {{ $day['isToday'] ? 'bg-[#16a34a]' : 'bg-green-100' }} transition-all duration-700 relative"
                              style="height: {{ $incomingH }}px;">
                             @if($doneH > 0)
                             <div class="absolute bottom-0 left-0 right-0 rounded-t-lg bg-teal-400 opacity-80"
@@ -99,7 +99,7 @@
                             @endif
                         </div>
                     </div>
-                    <p class="text-[9px] font-black {{ $day['isToday'] ? 'text-[#d81b60]' : 'text-gray-400' }} uppercase leading-none">{{ $day['label'] }}</p>
+                    <p class="text-[9px] font-black {{ $day['isToday'] ? 'text-[#16a34a]' : 'text-gray-400' }} uppercase leading-none">{{ $day['label'] }}</p>
                     <p class="text-[8px] text-gray-300">{{ $day['date'] }}</p>
                 </div>
                 @endforeach
@@ -107,9 +107,9 @@
         </div>
 
         {{-- Obat Terbanyak --}}
-        <div class="col-span-2 bg-white rounded-[2rem] p-6 shadow-sm border border-gray-50">
+        <div class="col-span-2 bg-white rounded-[2rem] p-6 shadow-sm border border-green-50">
             <div class="flex items-center gap-2 mb-5">
-                <span class="material-symbols-outlined text-[#d81b60] text-[18px]">medication</span>
+                    <span class="material-symbols-outlined text-[#16a34a] text-[18px]">medication</span>
                 <h3 class="text-base font-black text-gray-900">Obat Terbanyak Diresepkan</h3>
             </div>
             @php $maxQty = $topMedicines->max('total_qty') ?: 1; @endphp
@@ -121,11 +121,11 @@
                         <p class="text-xs font-black text-gray-900 truncate max-w-[70%]">{{ $med->nama_obat }}</p>
                         <div class="flex items-center gap-2 shrink-0">
                             <span class="text-[9px] text-gray-400 font-bold">{{ $med->total_rx }} Rx</span>
-                            <span class="text-[9px] font-black text-[#d81b60]">{{ $med->total_qty }} unit</span>
+                            <span class="text-[9px] font-black text-[#16a34a]">{{ $med->total_qty }} unit</span>
                         </div>
                     </div>
                     <div class="h-1.5 w-full bg-gray-50 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-pink-400 to-[#d81b60] rounded-full transition-all duration-700" style="width: {{ $pct }}%"></div>
+                        <div class="h-full bg-gradient-to-r from-green-400 to-[#16a34a] rounded-full transition-all duration-700" style="width: {{ $pct }}%"></div>
                     </div>
                 </div>
                 @empty
@@ -138,7 +138,7 @@
     {{-- Breakdown Poli + Activity Log --}}
     <div class="grid grid-cols-5 gap-5">
         {{-- Poli Breakdown --}}
-        <div class="col-span-2 bg-white rounded-[2rem] p-6 shadow-sm border border-gray-50">
+        <div class="col-span-2 bg-white rounded-[2rem] p-6 shadow-sm border border-green-50">
             <div class="flex items-center gap-2 mb-5">
                 <span class="material-symbols-outlined text-[#2d7a6e] text-[18px]">local_hospital</span>
                 <h3 class="text-base font-black text-gray-900">Resep per Poliklinik</h3>
@@ -168,8 +168,8 @@
         </div>
 
         {{-- Activity Log --}}
-        <div class="col-span-3 bg-white rounded-[2rem] shadow-sm border border-gray-50 overflow-hidden flex flex-col">
-            <div class="px-7 py-5 border-b border-gray-50 flex items-center justify-between">
+        <div class="col-span-3 bg-white rounded-[2rem] shadow-sm border border-green-50 overflow-hidden flex flex-col">
+            <div class="px-7 py-5 border-b border-green-50 flex items-center justify-between">
                 <div>
                     <h3 class="text-base font-black text-gray-900">Log Aktivitas Resep</h3>
                     <p class="text-[10px] text-gray-400 font-medium mt-0.5">Riwayat resep pada periode terpilih</p>
@@ -202,7 +202,7 @@
                         @endphp
                         <tr class="border-b border-gray-50 hover:bg-gray-50/30 transition">
                             <td class="px-7 py-4">
-                                <span class="text-[10px] font-black text-[#d81b60]">#{{ $r->nomor_resep ?? str_pad($r->id, 5, '0', STR_PAD_LEFT) }}</span>
+                                <span class="text-[10px] font-black text-[#16a34a]">#{{ $r->nomor_resep ?? str_pad($r->id, 5, '0', STR_PAD_LEFT) }}</span>
                             </td>
                             <td class="px-7 py-4 font-black text-gray-900 uppercase text-xs">{{ $r->pasien->name ?? '-' }}</td>
                             <td class="px-7 py-4">
@@ -215,7 +215,7 @@
                             <td class="px-7 py-4 text-[10px] font-bold text-gray-400">{{ $r->created_at->format('d/m H:i') }}</td>
                             <td class="px-7 py-4">
                                 <button onclick="showResepDetail({{ json_encode($r->load(['detailResep', 'pasien', 'dokter', 'antrian.poli'])) }})" 
-                                        class="w-8 h-8 rounded-lg bg-pink-50 text-[#d81b60] flex items-center justify-center hover:bg-[#d81b60] hover:text-white transition">
+                                        class="w-8 h-8 rounded-lg bg-green-50 text-[#16a34a] flex items-center justify-center hover:bg-[#16a34a] hover:text-white transition">
                                     <span class="material-symbols-outlined text-[18px]">visibility</span>
                                 </button>
                             </td>
@@ -242,7 +242,7 @@
                     </a>
                     @endif
                     @foreach($activityLog->getUrlRange(1, $activityLog->lastPage()) as $page => $url)
-                    <a href="{{ $url }}" class="w-8 h-8 flex items-center justify-center rounded-full text-[10px] font-black {{ $page == $activityLog->currentPage() ? 'bg-[#d81b60] text-white' : 'text-gray-400 hover:bg-gray-100' }} transition">{{ $page }}</a>
+                    <a href="{{ $url }}" class="w-8 h-8 flex items-center justify-center rounded-full text-[10px] font-black {{ $page == $activityLog->currentPage() ? 'bg-[#16a34a] text-white' : 'text-gray-400 hover:bg-gray-100' }} transition">{{ $page }}</a>
                     @endforeach
                     @if($activityLog->hasMorePages())
                     <a href="{{ $activityLog->nextPageUrl() }}" class="w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:bg-gray-100 transition">
@@ -258,10 +258,10 @@
 {{-- Detail Resep Modal --}}
 <div id="modal-resep-detail" class="fixed inset-0 bg-gray-900/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-[2rem] w-full max-w-lg shadow-2xl animate-in fade-in zoom-in duration-200 my-8">
-        <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-pink-50/50">
+        <div class="p-6 border-b border-green-100 flex justify-between items-center bg-green-50/50">
             <div>
                 <h3 class="font-black text-gray-900">Detail Resep Obat</h3>
-                <p id="modal-rx-id" class="text-[10px] text-[#d81b60] font-black mt-1 uppercase tracking-widest"></p>
+                <p id="modal-rx-id" class="text-[10px] text-[#16a34a] font-black mt-1 uppercase tracking-widest"></p>
             </div>
             <button onclick="closeRxModal()" class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-gray-400 hover:text-gray-600 shadow-sm transition">
                 <span class="material-symbols-outlined text-lg">close</span>
@@ -281,7 +281,7 @@
 
             <div class="mb-8">
                 <div class="flex items-center gap-2 mb-4">
-                    <span class="material-symbols-outlined text-[#d81b60] text-[18px]">medication</span>
+                <span class="material-symbols-outlined text-[#16a34a] text-[18px]">medication</span>
                     <p class="text-[10px] font-black text-gray-900 uppercase tracking-widest">Daftar Obat</p>
                 </div>
                 <div id="modal-medicines-list" class="flex flex-col gap-2">
@@ -289,7 +289,7 @@
                 </div>
             </div>
 
-            <button onclick="closeRxModal()" class="w-full bg-[#d81b60] text-white py-4 rounded-2xl font-black shadow-lg shadow-pink-500/20 hover:scale-[1.02] transition">
+            <button onclick="closeRxModal()" class="w-full bg-[#16a34a] text-white py-4 rounded-2xl font-black shadow-lg shadow-green-500/20 hover:scale-[1.02] transition">
                 Tutup Detail
             </button>
         </div>
@@ -314,7 +314,7 @@
                 div.className = 'flex items-center justify-between p-4 bg-gray-50 rounded-xl border border-gray-100';
                 div.innerHTML = `
                     <div>
-                        <p class="text-sm font-black text-[#d81b60] uppercase">${item.nama_obat}</p>
+                        <p class="text-sm font-black text-[#16a34a] uppercase">${item.nama_obat}</p>
                         <p class="text-[10px] text-gray-400 font-bold mt-0.5">${item.dosis} &bull; ${item.aturan_pakai}</p>
                     </div>
                     <span class="text-[10px] font-black text-gray-500 bg-white px-3 py-1.5 rounded-lg border border-gray-200">JML: ${item.jumlah}</span>

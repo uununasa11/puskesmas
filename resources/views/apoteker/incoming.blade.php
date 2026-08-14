@@ -17,7 +17,7 @@
         <form method="GET" action="{{ route('apoteker.incoming') }}" class="relative">
             <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-300 text-[18px]">search</span>
             <input type="text" name="search" value="{{ $search }}" placeholder="Cari Pasien..."
-                   class="w-full pl-11 pr-4 py-3 bg-white border border-gray-100 rounded-2xl text-xs font-medium focus:ring-2 focus:ring-pink-200 focus:border-pink-300 outline-none shadow-sm">
+                   class="w-full pl-11 pr-4 py-3 bg-white border border-gray-100 rounded-2xl text-xs font-medium focus:ring-2 focus:ring-green-200 focus:border-green-300 outline-none shadow-sm">
         </form>
 
         @if(session('success'))
@@ -44,8 +44,8 @@
                 };
             @endphp
             <a href="{{ route('apoteker.incoming', ['selected' => $r->id, 'search' => $search]) }}"
-               class="flex items-center gap-4 p-4 bg-white rounded-2xl border {{ $isSelected ? 'border-pink-300 shadow-lg shadow-pink-100' : 'border-gray-100' }} hover:border-pink-200 transition group cursor-pointer">
-                <div class="w-10 h-10 rounded-full bg-pink-100 text-pink-600 font-black text-sm flex items-center justify-center shrink-0">
+               class="flex items-center gap-4 p-4 bg-white rounded-2xl border {{ $isSelected ? 'border-green-300 shadow-lg shadow-green-100' : 'border-green-100' }} hover:border-green-200 transition group cursor-pointer">
+                <div class="w-10 h-10 rounded-full bg-green-100 text-green-600 font-black text-sm flex items-center justify-center shrink-0">
                     {{ $initials }}
                 </div>
                 <div class="flex-1 min-w-0">
@@ -56,7 +56,7 @@
                     <span class="text-[10px] font-bold text-gray-400">{{ $r->created_at->format('h:i A') }}</span>
                     <span class="px-2 py-0.5 {{ $statusColor }} rounded-full text-[9px] font-black uppercase tracking-widest">{{ $statusLabel }}</span>
                 </div>
-                <span class="material-symbols-outlined text-gray-200 group-hover:text-pink-400 transition text-[20px]">chevron_right</span>
+                <span class="material-symbols-outlined text-gray-200 group-hover:text-green-400 transition text-[20px]">chevron_right</span>
             </a>
             @empty
             <div class="flex flex-col items-center justify-center py-16 text-center">
@@ -74,12 +74,12 @@
             $patient = $selectedResep->pasien;
             $initials = strtoupper(substr($patient->name ?? 'P', 0, 2));
         @endphp
-        <div class="bg-white rounded-[2rem] shadow-sm border border-pink-50 h-full flex flex-col overflow-hidden">
+        <div class="bg-white rounded-[2rem] shadow-sm border border-green-50 h-full flex flex-col overflow-hidden">
 
             {{-- Header --}}
-            <div class="p-6 border-b border-gray-50 flex items-center justify-between">
+            <div class="p-6 border-b border-green-50 flex items-center justify-between">
                 <h3 class="text-lg font-black text-gray-900">Detail Resep</h3>
-                <span class="bg-pink-50 text-[#d81b60] px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-pink-100">
+                <span class="bg-green-50 text-[#16a34a] px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-green-100">
                     ID: #{{ $selectedResep->nomor_resep ?? 'DRAFT-' . $selectedResep->id }}
                 </span>
             </div>
@@ -87,8 +87,8 @@
             <div class="flex-1 overflow-y-auto p-6 flex flex-col gap-6">
 
                 {{-- Patient Card --}}
-                <div class="flex items-center gap-4 p-4 bg-pink-50/40 rounded-2xl border border-pink-100">
-                    <div class="w-12 h-12 rounded-full bg-[#d81b60] text-white font-black text-lg flex items-center justify-center shrink-0">
+                <div class="flex items-center gap-4 p-4 bg-green-50/40 rounded-2xl border border-green-100">
+                    <div class="w-12 h-12 rounded-full bg-[#16a34a] text-white font-black text-lg flex items-center justify-center shrink-0">
                         {{ $initials }}
                     </div>
                     <div>
@@ -111,14 +111,14 @@
                 {{-- Medicines --}}
                 <div>
                     <div class="flex items-center gap-2 mb-3">
-                        <span class="material-symbols-outlined text-[#d81b60] text-[18px]">medication</span>
+                        <span class="material-symbols-outlined text-[#16a34a] text-[18px]">medication</span>
                         <p class="text-[10px] font-black text-gray-900 uppercase tracking-widest">Obat-obatan</p>
                     </div>
                     <div class="flex flex-col gap-2">
                         @foreach($selectedResep->detailResep as $item)
-                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-100">
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-green-100">
                             <div>
-                                <p class="text-sm font-black text-[#d81b60]">{{ $item->nama_obat }}</p>
+                                <p class="text-sm font-black text-[#16a34a]">{{ $item->nama_obat }}</p>
                                 <p class="text-[10px] text-gray-400 font-medium">
                                     Instruksi: {{ $item->aturan_pakai }}
                                     @if($item->keterangan) &bull; {{ $item->keterangan }}@endif
@@ -138,23 +138,23 @@
                         <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Catatan Apoteker</p>
                     </div>
                     <textarea name="catatan_apoteker" rows="3" placeholder="Tambahkan catatan untuk asisten atau pasien..."
-                              class="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-xs font-medium focus:ring-2 focus:ring-pink-200 focus:border-pink-300 outline-none resize-none">{{ $selectedResep->catatan_apoteker }}</textarea>
-                    <button type="submit" class="mt-2 text-[10px] font-black text-[#d81b60] hover:underline">Simpan Catatan</button>
+                              class="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-xs font-medium focus:ring-2 focus:ring-green-200 focus:border-green-300 outline-none resize-none">{{ $selectedResep->catatan_apoteker }}</textarea>
+                    <button type="submit" class="mt-2 text-[10px] font-black text-[#16a34a] hover:underline">Simpan Catatan</button>
                 </form>
             </div>
 
             {{-- Actions --}}
-            <div class="p-6 border-t border-gray-50 flex gap-3">
+            <div class="p-6 border-t border-green-50 flex gap-3">
                 @if($selectedResep->status === 'pending')
                 <form action="{{ route('apoteker.resep.hold', $selectedResep->id) }}" method="POST">
                     @csrf
-                    <button type="submit" class="flex-1 border-2 border-gray-200 text-gray-600 py-3 px-6 rounded-2xl text-xs font-black uppercase tracking-widest hover:border-gray-300 transition">
+                    <button type="submit" class="flex-1 border-2 border-green-200 text-green-700 py-3 px-6 rounded-2xl text-xs font-black uppercase tracking-widest hover:border-green-300 transition">
                         Tahan Tiket
                     </button>
                 </form>
                 <form action="{{ route('apoteker.resep.start', $selectedResep->id) }}" method="POST" class="flex-1">
                     @csrf
-                    <button type="submit" class="w-full bg-[#d81b60] text-white py-3 px-6 rounded-2xl text-xs font-black uppercase tracking-widest shadow-lg shadow-pink-200 hover:bg-[#880e4f] transition">
+                    <button type="submit" class="w-full bg-[#16a34a] text-white py-3 px-6 rounded-2xl text-xs font-black uppercase tracking-widest shadow-lg shadow-green-200 hover:bg-[#15803d] transition">
                         Mulai Proses
                     </button>
                 </form>
@@ -167,8 +167,8 @@
             </div>
         </div>
         @else
-        <div class="h-full flex flex-col items-center justify-center text-center bg-white rounded-[2rem] border border-dashed border-pink-100">
-            <span class="material-symbols-outlined text-6xl text-pink-100 mb-4">prescriptions</span>
+        <div class="h-full flex flex-col items-center justify-center text-center bg-white rounded-[2rem] border border-dashed border-green-100">
+            <span class="material-symbols-outlined text-6xl text-green-100 mb-4">prescriptions</span>
             <p class="text-sm font-black text-gray-400">Pilih resep untuk lihat detail</p>
         </div>
         @endif

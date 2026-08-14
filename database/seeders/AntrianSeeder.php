@@ -32,13 +32,15 @@ class AntrianSeeder extends Seeder
                 $antrianPerPoli = rand(5, 15);
                 
                 for ($i = 1; $i <= $antrianPerPoli; $i++) {
-                    // Generate unique nomor antrian per date
-                    $nomorAntrian = sprintf(
-                        '%s-%s-%d',
-                        $poli->kode_poli,
-                        $date->format('Ymd'),
-                        $i
-                    );
+                    // Generate prefix from kode_poli (e.g., POL-UMUM -> U)
+                    $prefix = strtoupper(substr($poli->nama_poli, 0, 1));
+                    if ($poli->kode_poli) {
+                        $parts = explode('-', $poli->kode_poli);
+                        $prefix = isset($parts[1]) ? substr($parts[1], 0, 1) : substr($poli->kode_poli, 0, 1);
+                        $prefix = strtoupper($prefix);
+                    }
+                    
+                    $nomorAntrian = $prefix . '-' . str_pad($i, 2, '0', STR_PAD_LEFT);
                     
                     $pasien = $pasiens->random();
                     $status = $statuses[array_rand($statuses)];
@@ -66,6 +68,7 @@ class AntrianSeeder extends Seeder
                             'nomor_antrian' => $nomorAntrian,
                             'pasien_id' => $pasien->id,
                             'poli_id' => $poli->id,
+                            'kategori' => rand(0, 1) ? 'bpjs' : 'umum',
                             'jadwal_dokter_id' => null,
                             'tanggal' => $date,
                             'nomor_urut' => $i,
@@ -100,13 +103,15 @@ class AntrianSeeder extends Seeder
             $antrianCount = rand(8, 15);
             
             for ($i = 1; $i <= $antrianCount; $i++) {
-                // Generate unique nomor antrian for today
-                $nomorAntrian = sprintf(
-                    '%s-%s-%d',
-                    $poli->kode_poli,
-                    $today->format('Ymd'),
-                    $i
-                );
+                // Generate prefix from kode_poli
+                $prefix = strtoupper(substr($poli->nama_poli, 0, 1));
+                if ($poli->kode_poli) {
+                    $parts = explode('-', $poli->kode_poli);
+                    $prefix = isset($parts[1]) ? substr($parts[1], 0, 1) : substr($poli->kode_poli, 0, 1);
+                    $prefix = strtoupper($prefix);
+                }
+                
+                $nomorAntrian = $prefix . '-' . str_pad($i, 2, '0', STR_PAD_LEFT);
                 
                 $pasien = $pasiens->random();
                 
@@ -138,6 +143,7 @@ class AntrianSeeder extends Seeder
                         'nomor_antrian' => $nomorAntrian,
                         'pasien_id' => $pasien->id,
                         'poli_id' => $poli->id,
+                        'kategori' => rand(0, 1) ? 'bpjs' : 'umum',
                         'jadwal_dokter_id' => null,
                         'tanggal' => $today,
                         'nomor_urut' => $i,

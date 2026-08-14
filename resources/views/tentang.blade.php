@@ -3,140 +3,149 @@
 @section('title', 'Tentang Kami | Puskesmas Jagapura')
 
 @section('content')
-    <!-- Hero -->
-    <section class="relative px-6 py-20 md:py-24 overflow-hidden">
-        <div class="absolute top-20 left-10 w-72 h-72 bg-primary/20 rounded-full blur-[80px] -z-5 animate-pulse"></div>
-        <div class="absolute bottom-20 right-10 w-80 h-80 bg-tertiary/20 rounded-full blur-[90px] -z-5 animate-pulse" style="animation-delay: 1s;"></div>
-        <div class="max-w-7xl mx-auto text-center scroll-reveal">
-            <span class="inline-flex items-center gap-2 px-5 py-2 bg-secondary-container text-on-secondary-container rounded-full text-sm font-bold mb-6 tracking-wide backdrop-blur-sm border border-white/40 shadow-sm floating-badge">
-                <span class="material-symbols-outlined text-lg">favorite</span> Tentang Kami
-            </span>
-            <h1 class="text-4xl md:text-6xl font-black leading-tight mb-5">Melayani dengan Sepenuh Hati</h1>
-            <p class="text-on-surface-variant max-w-2xl mx-auto text-lg">Mengenal lebih dekat Puskesmas Jagapura: sejarah, visi, misi, dan komitmen kami terhadap kesehatan masyarakat.</p>
-        </div>
-    </section>
+<!-- Hero Section -->
+<section class="bg-white py-16 px-margin-mobile md:px-margin-desktop">
+    <div class="max-w-[1300px] mx-auto text-center scroll-reveal">
+        <span class="inline-flex items-center gap-2 px-4 py-2 bg-secondary-container text-on-secondary-fixed-variant rounded-full text-xs font-bold mb-4">
+            <span class="material-symbols-outlined text-sm text-primary">info</span> Profil Puskesmas
+        </span>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-on-background tracking-tight mb-4">Tentang Puskesmas Jagapura</h1>
+        <p class="text-on-surface-variant max-w-2xl mx-auto text-base md:text-lg leading-relaxed">
+            Mengenal lebih dekat Puskesmas Jagapura: sejarah, visi, misi, dan komitmen kami terhadap kesehatan masyarakat.
+        </p>
+    </div>
+</section>
 
-    <!-- Cerita Kami -->
-    <section class="px-6 pb-24">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-16 items-center">
-            <div class="flex-1 relative scroll-reveal">
-                <div class="absolute inset-0 bg-gradient-to-tr from-primary/10 to-secondary/10 rounded-full blur-2xl animate-spin-slow"></div>
-                <img alt="Tim Kesehatan Puskesmas Jagapura"
-                    class="relative rounded-2xl shadow-2xl z-10 w-full object-cover aspect-square hover:scale-[1.02] transition duration-700"
-                    src="{{ asset('assets/images/team.jpg') }}" />
-            </div>
-            <div class="flex-1 scroll-reveal">
-                <h2 class="text-4xl font-black mb-6">Cerita <span class="text-secondary italic">Kami</span></h2>
-                <p class="text-on-surface-variant text-lg leading-relaxed mb-6">Puskesmas Jagapura berdiri dengan satu tujuan sederhana: menghadirkan layanan kesehatan yang mudah, cepat, dan berpusat pada manusia. Kami menggabungkan keahlian medis dengan teknologi untuk memastikan setiap pasien merasa diperhatikan sejak langkah pertama.</p>
-                <p class="text-on-surface-variant text-lg leading-relaxed mb-8">Dengan sistem antrian online dan rekam medis terintegrasi, kami berkomitmen mengurangi waktu tunggu dan meningkatkan kualitas pengalaman setiap kunjungan Anda.</p>
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="bg-surface-container p-4 rounded-xl text-center hover:scale-105 transition-all">
-                        <p class="text-3xl font-black text-primary">24/7</p>
-                        <p class="text-sm font-bold text-on-surface-variant">Pelayanan Darurat</p>
-                    </div>
-                    <div class="bg-surface-container p-4 rounded-xl text-center hover:scale-105 transition-all">
-                        <p class="text-3xl font-black text-secondary">15+</p>
-                        <p class="text-sm font-bold text-on-surface-variant">Tenaga Medis Profesional</p>
-                    </div>
+<!-- Cerita Kami -->
+<section class="py-12 px-margin-mobile md:px-margin-desktop bg-surface">
+    <div class="max-w-[1300px] mx-auto flex flex-col md:flex-row gap-12 items-center">
+        <div class="flex-1 scroll-reveal">
+            <img class="rounded-3xl shadow-xl w-full h-[400px] object-cover border-4 border-surface" src="{{ asset('assets/images/team.jpg') }}" alt="Tim Kesehatan Puskesmas Jagapura" />
+        </div>
+        <div class="flex-1 scroll-reveal">
+            <span class="text-xs font-bold text-primary uppercase tracking-widest block mb-2">Dedikasi & Pelayanan</span>
+            <h2 class="text-3xl font-extrabold text-on-background mb-4">Cerita Puskesmas Kami</h2>
+            <p class="text-on-surface-variant text-base leading-relaxed mb-4">
+                Puskesmas Jagapura berdiri dengan satu tujuan sederhana: menghadirkan layanan kesehatan yang mudah, cepat, dan berpusat pada masyarakat. Kami menggabungkan keahlian medis dengan teknologi untuk memastikan setiap pasien merasa diperhatikan sejak langkah pertama.
+            </p>
+            <p class="text-on-surface-variant text-base leading-relaxed mb-6">
+                Dengan sistem antrian online dan rekam medis terintegrasi, kami berkomitmen mengurangi waktu tunggu dan meningkatkan kualitas pengalaman setiap kunjungan Anda.
+            </p>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-surface-container-low p-4 rounded-2xl text-center border border-gray-100">
+                    <p class="text-3xl font-extrabold text-primary">24/7</p>
+                    <p class="text-xs font-bold text-on-surface-variant mt-1">Layanan Gawat Darurat</p>
+                </div>
+                <div class="bg-surface-container-low p-4 rounded-2xl text-center border border-gray-100">
+                    <p class="text-3xl font-extrabold text-secondary">15+</p>
+                    <p class="text-xs font-bold text-on-surface-variant mt-1">Tenaga Medis Profesional</p>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Visi & Misi -->
-    <section class="px-6 pb-24 bg-surface-container-low">
-        <div class="max-w-7xl mx-auto">
-            <div class="mb-16 text-center scroll-reveal">
-                <h2 class="text-4xl md:text-5xl font-black mb-4">Visi & Misi</h2>
-                <p class="text-on-surface-variant max-w-2xl mx-auto text-lg">Prinsip yang menuntun setiap langkah pelayanan kami.</p>
+<!-- Visi & Misi -->
+<section class="py-16 px-margin-mobile md:px-margin-desktop bg-surface-container-low">
+    <div class="max-w-[1300px] mx-auto">
+        <div class="mb-12 text-center scroll-reveal">
+            <span class="text-xs font-bold text-primary uppercase tracking-widest block mb-2">Panduan Utama</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-on-background mb-3">Visi & Misi</h2>
+            <p class="text-on-surface-variant max-w-xl mx-auto text-sm md:text-base">Prinsip yang menuntun setiap langkah pelayanan kami.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Visi -->
+            <div class="bg-surface p-8 rounded-3xl soft-shadow bento-card border border-gray-100 scroll-reveal">
+                <div class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center mb-6">
+                    <span class="material-symbols-outlined text-2xl">visibility</span>
+                </div>
+                <h3 class="text-xl font-bold text-on-background mb-3">Visi</h3>
+                <p class="text-on-surface-variant text-base leading-relaxed">
+                    Menjadi puskesmas terdepan dalam pelayanan kesehatan masyarakat yang mudah diakses, inovatif, dan berkeadilan di wilayah Jagapura dan sekitarnya.
+                </p>
             </div>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <div class="bg-white p-10 rounded-[2rem] shadow-md hover:shadow-2xl transition-all duration-500 bento-card border border-pink-100 scroll-reveal">
-                    <div class="w-14 h-14 rounded-2xl bg-primary-container flex items-center justify-center mb-6">
-                        <span class="material-symbols-outlined text-on-primary-container text-3xl">visibility</span>
-                    </div>
-                    <h3 class="text-2xl font-bold text-on-surface mb-3">Visi</h3>
-                    <p class="text-on-surface-variant text-lg leading-relaxed">Menjadi puskesmas terdepan dalam pelayanan kesehatan masyarakat yang mudah diakses, inovatif, dan berkeadilan di wilayah Jagapura.</p>
+            <!-- Misi -->
+            <div class="bg-surface p-8 rounded-3xl soft-shadow bento-card border border-gray-100 scroll-reveal">
+                <div class="w-12 h-12 rounded-xl bg-secondary text-on-primary flex items-center justify-center mb-6">
+                    <span class="material-symbols-outlined text-2xl">flag</span>
                 </div>
-                <div class="bg-white p-10 rounded-[2rem] shadow-md hover:shadow-2xl transition-all duration-500 bento-card border border-pink-100 scroll-reveal">
-                    <div class="w-14 h-14 rounded-2xl bg-secondary-container flex items-center justify-center mb-6">
-                        <span class="material-symbols-outlined text-on-secondary-container text-3xl">flag</span>
-                    </div>
-                    <h3 class="text-2xl font-bold text-on-surface mb-3">Misi</h3>
-                    <ul class="space-y-3">
-                        <li class="flex gap-3 text-on-surface-variant text-lg leading-relaxed">
-                            <span class="material-symbols-outlined text-secondary shrink-0">check_circle</span>
-                            Memberikan pelayanan kesehatan yang cepat, ramah, dan berkualitas.
-                        </li>
-                        <li class="flex gap-3 text-on-surface-variant text-lg leading-relaxed">
-                            <span class="material-symbols-outlined text-secondary shrink-0">check_circle</span>
-                            Memanfaatkan teknologi untuk mempermudah akses layanan bagi seluruh masyarakat.
-                        </li>
-                        <li class="flex gap-3 text-on-surface-variant text-lg leading-relaxed">
-                            <span class="material-symbols-outlined text-secondary shrink-0">check_circle</span>
-                            Meningkatkan kapasitas dan profesionalisme tenaga kesehatan.
-                        </li>
-                        <li class="flex gap-3 text-on-surface-variant text-lg leading-relaxed">
-                            <span class="material-symbols-outlined text-secondary shrink-0">check_circle</span>
-                            Membangun kemitraan yang kuat dengan masyarakat dan pemangku kepentingan.
-                        </li>
-                    </ul>
-                </div>
+                <h3 class="text-xl font-bold text-on-background mb-3">Misi</h3>
+                <ul class="space-y-3">
+                    <li class="flex gap-3 text-on-surface-variant text-sm leading-relaxed">
+                        <span class="material-symbols-outlined text-primary shrink-0 text-lg">check_circle</span>
+                        Memberikan pelayanan kesehatan yang cepat, ramah, dan berkualitas.
+                    </li>
+                    <li class="flex gap-3 text-on-surface-variant text-sm leading-relaxed">
+                        <span class="material-symbols-outlined text-primary shrink-0 text-lg">check_circle</span>
+                        Memanfaatkan teknologi untuk mempermudah akses layanan bagi seluruh masyarakat.
+                    </li>
+                    <li class="flex gap-3 text-on-surface-variant text-sm leading-relaxed">
+                        <span class="material-symbols-outlined text-primary shrink-0 text-lg">check_circle</span>
+                        Meningkatkan kapasitas dan profesionalisme tenaga kesehatan.
+                    </li>
+                    <li class="flex gap-3 text-on-surface-variant text-sm leading-relaxed">
+                        <span class="material-symbols-outlined text-primary shrink-0 text-lg">check_circle</span>
+                        Membangun kemitraan yang kuat dengan masyarakat dan pemangku kepentingan.
+                    </li>
+                </ul>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Nilai Kami -->
-    <section class="px-6 py-24">
-        <div class="max-w-7xl mx-auto">
-            <div class="mb-16 text-center scroll-reveal">
-                <h2 class="text-4xl md:text-5xl font-black mb-4">Nilai Kami</h2>
-                <p class="text-on-surface-variant max-w-2xl mx-auto text-lg">Nilai yang menjadi landasan dalam setiap interaksi kami dengan pasien.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="bg-white p-8 rounded-[2rem] shadow-md hover:shadow-2xl transition-all duration-500 bento-card border border-pink-100 scroll-reveal text-center">
-                    <div class="w-14 h-14 mx-auto rounded-full bg-primary/10 text-primary flex items-center justify-center mb-5">
-                        <span class="material-symbols-outlined text-3xl">favorite</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-on-surface mb-2">Kepedulian</h3>
-                    <p class="text-on-surface-variant">Mendengarkan dan memahami kebutuhan setiap pasien dengan empati.</p>
-                </div>
-                <div class="bg-white p-8 rounded-[2rem] shadow-md hover:shadow-2xl transition-all duration-500 bento-card border border-pink-100 scroll-reveal text-center">
-                    <div class="w-14 h-14 mx-auto rounded-full bg-secondary/10 text-secondary flex items-center justify-center mb-5">
-                        <span class="material-symbols-outlined text-3xl">verified_user</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-on-surface mb-2">Integritas</h3>
-                    <p class="text-on-surface-variant">Menjunjung tinggi kejujuran, etika, dan transparansi dalam pelayanan.</p>
-                </div>
-                <div class="bg-white p-8 rounded-[2rem] shadow-md hover:shadow-2xl transition-all duration-500 bento-card border border-pink-100 scroll-reveal text-center">
-                    <div class="w-14 h-14 mx-auto rounded-full bg-tertiary/10 text-tertiary flex items-center justify-center mb-5">
-                        <span class="material-symbols-outlined text-3xl">lightbulb</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-on-surface mb-2">Inovasi</h3>
-                    <p class="text-on-surface-variant">Terus berinovasi menghadirkan layanan kesehatan yang lebih baik.</p>
-                </div>
-                <div class="bg-white p-8 rounded-[2rem] shadow-md hover:shadow-2xl transition-all duration-500 bento-card border border-pink-100 scroll-reveal text-center">
-                    <div class="w-14 h-14 mx-auto rounded-full bg-primary-container/60 text-primary flex items-center justify-center mb-5">
-                        <span class="material-symbols-outlined text-3xl">group</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-on-surface mb-2">Kebersamaan</h3>
-                    <p class="text-on-surface-variant">Bekerja sama membangun kesehatan masyarakat yang lebih baik.</p>
-                </div>
-            </div>
+<!-- Nilai Kami -->
+<section class="py-16 px-margin-mobile md:px-margin-desktop bg-surface">
+    <div class="max-w-[1300px] mx-auto">
+        <div class="mb-12 text-center scroll-reveal">
+            <span class="text-xs font-bold text-primary uppercase tracking-widest block mb-2">Budaya Kerja</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-on-background mb-3">Nilai-Nilai Utama</h2>
+            <p class="text-on-surface-variant max-w-xl mx-auto text-sm md:text-base">Nilai yang menjadi landasan dalam setiap interaksi kami dengan pasien.</p>
         </div>
-    </section>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-surface-container-lowest p-6 rounded-2xl text-center bento-card soft-shadow border border-gray-100 scroll-reveal">
+                <div class="w-14 h-14 mx-auto rounded-full bg-[#e6f7f6] text-primary flex items-center justify-center mb-4">
+                    <span class="material-symbols-outlined text-2xl">favorite</span>
+                </div>
+                <h3 class="text-lg font-bold text-on-background mb-2">Kepedulian</h3>
+                <p class="text-xs text-on-surface-variant leading-relaxed">Mendengarkan dan memahami kebutuhan setiap pasien dengan empati.</p>
+            </div>
 
-    <!-- CTA -->
-    <section class="px-6 pb-24">
-        <div class="max-w-7xl mx-auto animated-bg-cta rounded-3xl p-12 md:p-20 relative overflow-hidden text-center text-white shadow-2xl">
-            <div class="absolute top-0 right-0 w-64 h-64 bg-white/15 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl animate-pulse"></div>
-            <div class="absolute bottom-0 left-0 w-64 h-64 bg-black/10 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
-            <h2 class="text-4xl md:text-5xl font-black mb-6 relative z-10">Kenali Kami Lebih Dekat?</h2>
-            <p class="text-xl text-white/90 mb-10 max-w-2xl mx-auto relative z-10">Kunjungi kami atau hubungi tim kami untuk informasi lebih lanjut.</p>
-            <div class="relative z-10 flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="{{ route('spesialis') }}" class="bg-white text-primary px-10 py-4 rounded-full text-lg font-bold shadow-2xl hover:shadow-white/30 transition-all duration-300 hover:scale-105 decoration-transparent">Lihat Spesialis</a>
-                <a href="{{ route('kontak') }}" class="bg-white/20 border-2 border-white/60 text-white px-10 py-4 rounded-full text-lg font-bold hover:bg-white/30 transition-all duration-300 hover:-translate-y-1">Hubungi Kami</a>
+            <div class="bg-surface-container-lowest p-6 rounded-2xl text-center bento-card soft-shadow border border-gray-100 scroll-reveal">
+                <div class="w-14 h-14 mx-auto rounded-full bg-[#e6f7f6] text-primary flex items-center justify-center mb-4">
+                    <span class="material-symbols-outlined text-2xl">verified_user</span>
+                </div>
+                <h3 class="text-lg font-bold text-on-background mb-2">Integritas</h3>
+                <p class="text-xs text-on-surface-variant leading-relaxed">Menjunjung tinggi kejujuran, etika medis, dan transparansi pelayanan.</p>
+            </div>
+
+            <div class="bg-surface-container-lowest p-6 rounded-2xl text-center bento-card soft-shadow border border-gray-100 scroll-reveal">
+                <div class="w-14 h-14 mx-auto rounded-full bg-[#e6f7f6] text-primary flex items-center justify-center mb-4">
+                    <span class="material-symbols-outlined text-2xl">lightbulb</span>
+                </div>
+                <h3 class="text-lg font-bold text-on-background mb-2">Inovasi</h3>
+                <p class="text-xs text-on-surface-variant leading-relaxed">Terus berinovasi menghadirkan layanan digital yang mempermudah pasien.</p>
+            </div>
+
+            <div class="bg-surface-container-lowest p-6 rounded-2xl text-center bento-card soft-shadow border border-gray-100 scroll-reveal">
+                <div class="w-14 h-14 mx-auto rounded-full bg-[#e6f7f6] text-primary flex items-center justify-center mb-4">
+                    <span class="material-symbols-outlined text-2xl">group</span>
+                </div>
+                <h3 class="text-lg font-bold text-on-background mb-2">Kebersamaan</h3>
+                <p class="text-xs text-on-surface-variant leading-relaxed">Bekerja sama membangun kesehatan masyarakat yang lebih baik.</p>
             </div>
         </div>
-    </section>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-16 px-margin-mobile md:px-margin-desktop bg-surface-container-low">
+    <div class="max-w-[1300px] mx-auto bg-primary rounded-3xl p-10 md:p-14 text-center text-on-primary shadow-xl">
+        <h2 class="text-2xl md:text-4xl font-extrabold mb-4">Ingin Konsultasi Layanan Medis?</h2>
+        <p class="text-base text-on-primary/90 mb-8 max-w-xl mx-auto">Kunjungi kami atau hubungi tim kami untuk informasi lebih lanjut.</p>
+        <div class="flex flex-wrap gap-4 justify-center">
+            <a href="{{ route('spesialis') }}" class="bg-surface-container-lowest text-on-background px-8 py-3.5 rounded-full text-sm font-bold shadow-md hover:bg-gray-100 transition-all">Lihat Poliklinik</a>
+            <a href="{{ route('kontak') }}" class="bg-primary-dark/30 border border-white/40 text-white px-8 py-3.5 rounded-full text-sm font-bold hover:bg-white/20 transition-all">Hubungi Kami</a>
+        </div>
+    </div>
+</section>
 @endsection

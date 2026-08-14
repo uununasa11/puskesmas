@@ -34,6 +34,12 @@ class AuthController extends Controller
         if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
 
+            // Prevent intended redirect to background API polling endpoints
+            $intended = session('url.intended');
+            if ($intended && (str_contains($intended, '/api/') || str_contains($intended, 'live-status'))) {
+                session()->forget('url.intended');
+            }
+
             // Redirect based on role
             $user = Auth::user();
             if ($user->role === 'admin') {

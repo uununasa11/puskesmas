@@ -10,27 +10,27 @@
     <link rel="apple-touch-icon" href="{{ asset('assets/logo.png') }}">
     <link rel="stylesheet" href="{{ asset('vendor/fontawesome/css/all.min.css') }}">
     <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
-        rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('vendor/fontawesome/css/all.min.css') }}">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        "primary": "#d81b60", // Adjusted to match the image pink
-                        "primary-light": "#f8bbd9",
-                        "primary-soft": "#fce4ec",
+                        "primary": "#16a34a",
+                        "dark-teal": "#15803d",
+                        "primary-light": "#dcfce7",
+                        "primary-soft": "#f0fdf4",
                         "on-primary": "#ffffff",
                         "surface": "#ffffff",
                         "surface-card": "#ffffff",
-                        "on-surface": "#2e1a28",
-                        "muted": "#78909c", // Slate/Blue gray for inactive icons
+                        "on-surface": "#151c27",
+                        "muted": "#6c7a78",
                     },
                     fontFamily: {
-                        sans: ["DM Sans", "sans-serif"]
+                        sans: ["Plus Jakarta Sans", "sans-serif"]
                     },
                     borderRadius: {
                         DEFAULT: "1rem",
@@ -55,8 +55,8 @@
         body {
             height: 100%;
             margin: 0;
-            font-family: 'DM Sans', sans-serif;
-            background: #fafafa;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f9f9ff;
         }
 
         .nav-item {
@@ -67,7 +67,7 @@
             border-radius: 50px;
             font-size: 15px;
             font-weight: 600;
-            color: #78909c;
+            color: #6c7a78;
             cursor: pointer;
             transition: all 0.18s ease;
             text-decoration: none;
@@ -75,13 +75,19 @@
         }
 
         .nav-item:hover {
-            background: #fce4ec;
-            color: #d81b60;
+            background: #dcfce7;
+            color: #16a34a;
         }
 
         .nav-item.active {
-            background: #fce4ec;
-            color: #d81b60;
+            background: #16a34a;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .nav-item.active {
+            background: #dcfce7;
+            color: #16a34a;
             font-weight: 700;
         }
 
@@ -98,7 +104,7 @@
         }
 
         ::-webkit-scrollbar-thumb {
-            background: #f48fb1;
+            background: #86efac;
             border-radius: 99px;
         }
     </style>
@@ -112,14 +118,23 @@
         <aside id="adminSidebar"
             class="fixed inset-y-0 left-0 z-50 w-64 flex flex-col h-full bg-surface border-r border-gray-100 px-5 py-6 overflow-y-auto transition-transform duration-300 lg:static lg:translate-x-0 -translate-x-full shadow-xl lg:shadow-none">
 
+            {{-- Brand Logo --}}
+            <a href="{{ route('home') }}" class="flex items-center gap-3 px-2 mb-6 group decoration-transparent">
+                <img src="{{ asset('assets/logo.png') }}" alt="Logo Puskesmas Jagapura" class="w-10 h-10 object-contain rounded-full shadow-sm group-hover:scale-105 transition-transform" />
+                <div class="flex flex-col text-left">
+                    <span class="text-base font-extrabold text-on-surface tracking-tight">Puskesmas Jagapura</span>
+                    <span class="text-[10px] font-bold text-primary tracking-wider uppercase">Portal Admin</span>
+                </div>
+            </a>
+
             {{-- User Welcome --}}
-            <div class="flex flex-col items-center text-center pt-2 pb-8">
+            <div class="flex flex-col items-center text-center pb-6 border-b border-gray-100 mb-4">
                 <div
                     class="w-16 h-16 rounded-full bg-primary-light flex items-center justify-center mb-3 ring-2 ring-primary/20 overflow-hidden">
                     @if (auth()->user()->photo)
                         <img src="{{ asset('storage/' . auth()->user()->photo) }}" class="w-full h-full object-cover" alt="avatar">
                     @else
-                        <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=f8bbd9&color=d81b60"
+                        <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=dcfce7&color=16a34a"
                             class="w-full h-full object-cover" alt="avatar">
                     @endif
                 </div>
@@ -142,12 +157,8 @@
                     <span class="material-symbols-outlined">campaign</span> Kontrol Antrian
                 </a>
                 <a href="{{ route('admin.display') }}" target="_blank"
-                    class="nav-item {{ request()->routeIs('admin.display') && !request()->routeIs('*.pemeriksaan') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">tv</span> Display Loket
-                </a>
-                <a href="{{ route('admin.display.pemeriksaan') }}" target="_blank"
-                    class="nav-item {{ request()->routeIs('admin.display.pemeriksaan') ? 'active' : '' }}">
-                    <span class="material-symbols-outlined">stethoscope</span> Display Poli
+                    class="nav-item {{ request()->routeIs('admin.display') ? 'active' : '' }}">
+                    <span class="material-symbols-outlined">tv</span> Display Antrian
                 </a>
                 <a href="{{ route('admin.reset-queues.index') }}"
                     class="nav-item {{ request()->routeIs('admin.reset-queues.*') ? 'active' : '' }}">
@@ -180,7 +191,7 @@
                 <div class="absolute top-0 left-0 right-0 h-px bg-gray-100"></div>
 
                 <button
-                    class="w-full bg-[#df3d8b] text-white text-sm font-bold py-3 px-4 rounded-full hover:bg-primary transition-colors shadow flex items-center justify-center gap-2 mb-6">
+                    class="w-full bg-[#16a34a] text-white text-sm font-bold py-3 px-4 rounded-full hover:bg-[#15803d] transition-colors shadow flex items-center justify-center gap-2 mb-6">
                     <span class="material-symbols-outlined text-lg">podcasts</span>
                     Peringatan Darurat
                 </button>
@@ -206,27 +217,27 @@
         <div class="flex-1 flex flex-col min-h-0 overflow-hidden bg-[#fafafa]">
             {{-- Top Header --}}
             <header
-                class="bg-white border-b border-pink-50 px-4 lg:px-8 h-16 flex items-center justify-between shrink-0 shadow-sm gap-3">
+                class="bg-white border-b border-green-50 px-4 lg:px-8 h-16 flex items-center justify-between shrink-0 shadow-sm gap-3">
                 <div class="flex items-center gap-3">
                     <button id="adminSidebarToggle"
-                        class="lg:hidden w-9 h-9 rounded-full flex items-center justify-center hover:bg-pink-50 transition border border-gray-100 shadow-sm text-gray-500">
+                        class="lg:hidden w-9 h-9 rounded-full flex items-center justify-center hover:bg-green-50 transition border border-gray-100 shadow-sm text-gray-500">
                         <span class="material-symbols-outlined text-[20px]">menu</span>
                     </button>
                     <span
                         class="material-symbols-outlined text-primary text-3xl group-hover:scale-110 transition-transform duration-200 h-12 w-12 mr-4"><img
                             src="{{ asset('assets/logo.png') }}" alt="Logo"></span>
-                    <h1 class="text-[#d81b60] font-black text-lg lg:text-xl tracking-tight flex items-center gap-2">
+                    <h1 class="text-[#16a34a] font-black text-lg lg:text-xl tracking-tight flex items-center gap-2">
                         Puskesmas Jagapura</h1>
                 </div>
                 <div class="flex items-center gap-3">
-                    <button class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-pink-50 transition">
+                    <button class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-green-50 transition">
                         <span class="material-symbols-outlined text-gray-400 text-xl">notifications</span>
                     </button>
-                    <button class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-pink-50 transition">
+                    <button class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-green-50 transition">
                         <span class="material-symbols-outlined text-gray-400 text-xl">help_outline</span>
                     </button>
                     <div
-                        class="w-9 h-9 rounded-full bg-[#f8bbd9] overflow-hidden ml-2 ring-2 ring-transparent hover:ring-[#d81b60] transition cursor-pointer flex items-center justify-center text-[#d81b60] font-bold text-sm">
+                        class="w-9 h-9 rounded-full bg-[#dcfce7] overflow-hidden ml-2 ring-2 ring-transparent hover:ring-[#16a34a] transition cursor-pointer flex items-center justify-center text-[#16a34a] font-bold text-sm">
                         {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                     </div>
                     {{-- Hidden Logout Form triggered by avatar --}}
@@ -234,7 +245,7 @@
                         @csrf
                     </form>
                     <button onclick="document.getElementById('logout-form').submit()"
-                        class="text-xs text-gray-400 hover:text-[#d81b60] font-medium ml-1" title="Keluar">
+                        class="text-xs text-gray-400 hover:text-[#16a34a] font-medium ml-1" title="Keluar">
                         <span class="material-symbols-outlined text-base">logout</span>
                     </button>
                 </div>
@@ -286,6 +297,51 @@
         if (aOverlay) {
             aOverlay.addEventListener('click', toggleAdminSidebar);
         }
+    </script>
+
+    <!-- SweetAlert2 Listener -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            @if(session('popup_success') || session('success'))
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Berhasil!',
+                    text: "{{ session('popup_success') ?? session('success') }}",
+                    confirmButtonColor: '#16a34a',
+                    customClass: { popup: 'rounded-3xl', confirmButton: 'rounded-full px-6 py-2.5 font-bold' }
+                });
+            @endif
+
+            @if(session('popup_error') || session('error'))
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Perhatian',
+                    text: "{{ session('popup_error') ?? session('error') }}",
+                    confirmButtonColor: '#16a34a',
+                    customClass: { popup: 'rounded-3xl', confirmButton: 'rounded-full px-6 py-2.5 font-bold' }
+                });
+            @endif
+
+            @if(session('status'))
+                Swal.fire({
+                    icon: 'info',
+                    title: 'Informasi',
+                    text: "{{ session('status') }}",
+                    confirmButtonColor: '#16a34a',
+                    customClass: { popup: 'rounded-3xl', confirmButton: 'rounded-full px-6 py-2.5 font-bold' }
+                });
+            @endif
+
+            @if(isset($errors) && $errors->any())
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Gagal Validasi',
+                    html: '<ul style="text-align: left; margin: 0; padding-left: 1rem;">@foreach($errors->all() as $err)<li>{{ $err }}</li>@endforeach</ul>',
+                    confirmButtonColor: '#16a34a',
+                    customClass: { popup: 'rounded-3xl', confirmButton: 'rounded-full px-6 py-2.5 font-bold' }
+                });
+            @endif
+        });
     </script>
     @stack('scripts')
 </body>

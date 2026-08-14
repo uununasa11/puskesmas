@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+﻿@extends('layouts.admin')
 
 @section('title', 'Manage Antrian')
 @section('page-title', 'Manage Antrian Per Poli')
@@ -31,7 +31,7 @@
         <span class="material-symbols-outlined text-[16px]">sync</span>
         Halaman otomatis refresh tiap 30 detik
     </p>
-    <button onclick="window.location.reload()" class="text-xs text-pink-600 font-bold flex items-center gap-1 hover:underline">
+    <button onclick="window.location.reload()" class="text-xs text-green-600 font-bold flex items-center gap-1 hover:underline">
         <span class="material-symbols-outlined text-[14px]">refresh</span> Refresh Sekarang
     </button>
 </div>
@@ -43,18 +43,18 @@
             $poliIndex = $loop->index;
             $hasActive = $poli->current_queue !== null;
         @endphp
-        <div class="bg-white rounded-2xl shadow-sm border border-pink-50 flex flex-col relative overflow-hidden transition-all hover:shadow-md
-            {{ $hasActive ? 'ring-2 ring-pink-300' : '' }}">
+        <div class="bg-white rounded-2xl shadow-sm border border-green-50 flex flex-col relative overflow-hidden transition-all hover:shadow-md
+            {{ $hasActive ? 'ring-2 ring-green-300' : '' }}">
 
             {{-- Top bar color --}}
-            <div class="h-1.5 w-full {{ $hasActive ? 'bg-gradient-to-r from-pink-400 to-rose-500' : 'bg-gray-200' }}"></div>
+            <div class="h-1.5 w-full {{ $hasActive ? 'bg-gradient-to-r from-green-400 to-green-600' : 'bg-gray-200' }}"></div>
 
             <div class="p-5 flex flex-col flex-1">
 
                 {{-- Header --}}
                 <div class="flex justify-between items-start mb-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl {{ $hasActive ? 'bg-pink-100 text-[#d81b60]' : 'bg-gray-100 text-gray-500' }} flex items-center justify-center shrink-0">
+                        <div class="w-10 h-10 rounded-xl {{ $hasActive ? 'bg-green-100 text-[#16a34a]' : 'bg-gray-100 text-gray-500' }} flex items-center justify-center shrink-0">
                             <i class="{{ $poli->icon ?? 'fa-solid fa-hospital' }} text-xl"></i>
                         </div>
                         <div>
@@ -63,8 +63,11 @@
                         </div>
                     </div>
                     <div class="text-right flex flex-col gap-1">
-                        <span class="inline-block px-2.5 py-1 bg-pink-50 text-pink-700 text-[11px] font-bold rounded-full">
+                        <span class="inline-block px-2.5 py-1 bg-green-50 text-green-700 text-[11px] font-bold rounded-full">
                             {{ $poli->remaining_queue }} menunggu
+                        </span>
+                        <span class="inline-block px-2.5 py-1 bg-blue-50 text-blue-700 text-[11px] font-bold rounded-full">
+                            {{ $poli->waiting_for_doctor ?? 0 }} ke dokter
                         </span>
                         <span class="text-[10px] text-gray-400">Total: {{ $poli->total_queue }}</span>
                     </div>
@@ -72,15 +75,22 @@
 
                 {{-- Display Number --}}
                 <div class="bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl border border-gray-200 p-5 mb-4 flex flex-col items-center justify-center text-center min-h-[130px]">
-                    <p class="text-[9px] uppercase font-black tracking-[0.2em] text-[#d81b60] mb-1">SEDANG DIPANGGIL</p>
+                    <p class="text-[9px] uppercase font-black tracking-[0.2em] text-[#16a34a] mb-1">SEDANG DIPANGGIL</p>
                     <div class="text-6xl font-black {{ $hasActive ? 'text-gray-900' : 'text-gray-300' }} leading-none mb-2">
                         {{ $hasActive ? $poli->current_queue->nomor_antrian : '—' }}
                     </div>
                     @if($hasActive)
                         <p class="text-xs font-bold text-gray-500">{{ $poli->current_queue->pasien->name ?? 'Unknown' }}</p>
-                        <p class="text-[10px] text-gray-400 mt-0.5">
-                            Dipanggil: {{ $poli->current_queue->dipanggil_at?->format('H:i') }}
-                        </p>
+                        <div class="flex items-center gap-2 mt-1">
+                            <p class="text-[10px] text-gray-400">
+                                Dipanggil: {{ $poli->current_queue->dipanggil_at?->format('H:i') }}
+                            </p>
+                            @if(($poli->current_queue->kategori ?? 'umum') === 'bpjs')
+                                <span class="px-2 py-0.5 bg-blue-100 text-blue-600 rounded-full text-[8px] font-black uppercase">BPJS</span>
+                            @else
+                                <span class="px-2 py-0.5 bg-green-100 text-green-600 rounded-full text-[8px] font-black uppercase">Umum</span>
+                            @endif
+                        </div>
                     @else
                         <p class="text-xs font-bold text-gray-400">Belum ada yang dipanggil</p>
                     @endif
@@ -118,7 +128,7 @@
                             @csrf @method('PUT')
                             <input type="hidden" name="action" value="call_next">
                             <button type="submit"
-                                class="w-full bg-[#f06292] text-white py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 hover:bg-[#d81b60] transition shadow-sm
+                                class="w-full bg-[#16a34a] text-white py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 hover:bg-[#15803d] transition shadow-sm
                                 {{ (!$poli->next_queue && !$hasActive) ? 'opacity-50 cursor-not-allowed' : '' }}"
                                 {{ (!$poli->next_queue && !$hasActive) ? 'disabled' : '' }}>
                                 <span class="material-symbols-outlined text-[16px]">{{ $hasActive ? 'skip_next' : 'campaign' }}</span>
@@ -238,7 +248,7 @@
 
         {{-- Status legend --}}
         <div class="px-5 py-3 border-b border-gray-100 flex gap-3 text-[10px] font-bold flex-wrap">
-            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-pink-500 inline-block"></span> Dipanggil</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500 inline-block"></span> Dipanggil</span>
             <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-400 inline-block"></span> Check-in</span>
             <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-400 inline-block"></span> Selesai</span>
             <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-gray-300 inline-block"></span> Menunggu</span>
@@ -334,7 +344,7 @@
     let activePickPoliId = null;
 
     const statusColor = {
-        dipanggil: 'bg-pink-100 text-pink-700 border-pink-200',
+        dipanggil: 'bg-green-100 text-green-700 border-green-200',
         check_in:  'bg-blue-100  text-blue-700  border-blue-200',
         selesai:   'bg-green-100 text-green-700 border-green-200',
         menunggu:  'bg-gray-100  text-gray-600  border-gray-200',
@@ -367,7 +377,7 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = `flex items-center justify-between w-full p-3 rounded-xl border-2 text-left transition
-                    ${isCurrent ? 'border-pink-400 bg-pink-50' : 'border-gray-100 hover:border-pink-200 hover:bg-pink-50'}`;
+                    ${isCurrent ? 'border-green-400 bg-green-50' : 'border-gray-100 hover:border-green-200 hover:bg-green-50'}`;
 
                 btn.innerHTML = `
                     <div class="flex items-center gap-3">
@@ -378,7 +388,7 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-2">
-                        ${isCurrent ? '<span class="text-[10px] font-black text-pink-600 uppercase">Aktif</span>' : ''}
+                        ${isCurrent ? '<span class="text-[10px] font-black text-green-600 uppercase">Aktif</span>' : ''}
                         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${colorClass}">${label}</span>
                         ${!isCurrent ? '<span class="material-symbols-outlined text-gray-300 text-[18px]">chevron_right</span>' : ''}
                     </div>`;

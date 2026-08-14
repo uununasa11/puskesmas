@@ -40,11 +40,11 @@
                     <form action="{{ route('pasien.settings.photo') }}" method="POST" enctype="multipart/form-data" id="photoForm">
                         @csrf
                         <label class="relative cursor-pointer group">
-                            <div class="w-24 h-24 rounded-full ring-4 ring-pink-200 overflow-hidden bg-pink-100 flex items-center justify-center">
+                            <div class="w-24 h-24 rounded-full ring-4 ring-green-200 overflow-hidden bg-green-100 flex items-center justify-center">
                                 @if($user->photo)
                                     <img src="{{ asset('storage/' . $user->photo) }}" class="w-full h-full object-cover" id="photoPreview">
                                 @else
-                                    <img src="https://ui-avatars.com/api/?name={{ urlencode($user->name) }}&background=f8bbd9&color=d81b60&size=96" class="w-full h-full object-cover" id="photoPreview">
+                                    <img src="https://ui-avatars.com/api/?name={{ urlencode($user->name) }}&background=dcfce7&color=16a34a&size=96" class="w-full h-full object-cover" id="photoPreview">
                                 @endif
                             </div>
                             <div class="absolute inset-0 rounded-full bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
@@ -56,7 +56,7 @@
 
                     <div class="flex-1">
                         <h3 class="text-2xl font-black text-gray-900 leading-tight">{{ $user->name }}</h3>
-                        <span class="inline-flex items-center gap-1.5 mt-2 px-3 py-1 bg-pink-100 text-[#d81b60] rounded-full text-[10px] font-black">
+                        <span class="inline-flex items-center gap-1.5 mt-2 px-3 py-1 bg-green-100 text-[#16a34a] rounded-full text-[10px] font-black">
                             <span class="material-symbols-outlined text-[12px]">verified</span> Pasien Terverifikasi
                         </span>
                     </div>
@@ -110,7 +110,7 @@
 
         <div class="bg-white rounded-[2rem] p-7 border border-gray-100 shadow-sm relative overflow-hidden">
             <div class="flex items-center gap-2 mb-4">
-                <span class="material-symbols-outlined text-[#d81b60] text-[20px]">location_on</span>
+                <span class="material-symbols-outlined text-[#16a34a] text-[20px]">location_on</span>
                 <p class="text-sm font-black text-gray-700">Alamat Lengkap</p>
             </div>
             <p class="text-sm font-medium text-gray-600 leading-relaxed">
@@ -136,34 +136,34 @@
                 <div>
                     <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">Nama Lengkap</label>
                     <input type="text" name="name" value="{{ old('name', $user->name) }}" required
-                           class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-200 focus:border-pink-300 transition">
+                           class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-200 focus:border-green-300 transition">
                 </div>
 
                 {{-- Phone --}}
                 <div>
                     <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">Nomor Telepon</label>
                     <input type="tel" name="phone" value="{{ old('phone', $user->phone) }}"
-                           class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-200 focus:border-pink-300 transition" placeholder="08xxxxxxxxxx">
+                           class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-200 focus:border-green-300 transition" placeholder="08xxxxxxxxxx">
                 </div>
 
                 {{-- NIK --}}
                 <div>
                     <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">NIK (16 digit)</label>
                     <input type="text" name="nik" value="{{ old('nik', $user->nik) }}" maxlength="30"
-                           class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-200 focus:border-pink-300 transition" placeholder="3275xxxxxxxxxxxxxxx">
+                           class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-200 focus:border-green-300 transition" placeholder="3275xxxxxxxxxxxxxxx">
                 </div>
 
                 {{-- Tanggal Lahir --}}
                 <div>
                     <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">Tanggal Lahir</label>
                     <input type="date" name="birth_date" value="{{ old('birth_date', $user->birth_date?->format('Y-m-d')) }}"
-                           class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-200 focus:border-pink-300 transition">
+                           class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-200 focus:border-green-300 transition">
                 </div>
 
                 {{-- Golongan Darah --}}
                 <div>
                     <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">Golongan Darah</label>
-                    <select name="golongan_darah" class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-200 focus:border-pink-300 transition">
+                    <select name="golongan_darah" class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-200 focus:border-green-300 transition">
                         <option value="">-- Pilih --</option>
                         @foreach($golonganOptions as $g)
                         <option value="{{ $g }}" {{ old('golongan_darah', $user->golongan_darah) === $g ? 'selected' : '' }}>{{ $g }}</option>
@@ -174,7 +174,7 @@
                 {{-- Gender --}}
                 <div>
                     <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">Jenis Kelamin</label>
-                    <select name="gender" class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-200 focus:border-pink-300 transition">
+                    <select name="gender" class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-200 focus:border-green-300 transition">
                         <option value="">-- Pilih --</option>
                         <option value="Laki-laki" {{ old('gender', $user->gender) === 'Laki-laki' ? 'selected' : '' }}>Laki-laki</option>
                         <option value="Perempuan" {{ old('gender', $user->gender) === 'Perempuan' ? 'selected' : '' }}>Perempuan</option>
@@ -185,7 +185,7 @@
             {{-- Alamat --}}
             <div>
                 <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">Alamat Lengkap</label>
-                <textarea name="address" rows="3" class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-pink-200 focus:border-pink-300 transition resize-none" placeholder="Masukkan alamat lengkap...">{{ old('address', $user->address) }}</textarea>
+                <textarea name="address" rows="3" class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-200 focus:border-green-300 transition resize-none" placeholder="Masukkan alamat lengkap...">{{ old('address', $user->address) }}</textarea>
             </div>
 
             {{-- Submit --}}
@@ -199,7 +199,7 @@
                     @endif
                 </p>
                 <button type="submit"
-                        class="flex items-center gap-2 bg-[#880e4f] text-white px-8 py-3.5 rounded-full font-black text-sm shadow-lg shadow-pink-200 hover:bg-[#6a0036] transition">
+                        class="flex items-center gap-2 bg-[#15803d] text-white px-8 py-3.5 rounded-full font-black text-sm shadow-lg shadow-green-200 hover:bg-[#14532d] transition">
                     <span class="material-symbols-outlined text-[18px]">edit</span> Simpan Profil
                 </button>
             </div>

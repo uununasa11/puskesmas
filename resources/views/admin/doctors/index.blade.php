@@ -1,4 +1,4 @@
-{{-- resources/views/admin/doctors/index.blade.php --}}
+﻿{{-- resources/views/admin/doctors/index.blade.php --}}
 @extends('layouts.admin')
 
 @section('title', 'Manajemen Dokter')
@@ -13,7 +13,7 @@
             <p class="text-sm font-bold text-gray-400 mt-1 uppercase tracking-widest">Kelola dan pantau {{ $doctors->count() }} praktisi aktif di fasilitas Anda.</p>
         </div>
         <a href="{{ route('admin.doctors.create') }}" 
-           class="bg-[#d81b60] text-white px-10 py-4 rounded-full text-base font-black hover:bg-[#c2185b] transition shadow-xl shadow-pink-500/20 flex items-center gap-3 active:scale-95">
+           class="bg-[#16a34a] text-white px-10 py-4 rounded-full text-base font-black hover:bg-[#15803d] transition shadow-xl shadow-green-500/20 flex items-center gap-3 active:scale-95">
             <span class="material-symbols-outlined text-[24px]">person_add</span>
             Tambah Dokter Baru
         </a>
@@ -23,8 +23,8 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {{-- Total Staff --}}
         <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-100 flex items-center gap-6 hover:shadow-md transition group overflow-hidden relative">
-            <div class="absolute -right-4 -top-4 w-24 h-24 bg-pink-50 rounded-full opacity-50 group-hover:scale-110 transition-transform"></div>
-            <div class="w-16 h-16 rounded-3xl bg-pink-50 text-[#d81b60] flex items-center justify-center shrink-0 relative z-10">
+            <div class="absolute -right-4 -top-4 w-24 h-24 bg-green-50 rounded-full opacity-50 group-hover:scale-110 transition-transform"></div>
+            <div class="w-16 h-16 rounded-3xl bg-green-50 text-[#16a34a] flex items-center justify-center shrink-0 relative z-10">
                  <span class="material-symbols-outlined text-3xl">stethoscope</span>
             </div>
             <div class="relative z-10">
@@ -84,10 +84,10 @@
             $spec = $doctor->dokter->keahlian ?? ($doctor->dokter->poli->nama_poli ?? 'Poli Umum');
             $role = $doctor->dokter->alumni ?? 'Dokter Umum';
         @endphp
-        <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100 relative group hover:border-pink-200 transition-all flex flex-col hover:shadow-xl hover:shadow-pink-500/5">
+        <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100 relative group hover:border-green-200 transition-all flex flex-col hover:shadow-xl hover:shadow-green-500/5">
             {{-- Header info: Rating & Badge --}}
             <div class="flex justify-between items-start mb-6 w-full">
-                <span class="bg-pink-100 text-[#d81b60] text-[10px] font-black uppercase tracking-[0.15em] px-4 py-1.5 rounded-full border border-pink-200">
+                <span class="bg-green-100 text-[#16a34a] text-[10px] font-black uppercase tracking-[0.15em] px-4 py-1.5 rounded-full border border-green-200">
                     {{ $spec }}
                 </span>
                 <div class="flex items-center gap-1.5 text-purple-600 bg-purple-50 px-3 py-1.5 rounded-full border border-purple-100">
@@ -102,7 +102,7 @@
                     @if($doctor->photo)
                         <img src="{{ asset('storage/' . $doctor->photo) }}" class="w-full h-full object-cover">
                     @else
-                        <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-pink-50 to-white text-[#d81b60] font-black text-2xl uppercase">
+                        <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-green-50 to-white text-[#16a34a] font-black text-2xl uppercase">
                              {{ substr($doctor->name, 0, 1) }}
                         </div>
                     @endif
@@ -160,8 +160,8 @@
 
         {{-- Add Member Placeholder Card --}}
         <a href="{{ route('admin.doctors.create') }}" 
-           class="bg-[#fff9fc] rounded-[2.5rem] p-8 border-2 border-dashed border-[#f8bbd0]/50 flex flex-col items-center justify-center text-center group hover:bg-white hover:border-[#f06292] transition-all min-h-[400px]">
-            <div class="w-20 h-20 rounded-full bg-[#fce4ec] text-[#d81b60] flex items-center justify-center mb-8 group-hover:scale-110 transition-transform shadow-inner border border-white">
+           class="bg-[#f0fdf4] rounded-[2.5rem] p-8 border-2 border-dashed border-[#86efac]/50 flex flex-col items-center justify-center text-center group hover:bg-white hover:border-[#16a34a] transition-all min-h-[400px]">
+            <div class="w-20 h-20 rounded-full bg-[#dcfce7] text-[#16a34a] flex items-center justify-center mb-8 group-hover:scale-110 transition-transform shadow-inner border border-white">
                 <span class="material-symbols-outlined text-4xl">add</span>
             </div>
             <h4 class="text-2xl font-black text-gray-900 leading-tight">Tambah Anggota</h4>

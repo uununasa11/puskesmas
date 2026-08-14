@@ -15,7 +15,7 @@
                 <span class="material-symbols-outlined text-[14px]">sync</span>
                 Otomatis refresh tiap 30 detik
             </p>
-            <button onclick="window.location.reload()" class="text-xs text-[#d81b60] font-bold hover:underline">
+            <button onclick="window.location.reload()" class="text-xs text-[#16a34a] font-bold hover:underline">
                 Refresh Sekarang
             </button>
         </div>
@@ -27,13 +27,13 @@
             @php
                 $hasActive = $poli->current_queue !== null;
             @endphp
-            <div class="bg-white rounded-3xl shadow-sm border border-pink-50 flex flex-col relative overflow-hidden transition-all hover:shadow-md
-                {{ $hasActive ? 'ring-1 ring-pink-200' : '' }}">
+            <div class="bg-white rounded-3xl shadow-sm border border-green-50 flex flex-col relative overflow-hidden transition-all hover:shadow-md
+                {{ $hasActive ? 'ring-1 ring-green-200' : '' }}">
 
                 {{-- Header Poli --}}
                 <div class="p-6 pb-4 border-b border-gray-50 flex justify-between items-start">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl {{ $hasActive ? 'bg-[#fce4ec] text-[#d81b60]' : 'bg-gray-100 text-gray-500' }} flex items-center justify-center shrink-0">
+                        <div class="w-10 h-10 rounded-xl {{ $hasActive ? 'bg-[#dcfce7] text-[#16a34a]' : 'bg-gray-100 text-gray-500' }} flex items-center justify-center shrink-0">
                             <i class="{{ $poli->icon ?? 'fa-solid fa-hospital' }} text-xl"></i>
                         </div>
                         <div>
@@ -44,8 +44,8 @@
                 </div>
 
                 {{-- Display Angka Antrian --}}
-                <div class="p-6 flex flex-col items-center justify-center text-center bg-gradient-to-b from-transparent to-gray-50/50 min-h-[160px]">
-                    <p class="text-[10px] uppercase font-black tracking-[0.2em] {{ $hasActive ? 'text-[#d81b60]' : 'text-gray-400' }} mb-2">
+                <div class="p-6 flex flex-col items-center justify-center text-center bg-white min-h-[160px]">
+                    <p class="text-[10px] uppercase font-black tracking-[0.2em] {{ $hasActive ? 'text-[#16a34a]' : 'text-gray-400' }} mb-2">
                         SEKARANG MELAYANI
                     </p>
                     <div class="text-6xl font-black {{ $hasActive ? 'text-gray-900' : 'text-gray-200' }} tracking-tight mb-2 live-main-number" data-poli-id="{{ $poli->id }}">
@@ -98,8 +98,8 @@
                 </div>
             </div>
         @empty
-            <div class="col-span-full bg-white rounded-3xl p-12 text-center border-2 border-dashed border-pink-100">
-                <span class="material-symbols-outlined text-6xl text-pink-200 mb-4">home_health</span>
+            <div class="col-span-full bg-white rounded-3xl p-12 text-center border-2 border-dashed border-green-100">
+                <span class="material-symbols-outlined text-6xl text-green-200 mb-4">home_health</span>
                 <h3 class="text-xl font-black text-gray-900 mb-2">Belum Ada Klinik Aktif</h3>
                 <p class="text-sm text-gray-500">Saat ini belum ada data poli yang tersedia.</p>
             </div>

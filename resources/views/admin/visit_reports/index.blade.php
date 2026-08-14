@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+﻿@extends('layouts.admin')
 
 @section('title', 'Laporan Kunjungan')
 @section('page-title', 'Laporan Kunjungan')
@@ -6,21 +6,21 @@
 @section('content')
 <div class="flex flex-col gap-8">
     {{-- Filter Row --}}
-    <div class="bg-white rounded-2xl p-6 shadow-sm border border-pink-50 flex flex-wrap items-center gap-6">
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-green-50 flex flex-wrap items-center gap-6">
         <form action="{{ route('admin.visit-reports.index') }}" method="GET" class="flex flex-wrap items-center gap-4 w-full md:w-auto">
             <div class="flex flex-col gap-1.5">
-                <label class="text-[10px] font-black text-pink-500 uppercase tracking-widest px-1">Pilih Tanggal</label>
+                <label class="text-[10px] font-black text-green-500 uppercase tracking-widest px-1">Pilih Tanggal</label>
                 <div class="relative">
                     <input type="date" name="date" value="{{ $date }}" 
                            onchange="this.form.submit()"
-                           class="bg-gray-50 border border-gray-100 rounded-xl px-4 py-2.5 text-xs font-bold text-gray-700 focus:ring-2 focus:ring-pink-200 focus:border-pink-400 outline-none transition">
+                           class="bg-gray-50 border border-gray-100 rounded-xl px-4 py-2.5 text-xs font-bold text-gray-700 focus:ring-2 focus:ring-green-200 focus:border-green-400 outline-none transition">
                 </div>
             </div>
 
             <div class="flex flex-col gap-1.5">
-                <label class="text-[10px] font-black text-pink-500 uppercase tracking-widest px-1">Poli / Unit</label>
+                <label class="text-[10px] font-black text-green-500 uppercase tracking-widest px-1">Poli / Unit</label>
                 <select name="poli_id" onchange="this.form.submit()"
-                        class="bg-gray-50 border border-gray-100 rounded-xl px-4 py-2.5 text-xs font-bold text-gray-700 focus:ring-2 focus:ring-pink-200 focus:border-pink-400 outline-none transition cursor-pointer">
+                        class="bg-gray-50 border border-gray-100 rounded-xl px-4 py-2.5 text-xs font-bold text-gray-700 focus:ring-2 focus:ring-green-200 focus:border-green-400 outline-none transition cursor-pointer">
                     <option value="">Semua Poli</option>
                     @foreach($polis as $p)
                         <option value="{{ $p->id }}" {{ $poliId == $p->id ? 'selected' : '' }}>{{ $p->nama_poli }}</option>
@@ -46,7 +46,7 @@
     {{-- Top Stats Row --}}
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {{-- Stat 1 --}}
-        <div class="bg-white rounded-2xl p-6 shadow-sm border-l-4 border-[#d81b60]">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border-l-4 border-[#16a34a]">
             <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Total Kunjungan</p>
             <div class="flex items-baseline gap-2">
                 <span class="text-3xl font-black text-gray-900">{{ number_format($totalVisits) }}</span>
@@ -70,11 +70,11 @@
             </div>
         </div>
         {{-- Stat 4 --}}
-        <div class="bg-gradient-to-br from-[#d81b60] to-[#ad1457] rounded-2xl p-6 shadow-sm text-white relative overflow-hidden">
+        <div class="bg-gradient-to-br from-[#16a34a] to-[#15803d] rounded-2xl p-6 shadow-sm text-white relative overflow-hidden">
             <div class="absolute -right-4 -bottom-4 opacity-10">
                 <span class="material-symbols-outlined text-8xl">analytics</span>
             </div>
-            <p class="text-[10px] font-black text-pink-200 uppercase tracking-widest mb-2">Denyut Kesehatan</p>
+            <p class="text-[10px] font-black text-green-200 uppercase tracking-widest mb-2">Denyut Kesehatan</p>
             <h3 class="text-xl font-black leading-tight">Status Sistem<br>Seimbang</h3>
         </div>
     </div>
@@ -94,9 +94,9 @@
                 $percentage = $stat['quota'] > 0 ? min(100, round(($stat['filled'] / $stat['quota']) * 100)) : 0;
                 $isFull = $stat['is_full'];
             @endphp
-            <div class="bg-white rounded-[1.5rem] p-6 border border-gray-100 shadow-sm relative overflow-hidden group hover:border-pink-200 transition-all">
+            <div class="bg-white rounded-[1.5rem] p-6 border border-gray-100 shadow-sm relative overflow-hidden group hover:border-green-200 transition-all">
                 <div class="flex items-start justify-between mb-4">
-                    <div class="w-10 h-10 rounded-2xl bg-gray-50 text-gray-400 group-hover:bg-pink-50 group-hover:text-pink-500 flex items-center justify-center transition-colors">
+                    <div class="w-10 h-10 rounded-2xl bg-gray-50 text-gray-400 group-hover:bg-green-50 group-hover:text-green-500 flex items-center justify-center transition-colors">
                         <i class="{{ $stat['poli']->icon ?? 'fa-solid fa-hospital' }} text-sm"></i>
                     </div>
                     <div class="px-2 py-1 rounded-lg text-[9px] font-black {{ $isFull ? 'bg-red-50 text-red-500' : 'bg-green-50 text-green-500' }} uppercase tracking-widest">
@@ -111,7 +111,7 @@
                     <span class="text-xs font-black {{ $isFull ? 'text-red-500' : 'text-gray-900' }}">{{ $stat['filled'] }} / {{ $stat['quota'] }}</span>
                 </div>
                 <div class="h-1.5 w-full bg-gray-50 rounded-full overflow-hidden">
-                    <div class="h-full {{ $isFull ? 'bg-red-500' : 'bg-pink-500' }} rounded-full transition-all duration-700" style="width: {{ $percentage }}%"></div>
+                    <div class="h-full {{ $isFull ? 'bg-red-500' : 'bg-green-500' }} rounded-full transition-all duration-700" style="width: {{ $percentage }}%"></div>
                 </div>
             </div>
             @endforeach
@@ -119,7 +119,7 @@
     </div>
 
     {{-- Visit Log & Performance --}}
-    <div class="bg-white rounded-[2rem] shadow-sm border border-pink-50 overflow-hidden">
+    <div class="bg-white rounded-[2rem] shadow-sm border border-green-50 overflow-hidden">
         <div class="p-8 border-b border-gray-50 flex items-center justify-between bg-gray-50/30">
             <div>
                 <h2 class="text-lg font-black text-gray-900">Log Aktivitas Kunjungan</h2>
@@ -150,14 +150,14 @@
                     @endphp
                     <tr class="border-b border-gray-50 hover:bg-gray-50/30 transition group">
                         <td class="px-8 py-5">
-                            <span class="text-xs font-black text-gray-400 group-hover:text-pink-500 transition-colors">{{ $log->created_at->format('H:i') }}</span>
+                            <span class="text-xs font-black text-gray-400 group-hover:text-green-500 transition-colors">{{ $log->created_at->format('H:i') }}</span>
                         </td>
                         <td class="px-8 py-5">
                             <span class="text-xs font-mono font-bold bg-gray-100 text-gray-700 px-2 py-1 rounded-lg">{{ $log->nomor_antrian }}</span>
                         </td>
                         <td class="px-8 py-5 text-gray-900 font-black uppercase">{{ $log->pasien->name ?? 'Tidak Dikenal' }}</td>
                         <td class="px-8 py-5">
-                            <span class="inline-block px-3 py-1 bg-pink-50 text-pink-600 text-[10px] font-black rounded-full uppercase tracking-tighter">{{ $log->poli->nama_poli ?? 'Umum' }}</span>
+                            <span class="inline-block px-3 py-1 bg-green-50 text-green-600 text-[10px] font-black rounded-full uppercase tracking-tighter">{{ $log->poli->nama_poli ?? 'Umum' }}</span>
                         </td>
                         <td class="px-8 py-5 font-bold text-gray-600">{{ $duration }}</td>
                         <td class="px-8 py-5">

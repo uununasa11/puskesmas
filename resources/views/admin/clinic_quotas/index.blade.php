@@ -6,7 +6,7 @@
 @section('content')
 <div class="flex flex-col gap-8">
     {{-- Header & Logic --}}
-    <div class="bg-white rounded-[2rem] p-8 shadow-sm border border-pink-50 flex flex-wrap items-center justify-between gap-6">
+    <div class="bg-white rounded-[2rem] p-8 shadow-sm border border-green-50 flex flex-wrap items-center justify-between gap-6">
         <div>
             <h2 class="text-2xl font-black text-gray-900">Kontrol Antrian & Kuota</h2>
             <p class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mt-1">Atur kapasitas harian unit layanan kesehatan</p>
@@ -29,7 +29,7 @@
     {{-- Quota Grid --}}
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         @foreach($quotas as $q)
-        <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100 relative group flex flex-col h-full hover:border-pink-200 transition-all duration-500">
+        <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-gray-100 relative group flex flex-col h-full hover:border-green-200 transition-all duration-500">
             {{-- Status Badge --}}
             <div class="absolute top-8 right-8">
                 @if($q['is_custom'])
@@ -40,7 +40,7 @@
             </div>
 
             {{-- Icon & Info --}}
-            <div class="w-14 h-14 rounded-3xl bg-gray-50 text-gray-400 flex items-center justify-center mb-6 group-hover:bg-pink-50 group-hover:text-pink-500 transition-colors duration-500">
+            <div class="w-14 h-14 rounded-3xl bg-gray-50 text-gray-400 flex items-center justify-center mb-6 group-hover:bg-green-50 group-hover:text-green-500 transition-colors duration-500">
                 <i class="{{ $q['icon'] ?? 'fa-solid fa-hospital' }} text-xl"></i>
             </div>
 
@@ -55,9 +55,9 @@
                     <p class="text-[9px] font-black text-gray-400 uppercase mb-1">Bawaan</p>
                     <p class="text-lg font-black text-gray-900">{{ $q['default_quota'] }}</p>
                 </div>
-                <div class="bg-pink-50 rounded-2xl p-4 border border-pink-100">
-                    <p class="text-[9px] font-black text-pink-500 uppercase mb-1">Hari Ini</p>
-                    <p class="text-lg font-black text-pink-600">{{ $q['current_quota'] }}</p>
+                <div class="bg-green-50 rounded-2xl p-4 border border-green-100">
+                    <p class="text-[9px] font-black text-green-500 uppercase mb-1">Hari Ini</p>
+                    <p class="text-lg font-black text-green-600">{{ $q['current_quota'] }}</p>
                 </div>
             </div>
 
@@ -71,7 +71,7 @@
                 <form action="{{ route('admin.clinic-quotas.reset', $q['id']) }}" method="POST" onsubmit="return confirm('Kembalikan ke kuota default?')">
                     @csrf
                     <input type="hidden" name="date" value="{{ $date }}">
-                    <button type="submit" class="w-12 h-12 rounded-2xl border-2 border-gray-100 flex items-center justify-center text-gray-400 hover:border-pink-200 hover:text-pink-500 transition-all">
+                    <button type="submit" class="w-12 h-12 rounded-2xl border-2 border-gray-100 flex items-center justify-center text-gray-400 hover:border-green-200 hover:text-green-500 transition-all">
                         <span class="material-symbols-outlined text-[20px]">history</span>
                     </button>
                 </form>
@@ -98,16 +98,16 @@
                 <input type="hidden" name="date" value="{{ $date }}">
                 
                 <div class="mb-8">
-                    <label class="text-[10px] font-black text-pink-500 uppercase tracking-widest mb-3 block">Jumlah Kuota Pasien</label>
+                    <label class="text-[10px] font-black text-green-500 uppercase tracking-widest mb-3 block">Jumlah Kuota Pasien</label>
                     <div class="relative">
                         <input type="number" name="kuota" id="modal-input-quota" required min="1"
-                               class="w-full bg-gray-50 border-2 border-gray-100 rounded-2xl px-6 py-4 text-lg font-black text-gray-900 focus:border-pink-500 focus:ring-0 transition outline-none">
+                               class="w-full bg-gray-50 border-2 border-gray-100 rounded-2xl px-6 py-4 text-lg font-black text-gray-900 focus:border-green-500 focus:ring-0 transition outline-none">
                         <span class="absolute right-6 top-1/2 -translate-y-1/2 text-[10px] font-black text-gray-400 uppercase">Pasien</span>
                     </div>
                 </div>
 
                 <div class="flex flex-col gap-3">
-                    <button type="submit" class="w-full bg-[#d81b60] text-white py-4 rounded-2xl text-xs font-black uppercase tracking-widest shadow-lg shadow-pink-200 hover:scale-[1.02] transition">
+                    <button type="submit" class="w-full bg-[#16a34a] text-white py-4 rounded-2xl text-xs font-black uppercase tracking-widest shadow-lg shadow-green-200 hover:scale-[1.02] transition">
                         Simpan Perubahan
                     </button>
                     <button type="button" onclick="closeQuotaModal()" class="w-full py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest hover:text-gray-600 transition">

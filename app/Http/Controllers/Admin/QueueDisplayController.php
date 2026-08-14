@@ -37,43 +37,39 @@ class QueueDisplayController extends Controller
                 ->orderByDesc('dipanggil_at')
                 ->first();
 
-            // Yang sedang dipanggil oleh DOKTER (Pemeriksaan)
-            $doctor = Antrian::where('poli_id', $p->id)
-                ->whereDate('tanggal', today())
-                ->where('status', 'dipanggil_dokter')
-                ->orderByDesc('dipanggil_at')
-                ->first();
-
-            // Sisa antrian (yang belum masuk dokter)
+            // Sisa antrian (yang sudah di-check-in, menunggu admin)
             $remaining = Antrian::where('poli_id', $p->id)
                 ->whereDate('tanggal', today())
-                ->whereIn('status', ['menunggu', 'check_in', 'siap_pemeriksaan'])
+                ->whereIn('status', ['check_in'])
                 ->count();
 
-            // 5 Antrian berikutnya (yang sudah di-check-in admin, siap ke dokter)
+            // 5 Antrian berikutnya (yang sudah di-check-in)
             $nextQueues = Antrian::where('poli_id', $p->id)
                 ->whereDate('tanggal', today())
-                ->where('status', 'siap_pemeriksaan')
+                ->where('status', 'check_in')
                 ->orderBy('nomor_urut', 'asc')
                 ->limit(5)
                 ->pluck('nomor_antrian');
+
+            // Jumlah menunggu dokter
+            $waitingForDoctor = Antrian::where('poli_id', $p->id)
+                ->whereDate('tanggal', today())
+                ->where('status', 'siap_pemeriksaan')
+                ->count();
 
             return [
                 'id' => $p->id,
                 'name' => $p->nama_poli,
                 'code' => $p->kode_poli,
-                'current_number' => $doctor->nomor_antrian ?? '-',
-                'current_name' => $doctor ? ($doctor->pasien->name ?? 'Pasien') : null,
-                'current_update' => $doctor ? $doctor->dipanggil_at->format('H:i:s') : null,
-                'current_status' => $doctor ? 'doctor' : 'idle',
                 
                 'admin_number' => $admin->nomor_antrian ?? '-',
+                'admin_name' => $admin ? ($admin->pasien->name ?? 'Pasien') : null,
                 'admin_update' => $admin ? $admin->dipanggil_at->format('H:i:s') : null,
                 'admin_status' => $admin ? 'admin' : 'idle',
 
                 'remaining' => $remaining,
                 'next_queues' => $nextQueues,
-                'doctor' => $doctor && $doctor->jadwalDokter ? $doctor->jadwalDokter->dokter->name : 'Mohon Menunggu',
+                'waiting_for_doctor' => $waitingForDoctor,
             ];
         });
 

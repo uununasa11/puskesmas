@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -17,57 +17,57 @@
             theme: {
                 extend: {
                     colors: {
-                        "inverse-primary": "#fe96c2",
-                        "on-primary-container": "#6c1e46",
-                        "on-primary-fixed-variant": "#77274f",
-                        "on-error-container": "#68001f",
-                        "primary-container": "#ffa7cb",
+                        "inverse-primary": "#86efac",
+                        "on-primary-container": "#15803d",
+                        "on-primary-fixed-variant": "#15803d",
+                        "on-error-container": "#15803d",
+                        "primary-container": "#dcfce7",
                         "background": "#fff8f8",
                         "on-secondary-fixed-variant": "#3e6c6b",
                         "surface-container-lowest": "#ffffff",
-                        "secondary-fixed-dim": "#bbece9",
+                        "secondary-fixed-dim": "#dcfce7",
                         "on-error": "#fff7f7",
                         "tertiary-fixed": "#6bf2e6",
                         "surface": "#fff8f8",
-                        "primary": "#974169",
-                        "on-primary-fixed": "#510530",
-                        "on-background": "#4f2438",
-                        "on-surface-variant": "#835065",
-                        "surface-container-highest": "#ffd9e5",
-                        "outline": "#a26b81",
-                        "on-secondary": "#e0fffd",
-                        "surface-container": "#ffe8ee",
-                        "error-dim": "#770326",
-                        "surface-tint": "#974169",
+                        "primary": "#16a34a",
+                        "on-primary-fixed": "#15803d",
+                        "on-background": "#15803d",
+                        "on-surface-variant": "#15803d",
+                        "surface-container-highest": "#dcfce7",
+                        "outline": "#15803d",
+                        "on-secondary": "#dcfce7",
+                        "surface-container": "#f0fdf4",
+                        "error-dim": "#15803d",
+                        "surface-tint": "#16a34a",
                         "on-primary": "#fff7f8",
-                        "outline-variant": "#dea1b8",
-                        "primary-dim": "#88355d",
-                        "primary-fixed": "#ffa7cb",
-                        "error-container": "#f76a80",
+                        "outline-variant": "#86efac",
+                        "primary-dim": "#15803d",
+                        "primary-fixed": "#dcfce7",
+                        "error-container": "#16a34a",
                         "tertiary-fixed-dim": "#5ae3d8",
                         "surface-bright": "#fff8f8",
                         "tertiary-dim": "#005e58",
                         "on-tertiary-fixed-variant": "#00635d",
-                        "secondary-container": "#c9faf8",
+                        "secondary-container": "#dcfce7",
                         "on-secondary-fixed": "#204f4e",
                         "tertiary": "#006b65",
                         "on-tertiary-container": "#005853",
                         "secondary": "#396765",
                         "on-secondary-container": "#346260",
-                        "surface-dim": "#ffcdde",
-                        "on-surface": "#4f2438",
+                        "surface-dim": "#dcfce7",
+                        "on-surface": "#15803d",
                         "inverse-surface": "#1c0711",
                         "secondary-dim": "#2c5a59",
-                        "error": "#ac3149",
+                        "error": "#15803d",
                         "tertiary-container": "#6bf2e6",
                         "inverse-on-surface": "#b893a0",
                         "on-tertiary": "#e1fffb",
-                        "surface-variant": "#ffd9e5",
-                        "surface-container-low": "#fff0f3",
-                        "surface-container-high": "#ffe0ea",
+                        "surface-variant": "#dcfce7",
+                        "surface-container-low": "#f0fdf4",
+                        "surface-container-high": "#f0fdf4",
                         "on-tertiary-fixed": "#004440",
-                        "primary-fixed-dim": "#fb93bf",
-                        "secondary-fixed": "#c9faf8"
+                        "primary-fixed-dim": "#86efac",
+                        "secondary-fixed": "#dcfce7"
                     },
                     fontFamily: {
                         "headline": ["DM Sans", "sans-serif"],
@@ -103,8 +103,8 @@
         .hover-lift:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 25px 35px -12px rgba(151,65,105,0.25); }
         .glass-nav { background: rgba(255, 248, 248, 0.75); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(224,64,160,0.15); }
         .bento-card { transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
-        .bento-card:hover { transform: translateY(-8px) scale(1.01); background: linear-gradient(135deg, #ffffff, #fff5f9); }
-        .shimmer-text { background: linear-gradient(120deg, #974169, #f5a3c1, #974169); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 3s linear infinite; }
+        .bento-card:hover { transform: translateY(-8px) scale(1.01); background: linear-gradient(135deg, #ffffff, #f0fdf4); }
+        .shimmer-text { background: linear-gradient(120deg, #16a34a, #86efac, #16a34a); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 3s linear infinite; }
         .rotate-hover { transition: transform 0.4s ease; }
         .rotate-hover:hover { transform: rotate(3deg) scale(1.02); }
         .pulse-ring { animation: glowPulse 2s infinite; }
@@ -112,7 +112,7 @@
         .scroll-reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
         .scroll-reveal.revealed { opacity: 1; transform: translateY(0); }
         @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-        .animated-bg-cta { background: linear-gradient(95deg, #e040a0, #974169, #7c52aa, #e040a0); background-size: 300% 300%; animation: gradientBG 8s ease infinite; }
+        .animated-bg-cta { background: linear-gradient(95deg, #16a34a, #16a34a, #15803d, #16a34a); background-size: 300% 300%; animation: gradientBG 8s ease infinite; }
     </style>
 </head>
 <body class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
@@ -189,7 +189,7 @@
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
                     <!-- General Medicine -->
-                    <div class="md:col-span-2 bg-white p-6 rounded-2xl shadow-md hover:shadow-2xl transition-all duration-500 bento-card group border border-pink-100 scroll-reveal">
+                    <div class="md:col-span-2 bg-white p-6 rounded-2xl shadow-md hover:shadow-2xl transition-all duration-500 bento-card group border border-green-100 scroll-reveal">
                         <div class="w-14 h-14 rounded-2xl bg-primary-container flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
                             <span class="material-symbols-outlined text-on-primary-container text-3xl">stethoscope</span>
                         </div>
@@ -200,7 +200,7 @@
                     <!-- Pediatrics -->
                     <div class="bg-secondary-container p-6 rounded-2xl shadow-md hover:shadow-2xl transition-all duration-500 bento-card scroll-reveal">
                         <div class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center mb-5 group-hover:rotate-3 transition">
-                            <span class="material-symbols-outlined text-[#7c52aa] text-3xl">child_care</span>
+                            <span class="material-symbols-outlined text-[#15803d] text-3xl">child_care</span>
                         </div>
                         <h3 class="text-2xl font-bold text-on-secondary-container mb-2">Kesehatan Anak</h3>
                         <p class="text-on-secondary-container/80 mb-5">Menciptakan lingkungan yang menyenangkan dan nyaman bagi pasien termuda kami untuk tumbuh sehat dan kuat.</p>
@@ -216,7 +216,7 @@
                         <img alt="Modern Dental Clinic" class="rounded-xl h-32 w-full object-cover" src="{{ asset('assets/images/gigi.jpg') }}"/>
                     </div>
                     <!-- Cardiology Expanded -->
-                    <div class="md:col-span-4 bg-white p-8 rounded-2xl shadow-lg border border-pink-100 hover:shadow-2xl transition-all duration-500 flex flex-col md:flex-row items-center gap-8 scroll-reveal">
+                    <div class="md:col-span-4 bg-white p-8 rounded-2xl shadow-lg border border-green-100 hover:shadow-2xl transition-all duration-500 flex flex-col md:flex-row items-center gap-8 scroll-reveal">
                         <div class="flex-1">
                             <div class="w-14 h-14 rounded-2xl bg-primary-container flex items-center justify-center mb-5 animate-pulse">
                                 <span class="material-symbols-outlined text-on-primary-container text-3xl" style="font-variation-settings: 'FILL' 1;">favorite</span>
